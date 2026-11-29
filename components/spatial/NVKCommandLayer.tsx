@@ -27,7 +27,7 @@ import { resolveTerminalOrbState } from '../../lib/orbStateMapping';
 import { answerCatalogQuestion } from '../../lib/catalogLookup';
 import { NVK_PRODUCT_FACTS } from '../../lib/nvkProductFacts';
 import { liveEventText, runtimeEventText } from '../../services/liveFeedFormat';
-import { latestLiveEventLine, shouldAutofocusInput, clampConsolePosition } from '../../lib/mobileWorkspace';
+import { latestLiveEventLine, shouldAutofocusInput, clampConsolePosition, HEADER_CLEARANCE_PX } from '../../lib/mobileWorkspace';
 import { tryAnswerMath, isSearchQuestion, answerSearchQuestion, needsNoModelReply, NO_MODEL_REPLY, GATEWAY_OFFLINE_REPLY } from '../../services/osNoModelAnswers';
 import { intentEngine } from '../../src/nvk/intent/IntentEngine';
 
@@ -97,14 +97,19 @@ export const NVKCommandLayer: React.FC<NVKCommandLayerProps> = ({
         // the viewport after a layout switch, header unreachable. It is
         // clamped against the current viewport on load (see
         // clampConsolePosition in lib/mobileWorkspace).
+        // Fix round 2 (2026-11-28): the clamp's floor is the header
+        // clearance, not the viewport top — the header bar (z-[1200])
+        // paints above the console (z-[1095]), so a top of 24px hid the
+        // header row under the top bar on every fresh load in
+        // Universe/Split. The default below the header matches it.
         if (saved) return clampConsolePosition(JSON.parse(saved), { width: window.innerWidth, height: window.innerHeight });
       } catch (e) {}
       if (window.innerWidth < 768) {
         return { x: 12, y: 56 };
       }
     }
-    // Default to top-left
-    return { x: 24, y: 24 };
+    // Default to top-left, below the header bar.
+    return { x: 24, y: HEADER_CLEARANCE_PX };
   });
 
   const isDraggingRef = useRef(false);
@@ -112,7 +117,7 @@ export const NVKCommandLayer: React.FC<NVKCommandLayerProps> = ({
     startX: 0,
     startY: 0,
     posX: 24,
-    posY: 24
+    posY: HEADER_CLEARANCE_PX
   });
 
   const [history, setHistory] = useState<Array<{ role: 'user' | 'nvk'; text: string; actionSummary?: string; buttons?: {label: string, action: string}[]; shard?: ShardSpec }>>([
@@ -202,7 +207,9 @@ export const NVKCommandLayer: React.FC<NVKCommandLayerProps> = ({
   };
 
   const handleResetPosition = () => {
-    const defaultPos = { x: 24, y: 24 };
+    // Fix round 2 (2026-11-28): "Top-Left" is below the header bar —
+    // the old {24, 24} reset put the header row back under the top bar.
+    const defaultPos = { x: 24, y: HEADER_CLEARANCE_PX };
     setPosition(defaultPos);
     try {
       localStorage.setItem('nvk_command_layer_pos', JSON.stringify(defaultPos));

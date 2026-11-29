@@ -83,29 +83,48 @@ export interface ConsolePosition {
 }
 
 /**
+ * Height of the fixed top header bar on desktop, in px (Header.tsx:81:
+ * `py-2.5` = 10px top + 10px bottom, tallest row content 44px, 1px
+ * bottom border = 65px total; safe-area inset is 0 on desktop).
+ */
+export const HEADER_HEIGHT_PX = 65;
+
+/**
+ * Minimum top of the floating console, in px. The header paints ABOVE
+ * the console (z-[1200] vs the console's z-[1095]) and is opaque, so
+ * any floating top below the header's bottom edge hides the console's
+ * header row under the top bar. 7px gap below the header.
+ */
+export const HEADER_CLEARANCE_PX = HEADER_HEIGHT_PX + 7;
+
+/**
  * Clamp the floating console position inside the viewport (fix round,
  * 2026-11-27 — desktop check 17:12–17:22 PT: after a Desk → Universe /
  * Split switch the console header rendered clipped above the viewport,
- * "Reset to Top-Left" unreachable). The floating top comes from the
- * persisted `nvk_command_layer_pos` value, which was applied verbatim —
- * any stale, negative, or out-of-range value saved by an older drag
- * (or a drag on a differently-sized viewport) put the card's top above
- * the screen, and no code path ever re-checked it. The drag handler
- * already clamps new drags to the same bounds; this is that clamp
- * applied to the STORED value on load and whenever the console returns
- * to floating mode, so the header can never render off-screen.
- * Non-finite or missing values fall back to the top-left default.
+ * "Reset to Top-Left" unreachable). That round blamed a stale persisted
+ * `nvk_command_layer_pos` value and clamped it — but the clamp's floor
+ * was y=10 and the default position was y=24, and BOTH sit under the
+ * ~65px header bar, which paints above the console (Header.tsx z-[1200]
+ * vs console z-[1095]). So a FRESH load in Universe/Split clipped too:
+ * desktop re-check 2026-11-28 14:14–14:20 PT — header row hidden under
+ * the top bar, only "LOGIC CORE" visible, Focus unclickable. The stored
+ * value was never the whole cause; the real cause is the floating top
+ * being allowed above the header's bottom edge. The floor here is now
+ * the header clearance (HEADER_CLEARANCE_PX), not the viewport top, so
+ * the header row can never render under the top bar — on load, on drag,
+ * on reset, or on returning to a floating mode. Non-finite or missing
+ * values fall back to the top-left default, below the header.
  */
 export function clampConsolePosition(
   pos: { x: number; y: number },
   viewport: { width: number; height: number }
 ): ConsolePosition {
   const x = pos && Number.isFinite(pos.x) ? pos.x : 24;
-  const y = pos && Number.isFinite(pos.y) ? pos.y : 24;
+  const y = pos && Number.isFinite(pos.y) ? pos.y : HEADER_CLEARANCE_PX;
   const maxX = Math.max(10, viewport.width - 320);
   const maxY = Math.max(10, viewport.height - 100);
   return {
     x: Math.min(Math.max(10, x), maxX),
-    y: Math.min(Math.max(10, y), maxY),
+    y: Math.min(Math.max(HEADER_CLEARANCE_PX, y), maxY),
   };
 }
