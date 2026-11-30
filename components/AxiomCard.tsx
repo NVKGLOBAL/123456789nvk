@@ -39,7 +39,7 @@ export const AxiomCard: React.FC<AxiomCardProps> = ({ axiom, onClick }) => {
 
   return (
     <div
-      className={`axiom-card relative p-6 rounded-lg transition-all duration-300 ease-in-out cursor-pointer bg-slate-900/90 ${styles.bg} ${axiom.isQuarantined ? 'opacity-60 border-dashed border-red-500/70' : ''} ${isHovered ? 'translate-y-[-4px] shadow-[0_10px_25px_rgba(0,0,0,0.4)]' : 'shadow-none'}`}
+      className={`axiom-card relative p-6 rounded-lg transition-[color,background-color,border-color,text-decoration-color,fill,stroke,transform,translate,scale,rotate,opacity,box-shadow] duration-300 ease-in-out cursor-pointer bg-slate-900/90 ${styles.bg} ${axiom.isQuarantined ? 'opacity-60 border-dashed border-red-500/70' : ''} ${isHovered ? 'translate-y-[-4px] shadow-[0_10px_25px_rgba(0,0,0,0.4)]' : 'shadow-none'}`}
       style={animationStyle}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}

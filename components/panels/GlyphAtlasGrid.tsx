@@ -32,7 +32,7 @@ const GlyphAtlasGrid: React.FC<GlyphAtlasGridProps> = ({ width = 750, height = 6
         {exampleGlyphs.map((glyph, index) => (
           <div 
             key={glyph.id} 
-            className={`aspect-square border rounded-md flex flex-col items-center justify-center p-1.5 transition-all duration-200 ease-in-out
+            className={`aspect-square border rounded-md flex flex-col items-center justify-center p-1.5 transition-[color,background-color,border-color,text-decoration-color,fill,stroke,opacity] duration-200 ease-in-out
                         ${glyph.discovered 
                           ? 'bg-slate-800/60 border-stone-600/70 hover:bg-stone-700/60 hover:border-stone-500 cursor-pointer' 
                           : 'bg-slate-900/50 border-slate-700/50 opacity-60 cursor-not-allowed'

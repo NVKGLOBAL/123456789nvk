@@ -157,7 +157,7 @@ const SystemHealthPanel: React.FC = () => {
           <button 
             onClick={handleRunDiagnostics}
             disabled={isScanning}
-            className="py-1 px-3 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 rounded text-[9px] uppercase tracking-wider font-bold transition-all disabled:opacity-30 cursor-pointer"
+            className="py-1 px-3 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 rounded text-[9px] uppercase tracking-wider font-bold transition-[color,background-color,border-color,text-decoration-color,fill,stroke,opacity] disabled:opacity-30 cursor-pointer"
           >
             {isScanning ? 'Diagnosing...' : 'Run Diagnostics'}
           </button>
@@ -171,10 +171,10 @@ const SystemHealthPanel: React.FC = () => {
           <div className="bg-slate-900 border border-cyan-500/20 p-2.5 rounded-lg space-y-1.5 animate-pulse">
             <div className="flex justify-between items-baseline text-[8px] font-bold text-cyan-400">
               <span className="uppercase">{scanStatus}</span>
-              <span>{scanProgress}%</span>
+              <span className="tabular-nums">{scanProgress}%</span>
             </div>
             <div className="w-full h-1 bg-slate-950 rounded-full overflow-hidden">
-              <div className="h-full bg-cyan-400 transition-all duration-300" style={{ width: `${scanProgress}%` }}></div>
+              <div className="h-full bg-cyan-400 transition-[width,height,max-width,max-height] duration-300" style={{ width: `${scanProgress}%` }}></div>
             </div>
           </div>
         )}
@@ -183,33 +183,33 @@ const SystemHealthPanel: React.FC = () => {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 select-all">
           <div className="bg-slate-900/30 p-3 rounded-lg border border-white/5 flex flex-col relative overflow-hidden">
             <span className="text-[10px] text-slate-500 uppercase font-bold mb-1">LOGIC ENGINE LOAD</span>
-            <div className="text-lg font-bold text-white font-mono">{(cpuUsage || 0).toFixed(1)}%</div>
+            <div className="text-lg font-bold text-white font-mono tabular-nums">{(cpuUsage || 0).toFixed(1)}%</div>
             <div className="w-full h-0.5 bg-slate-950 mt-2 rounded">
-              <div className="h-full bg-sky-500 transition-all duration-1000" style={{ width: `${cpuUsage}%` }}></div>
+              <div className="h-full bg-sky-500 transition-[width,height,max-width,max-height] duration-1000" style={{ width: `${cpuUsage}%` }}></div>
             </div>
           </div>
 
           <div className="bg-slate-900/30 p-3 rounded-lg border border-white/5 flex flex-col relative overflow-hidden">
             <span className="text-[10px] text-slate-500 uppercase font-bold mb-1">ALLOCATED SHARED HEAPS</span>
-            <div className="text-lg font-bold text-white font-mono">{(memoryUsage || 0).toFixed(1)}%</div>
+            <div className="text-lg font-bold text-white font-mono tabular-nums">{(memoryUsage || 0).toFixed(1)}%</div>
             <div className="w-full h-0.5 bg-slate-950 mt-2 rounded">
-              <div className="h-full bg-indigo-500 transition-all duration-1000" style={{ width: `${memoryUsage}%` }}></div>
+              <div className="h-full bg-indigo-500 transition-[width,height,max-width,max-height] duration-1000" style={{ width: `${memoryUsage}%` }}></div>
             </div>
           </div>
 
           <div className="bg-slate-900/30 p-3 rounded-lg border border-white/5 flex flex-col relative overflow-hidden">
             <span className="text-[10px] text-slate-500 uppercase font-bold mb-1">PORT LATENCE PROXIES</span>
-            <div className="text-lg font-bold text-white font-mono">{(networkLatency || 0).toFixed(0)}MS</div>
+            <div className="text-lg font-bold text-white font-mono tabular-nums">{(networkLatency || 0).toFixed(0)}MS</div>
             <div className="w-full h-0.5 bg-slate-950 mt-2 rounded">
-              <div className="h-full bg-emerald-500 transition-all duration-1000" style={{ width: `${Math.min(100, networkLatency / 1.5)}%` }}></div>
+              <div className="h-full bg-emerald-500 transition-[width,height,max-width,max-height] duration-1000" style={{ width: `${Math.min(100, networkLatency / 1.5)}%` }}></div>
             </div>
           </div>
 
           <div className="bg-slate-900/30 p-3 rounded-lg border border-white/5 flex flex-col relative overflow-hidden">
             <span className="text-[10px] text-slate-500 uppercase font-bold mb-1">SANDBOX SECURE THREADS</span>
-            <div className="text-lg font-bold text-white font-mono">{activeAgents}</div>
+            <div className="text-lg font-bold text-white font-mono tabular-nums">{activeAgents}</div>
             <div className="w-full h-0.5 bg-slate-950 mt-2 rounded">
-              <div className="h-full bg-purple-500 transition-all duration-1000" style={{ width: `${(activeAgents / 24) * 100}%` }}></div>
+              <div className="h-full bg-purple-500 transition-[width,height,max-width,max-height] duration-1000" style={{ width: `${(activeAgents / 24) * 100}%` }}></div>
             </div>
           </div>
         </div>
@@ -230,7 +230,7 @@ const SystemHealthPanel: React.FC = () => {
               onChange={(e) => setPriorityScale(parseFloat(e.target.value) || 1.0)}
               className="w-24 sm:w-32 accent-cyan-400 cursor-pointer h-1"
             />
-            <span className="font-bold text-cyan-400 text-xs w-10 text-right">{priorityScale.toFixed(1)}x</span>
+            <span className="font-bold text-cyan-400 text-xs w-10 text-right tabular-nums">{priorityScale.toFixed(1)}x</span>
           </div>
         </div>
 
@@ -313,7 +313,7 @@ const SystemHealthPanel: React.FC = () => {
 
               <div className="w-full bg-slate-900 h-1 rounded-full overflow-hidden mb-2">
                 <div 
-                  className={`h-full transition-all duration-700 ${storageRatio >= 70 ? 'bg-amber-500' : 'bg-emerald-500'}`} 
+                  className={`h-full transition-[color,background-color,border-color,text-decoration-color,fill,stroke,width,height,max-width,max-height] duration-700 ${storageRatio >= 70 ? 'bg-amber-500' : 'bg-emerald-500'}`} 
                   style={{ width: `${storageRatio}%` }}
                 />
               </div>

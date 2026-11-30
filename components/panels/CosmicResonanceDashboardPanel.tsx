@@ -154,7 +154,7 @@ Describe how the organization's strategic framework reacts to this stabilizing "
         {data.map((value, index) => (
           <div
             key={index}
-            className="flex-1 rounded-t-sm transition-all duration-300"
+            className="flex-1 rounded-t-sm transition-[color,background-color,border-color,text-decoration-color,fill,stroke,opacity,width,height,max-width,max-height,left,top,right,bottom] duration-300"
             style={{ height: `${(value / maxValue) * 100}%`, backgroundColor: color, opacity: 0.5 + (value/maxValue)*0.5 }}
             title={`${label}: ${(value || 0).toFixed(1)}`}
           />

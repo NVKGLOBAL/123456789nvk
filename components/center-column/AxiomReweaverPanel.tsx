@@ -164,7 +164,7 @@ const AxiomReweaverPanel: React.FC<AxiomReweaverPanelProps> = ({
           <h4 className="text-lg font-cinzel text-emerald-400 mb-3">3. Initiate Binding</h4>
             <EntropyCostDisplay cost={reweaverState.calculatedEntropyCost} />
             <button
-              className={`w-full p-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-cinzel tracking-wide transition-all duration-150 ease-in-out disabled:bg-slate-700 disabled:text-slate-500 disabled:cursor-not-allowed flex items-center justify-center group
+              className={`w-full p-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-cinzel tracking-wide transition-colors duration-150 ease-in-out disabled:bg-slate-700 disabled:text-slate-500 disabled:cursor-not-allowed flex items-center justify-center group
                 ${reweaverState.isWeaving ? 'animate-pulse-fast' : ''}`}
               disabled={!reweaverState.activeGlyphId || !reweaverState.selectedAxiom || reweaverState.isWeaving}
               onClick={initiateWeaving}

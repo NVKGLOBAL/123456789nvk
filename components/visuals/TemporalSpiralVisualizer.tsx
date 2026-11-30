@@ -266,7 +266,7 @@ const TemporalSpiralVisualizer: React.FC<TemporalSpiralVisualizerProps> = ({
               fontWeight={isBreachActive ? "bold" : "normal"}
               textAnchor="middle"
               dominantBaseline="middle"
-              className={`transition-all duration-700 ease-in-out ${isBreachActive ? 'animate-pulse-fast' : ''}`}
+              className={`transition-[color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,translate,scale,rotate,filter,backdrop-filter] duration-700 ease-in-out ${isBreachActive ? 'animate-pulse-fast' : ''}`}
               filter={isBreachActive ? "url(#overrideSigilGlow)" : "none"}
             >
               {isBreachActive ? "Ϟ-null-08" : "𝕊𝕀𝔾"}
@@ -324,7 +324,7 @@ const TemporalSpiralVisualizer: React.FC<TemporalSpiralVisualizerProps> = ({
                 cx={node.cx}
                 cy={node.cy}
                 r={nodeRadius}
-                className={`${fillClass} transition-all duration-300 ease-in-out hover:opacity-100 opacity-80`}
+                className={`${fillClass} transition-opacity duration-300 ease-in-out hover:opacity-100 opacity-80`}
                 stroke={isTemporalLoomMode ? "rgba(0,220,255,0.6)" : (isFlameCoreMode ? "rgba(255,120,0,0.6)" : "rgba(229, 231, 235, 0.3)")} 
                 strokeWidth={isTemporalLoomMode || isFlameCoreMode ? 0.8 : 0.5}
               >

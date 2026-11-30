@@ -53,7 +53,7 @@ const EntropicHeartPanel: React.FC<EntropicHeartPanelProps> = ({ currentEntropy 
 
         {/* Central Orb */}
         <div 
-          className={`absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-32 h-32 rounded-full transition-all duration-500 ease-in-out ${orbColor}`}
+          className={`absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-32 h-32 rounded-full transition-shadow duration-500 ease-in-out ${orbColor}`}
           style={{
             boxShadow: `0 0 ${10 + orbShadowIntensity * 25}px ${orbColor.replace('bg-','shadow-').slice(0,-4)+'-500'}, inset 0 0 10px rgba(255,255,255,0.1)`,
             animation: currentEntropy > 0.6 ? `pulse-opacity ${1.5 - currentEntropy}s infinite` : 'none'

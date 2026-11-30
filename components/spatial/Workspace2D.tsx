@@ -216,7 +216,7 @@ export const Workspace2D: React.FC<Workspace2DProps> = ({
       } ${(workspaceMode === 'grid' || workspaceMode === '2d') && !isMobile ? 'pb-[188px]' : ''}`}
     >
       {/* Dynamic Customizable Wallpaper Overlay Backing */}
-      <div className="absolute inset-0 pointer-events-none z-0 opacity-[0.09] transition-all duration-500">
+      <div className="absolute inset-0 pointer-events-none z-0 opacity-[0.09] transition-[color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,translate,scale,rotate,filter,backdrop-filter] duration-500">
         {config.bgWallpaper === 'grid' && (
           <div className="w-full h-full bg-[linear-gradient(rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.08)_1px,transparent_1px)] bg-[size:40px_40px]" />
         )}
@@ -273,7 +273,7 @@ export const Workspace2D: React.FC<Workspace2DProps> = ({
                   setIsEditingTitleInline(false);
                 }
               }}
-              className="bg-slate-900 border border-cyan-500/50 text-cyan-300 font-mono text-[10px] md:text-xs rounded px-2 py-0.5 outline-none max-w-[150px] sm:max-w-[200px]"
+              className="bg-slate-900 border border-cyan-500/50 text-cyan-300 font-mono text-[10px] md:text-xs rounded px-2 py-0.5 outline-none focus:ring-2 focus:ring-cyan-400 max-w-[150px] sm:max-w-[200px]"
               autoFocus
             />
           ) : (
@@ -285,7 +285,7 @@ export const Workspace2D: React.FC<Workspace2DProps> = ({
                 onClick={() => {
                   setIsEditingTitleInline(true);
                 }}
-                className="p-1 text-slate-500 hover:text-white transition-all text-[10px] cursor-pointer"
+                className="p-1 text-slate-500 hover:text-white transition-colors text-[10px] cursor-pointer"
                 title="Edit Title"
               >
                 <i className="ri-pencil-line"></i>
@@ -305,7 +305,7 @@ export const Workspace2D: React.FC<Workspace2DProps> = ({
                   updateConfig({ theme: t });
                   showAlert(`Theme set to ${t.toUpperCase()}`);
                 }}
-                className={`w-3 h-3 rounded-full border transition-all ${
+                className={`w-3 h-3 rounded-full border transition-[color,background-color,border-color,text-decoration-color,fill,stroke,transform,translate,scale,rotate,opacity] ${
                   t === 'emerald' ? 'bg-emerald-500 border-emerald-400' :
                   t === 'cyan' ? 'bg-cyan-500 border-cyan-400' :
                   t === 'amber' ? 'bg-amber-500 border-amber-300' :
@@ -326,7 +326,7 @@ export const Workspace2D: React.FC<Workspace2DProps> = ({
               updateConfig({ lowLagMode: lag });
               showAlert(lag ? "Low Lag Mode: ACTIVE (Disabled Heavy Animations/Blurs)" : "Low Lag Mode: INACTIVE (Full Quality)");
             }}
-            className={`px-2 py-1 rounded border font-mono text-[8.5px] uppercase tracking-wider flex items-center gap-1 cursor-pointer transition-all ${
+            className={`px-2 py-1 rounded border font-mono text-[8.5px] uppercase tracking-wider flex items-center gap-1 cursor-pointer transition-colors ${
               config.lowLagMode 
                 ? 'bg-amber-950/50 border-amber-500/50 text-amber-400 animate-pulse' 
                 : 'bg-slate-900 border-white/5 text-slate-400 hover:text-white'
@@ -341,7 +341,7 @@ export const Workspace2D: React.FC<Workspace2DProps> = ({
           {isMobile && (
             <button
               onClick={() => setIsMenuOpenOnMobile(!isMenuOpenOnMobile)}
-              className={`p-1.5 rounded transition-all cursor-pointer flex items-center gap-1 border ${
+              className={`p-1.5 rounded transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow] cursor-pointer flex items-center gap-1 border ${
                 isMenuOpenOnMobile 
                   ? 'bg-emerald-500/15 border-emerald-500/80 text-emerald-300 shadow-[0_0_12px_rgba(16,185,129,0.3)] font-bold' 
                   : 'bg-slate-900 border-slate-800/80 text-slate-400 hover:text-white'
@@ -356,8 +356,8 @@ export const Workspace2D: React.FC<Workspace2DProps> = ({
           {/* Configuration Menu Toggle — S7: opens the one Settings panel */}
           <button
             onClick={onOpenSettings}
-            className="p-1.5 rounded transition-all cursor-pointer text-slate-400 hover:text-white"
-            title="Settings — desk, workspace mode, model, keys, reset"
+            className="p-1.5 rounded transition-colors cursor-pointer text-slate-400 hover:text-white"
+            aria-label="Settings — desk, workspace mode, model, keys, reset" title="Settings — desk, workspace mode, model, keys, reset"
           >
             <Settings className="w-4 h-4" />
           </button>
@@ -368,7 +368,7 @@ export const Workspace2D: React.FC<Workspace2DProps> = ({
               setWorkspaceMode('immersive');
               showAlert("Powering Up 3D WebGL Matrix...");
             }}
-            className={`px-3 py-1 font-mono text-[9px] uppercase font-bold rounded tracking-widest transition-all cursor-pointer border ${themeClasses.text} ${themeClasses.border} hover:bg-white/5`}
+            className={`px-3 py-1 font-mono text-[9px] uppercase font-bold rounded tracking-widest transition-colors cursor-pointer border ${themeClasses.text} ${themeClasses.border} hover:bg-white/5`}
           >
             Activate 3D Matrix
           </button>
@@ -393,7 +393,7 @@ export const Workspace2D: React.FC<Workspace2DProps> = ({
             isMobile
               ? `absolute left-3 top-14 bottom-3 z-[1500] w-[280px] flex flex-col border rounded-xl select-none p-4 gap-3 ${
                   config.lowLagMode ? 'border-slate-800 bg-slate-950' : 'border-slate-900 bg-slate-950/95 backdrop-blur-xl shadow-[0_0_35px_rgba(0,0,0,0.8)]'
-                } transition-all duration-350 overflow-y-auto custom-scrollbar ${
+                } transition-[color,background-color,border-color,text-decoration-color,fill,stroke,transform,translate,scale,rotate,opacity,box-shadow,filter,backdrop-filter] duration-350 overflow-y-auto custom-scrollbar ${
                   isMenuOpenOnMobile 
                     ? 'translate-x-0 opacity-100' 
                     : '-translate-x-[115%] opacity-0 pointer-events-none'
@@ -417,7 +417,7 @@ export const Workspace2D: React.FC<Workspace2DProps> = ({
                 )}
                 {/* Glowing core pulsing central circle */}
                 <div 
-                  className={`absolute inset-5.5 rounded-full bg-gradient-to-tr ${themeClasses.gradient} flex flex-col items-center justify-center border border-white/40 cursor-pointer group active:scale-95 transition-all duration-300 ${
+                  className={`absolute inset-5.5 rounded-full bg-gradient-to-tr ${themeClasses.gradient} flex flex-col items-center justify-center border border-white/40 cursor-pointer group active:scale-95 transition-transform duration-300 ${
                     config.lowLagMode ? '' : themeClasses.glowRing + ' animate-pulse'
                   }`}
                 >
@@ -457,7 +457,7 @@ export const Workspace2D: React.FC<Workspace2DProps> = ({
                         setIsMenuOpenOnMobile(false);
                       }
                     }}
-                    className={`flex items-center justify-between p-2 rounded-lg border transition-all text-left group cursor-pointer ${
+                    className={`flex items-center justify-between p-2 rounded-lg border transition-colors text-left group cursor-pointer ${
                       isOpen 
                         ? `bg-${themeClasses.accent}-950/20 ${themeClasses.borderActive} ${themeClasses.text} ${config.lowLagMode ? '' : themeClasses.shadow}`
                         : 'bg-slate-900/40 border-slate-900/80 text-slate-400 border-transparent hover:border-slate-800 hover:text-slate-200'
@@ -513,7 +513,7 @@ export const Workspace2D: React.FC<Workspace2DProps> = ({
                 return (
                   <div 
                     key={nodeId} 
-                    className="flex-1 overflow-hidden flex flex-col rounded-xl border transition-all duration-300"
+                    className="flex-1 overflow-hidden flex flex-col rounded-xl border transition-[color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,translate,scale,rotate,filter,backdrop-filter] duration-300"
                     style={getCardStyle(nodeId)}
                   >
                     {/* Panel Header */}
@@ -545,7 +545,7 @@ export const Workspace2D: React.FC<Workspace2DProps> = ({
                         </button>
                         <button
                           onClick={() => updateActiveCluster({ openNodeIds: activeCluster.openNodeIds.filter(pid => pid !== nodeId) })}
-                          className="w-5 h-5 rounded-full bg-rose-600/90 text-white hover:bg-rose-500 border border-rose-400/80 flex items-center justify-center shadow-[0_0_6px_rgba(244,63,94,0.4)] transition-all font-bold shrink-0 ml-1 cursor-pointer"
+                          className="w-5 h-5 rounded-full bg-rose-600/90 text-white hover:bg-rose-500 border border-rose-400/80 flex items-center justify-center shadow-[0_0_6px_rgba(244,63,94,0.4)] transition-[color,background-color,border-color,text-decoration-color,fill,stroke,opacity] font-bold shrink-0 ml-1 cursor-pointer"
                           title="Close Subsystem"
                         >
                           <i className="ri-close-line text-xs font-bold"></i>
@@ -586,7 +586,7 @@ export const Workspace2D: React.FC<Workspace2DProps> = ({
 
             return (
               <div 
-                className="flex-grow w-full overflow-hidden flex flex-col rounded-xl border transition-all duration-300"
+                className="flex-grow w-full overflow-hidden flex flex-col rounded-xl border transition-[color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,translate,scale,rotate,filter,backdrop-filter] duration-300"
                 style={getCardStyle(nodeId)}
               >
                 {/* Panel Header */}
@@ -618,7 +618,7 @@ export const Workspace2D: React.FC<Workspace2DProps> = ({
                       </button>
                       <button
                         onClick={() => updateActiveCluster({ openNodeIds: activeCluster.openNodeIds.filter(pid => pid !== nodeId) })}
-                        className="w-5 h-5 rounded-full bg-rose-600/90 text-white hover:bg-rose-500 border border-rose-400/80 flex items-center justify-center shadow-[0_0_6px_rgba(244,63,94,0.4)] transition-all font-bold shrink-0 ml-1 cursor-pointer"
+                        className="w-5 h-5 rounded-full bg-rose-600/90 text-white hover:bg-rose-500 border border-rose-400/80 flex items-center justify-center shadow-[0_0_6px_rgba(244,63,94,0.4)] transition-[color,background-color,border-color,text-decoration-color,fill,stroke,opacity] font-bold shrink-0 ml-1 cursor-pointer"
                         title="Close Subsystem"
                       >
                         <i className="ri-close-line text-xs font-bold" />
@@ -638,7 +638,7 @@ export const Workspace2D: React.FC<Workspace2DProps> = ({
           ) : effectiveLayoutType === 'tab' ? (
             /* TABBED BED MODE */
             <div 
-              className="flex-grow w-full overflow-hidden flex flex-col border rounded-xl min-h-0 transition-all duration-300"
+              className="flex-grow w-full overflow-hidden flex flex-col border rounded-xl min-h-0 transition-opacity duration-300"
               style={getCardStyle(selectedNodeId || undefined)}
             >
               {/* Tab Selector bar */}
@@ -655,7 +655,7 @@ export const Workspace2D: React.FC<Workspace2DProps> = ({
                       <button
                         key={nodeId}
                         onClick={() => setActive2dNodeId(nodeId)}
-                        className={`px-2.5 py-1 font-mono text-[9px] uppercase tracking-wider border rounded flex items-center gap-1.5 select-none transition-all cursor-pointer whitespace-nowrap ${
+                        className={`px-2.5 py-1 font-mono text-[9px] uppercase tracking-wider border rounded flex items-center gap-1.5 select-none transition-colors cursor-pointer whitespace-nowrap ${
                           isSelected 
                             ? `bg-${themeClasses.accent}-500/10 ${themeClasses.borderActive} ${themeClasses.text} ${config.lowLagMode ? '' : themeClasses.shadow} font-semibold`
                             : 'bg-slate-900/40 border-slate-800 text-slate-500 hover:text-slate-300'
@@ -736,7 +736,7 @@ export const Workspace2D: React.FC<Workspace2DProps> = ({
                         </button>
                         <button
                           onClick={() => updateActiveCluster({ openNodeIds: activeCluster.openNodeIds.filter(pid => pid !== selectedNodeId) })}
-                          className="w-5 h-5 rounded-full bg-rose-600/90 text-white hover:bg-rose-500 border border-rose-400/80 flex items-center justify-center shadow-[0_0_6px_rgba(244,63,94,0.4)] transition-all font-bold shrink-0 ml-1 cursor-pointer"
+                          className="w-5 h-5 rounded-full bg-rose-600/90 text-white hover:bg-rose-500 border border-rose-400/80 flex items-center justify-center shadow-[0_0_6px_rgba(244,63,94,0.4)] transition-[color,background-color,border-color,text-decoration-color,fill,stroke,opacity] font-bold shrink-0 ml-1 cursor-pointer"
                           title="Close Subsystem"
                         >
                           <i className="ri-close-line text-xs font-bold" />
@@ -768,7 +768,7 @@ export const Workspace2D: React.FC<Workspace2DProps> = ({
                 return (
                   <div 
                     key={nodeId} 
-                    className="w-full border rounded-xl flex flex-col overflow-hidden min-h-[300px] transition-all duration-300"
+                    className="w-full border rounded-xl flex flex-col overflow-hidden min-h-[300px] transition-[color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,translate,scale,rotate,filter,backdrop-filter] duration-300"
                     style={getCardStyle(nodeId)}
                   >
                     {/* Header bar */}
@@ -807,7 +807,7 @@ export const Workspace2D: React.FC<Workspace2DProps> = ({
                         </button>
                         <button
                           onClick={() => updateActiveCluster({ openNodeIds: activeCluster.openNodeIds.filter(pid => pid !== nodeId) })}
-                          className="w-5 h-5 rounded-full bg-rose-600/90 text-white hover:bg-rose-500 border border-rose-400/80 flex items-center justify-center shadow-[0_0_6px_rgba(244,63,94,0.4)] transition-all font-bold shrink-0 ml-1 cursor-pointer"
+                          className="w-5 h-5 rounded-full bg-rose-600/90 text-white hover:bg-rose-500 border border-rose-400/80 flex items-center justify-center shadow-[0_0_6px_rgba(244,63,94,0.4)] transition-[color,background-color,border-color,text-decoration-color,fill,stroke,opacity] font-bold shrink-0 ml-1 cursor-pointer"
                           title="Close Panel"
                         >
                           <i className="ri-close-line text-xs font-bold" />

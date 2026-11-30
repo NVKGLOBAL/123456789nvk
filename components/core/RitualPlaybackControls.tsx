@@ -95,7 +95,7 @@ const RitualPlaybackControls: React.FC<RitualPlaybackControlsProps> = ({
                   ? 'bg-rose-600/80 hover:bg-rose-500/80 text-white' 
                   : 'bg-emerald-600/80 hover:bg-emerald-500/80 text-white'
                 }`}
-              title={playbackState.isActive ? 'Pause Playback' : 'Play History'}
+              aria-label={playbackState.isActive ? 'Pause Playback' : 'Play History'} title={playbackState.isActive ? 'Pause Playback' : 'Play History'}
               aria-pressed={playbackState.isActive}
               disabled={eventHistory.length === 0}
             >

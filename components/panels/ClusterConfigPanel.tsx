@@ -50,7 +50,7 @@ const ClusterConfigPanel: React.FC<ClusterConfigPanelProps> = ({ nodes, onUpdate
           <select 
             value={selectedPanelId}
             onChange={(e) => setSelectedPanelId(e.target.value)}
-            className="flex-grow bg-slate-900 border border-slate-700 rounded px-3 py-2 text-xs focus:border-cyan-500 outline-none transition-all"
+            className="flex-grow bg-slate-900 border border-slate-700 rounded px-3 py-2 text-xs focus:border-cyan-500 outline-none transition-colors"
           >
             {PANEL_DEFINITIONS.map(p => (
               <option key={p.id} value={p.id}>{p.name}</option>
@@ -58,7 +58,7 @@ const ClusterConfigPanel: React.FC<ClusterConfigPanelProps> = ({ nodes, onUpdate
           </select>
           <button 
             onClick={handleAddNode}
-            className="px-4 py-2 bg-cyan-600 hover:bg-cyan-500 text-white rounded text-xs font-bold uppercase tracking-widest transition-all shadow-[0_0_10px_rgba(0,255,179,0.2)]"
+            className="px-4 py-2 bg-cyan-600 hover:bg-cyan-500 text-white rounded text-xs font-bold uppercase tracking-widest transition-colors shadow-[0_0_10px_rgba(0,255,179,0.2)]"
           >
             Spawn
           </button>
@@ -73,7 +73,7 @@ const ClusterConfigPanel: React.FC<ClusterConfigPanelProps> = ({ nodes, onUpdate
         
         <div className="space-y-3">
           {nodes.map((node) => (
-            <div key={node.id} className="node-item p-3 bg-slate-800/50 border border-slate-700 rounded-lg flex flex-col gap-3 hover:border-cyan-500/30 transition-all group">
+            <div key={node.id} className="node-item p-3 bg-slate-800/50 border border-slate-700 rounded-lg flex flex-col gap-3 hover:border-cyan-500/30 transition-colors group">
               <div className="flex justify-between items-center">
                 <div className="flex items-center gap-2">
                   <div className="w-2 h-2 rounded-full bg-cyan-500 shadow-[0_0_5px_rgba(0,255,179,0.5)]"></div>
@@ -93,7 +93,7 @@ const ClusterConfigPanel: React.FC<ClusterConfigPanelProps> = ({ nodes, onUpdate
                 <select 
                   value={node.panelId}
                   onChange={(e) => handleChangePanel(node.id, e.target.value)}
-                  className="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1.5 text-[10px] focus:border-cyan-500 outline-none transition-all"
+                  className="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1.5 text-[10px] focus:border-cyan-500 outline-none transition-colors"
                 >
                   {PANEL_DEFINITIONS.map(p => (
                     <option key={p.id} value={p.id}>{p.name}</option>

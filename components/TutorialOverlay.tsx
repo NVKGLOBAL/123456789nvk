@@ -173,7 +173,7 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({ isVisible: for
             height="100%" 
             fill="rgba(2, 6, 23, 0.78)" 
             mask="url(#spotlight-mask)" 
-            className="transition-all duration-300 pointer-events-auto"
+            className="transition-opacity duration-300 pointer-events-auto"
             onClick={(e) => {
               // Block clicking background from closing unless desired, 
               // but allow standard interaction
@@ -262,14 +262,14 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({ isVisible: for
                   {currentStep > 0 && (
                     <button 
                       onClick={() => setCurrentStep(currentStep - 1)}
-                      className="px-4 min-h-[44px] bg-slate-950 hover:bg-slate-800 border border-slate-800 text-slate-400 hover:text-slate-200 font-mono text-[10px] uppercase tracking-widest font-bold rounded-lg transition-all flex items-center"
+                      className="px-4 min-h-[44px] bg-slate-950 hover:bg-slate-800 border border-slate-800 text-slate-400 hover:text-slate-200 font-mono text-[10px] uppercase tracking-widest font-bold rounded-lg transition-colors flex items-center"
                     >
                       Back
                     </button>
                   )}
                   <button 
                     onClick={handleNext}
-                    className="px-5 min-h-[44px] bg-cyan-950/80 hover:bg-cyan-900 border border-cyan-500/50 text-cyan-300 font-mono text-[10px] uppercase tracking-widest font-extrabold rounded-lg shadow-[0_0_15px_rgba(0,255,255,0.15)] transition-all flex items-center gap-1.5"
+                    className="px-5 min-h-[44px] bg-cyan-950/80 hover:bg-cyan-900 border border-cyan-500/50 text-cyan-300 font-mono text-[10px] uppercase tracking-widest font-extrabold rounded-lg shadow-[0_0_15px_rgba(0,255,255,0.15)] transition-colors flex items-center gap-1.5"
                   >
                     <span>{currentStep === TUTORIAL_STEPS.length - 1 ? "Ask NVK" : "Next"}</span>
                     <i className="ri-arrow-right-line text-[11px]"></i>

@@ -111,7 +111,7 @@ export class AppErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorB
             <div className="flex flex-col sm:flex-row gap-3">
               <button
                 onClick={this.handleReload}
-                className="flex-1 px-4 py-2.5 bg-cyan-950/30 hover:bg-cyan-950/60 border border-cyan-500/40 text-cyan-400 rounded-lg text-xs uppercase font-bold tracking-widest transition-all hover:border-cyan-300 active:scale-95 duration-200 cursor-pointer flex items-center justify-center gap-2"
+                className="flex-1 px-4 py-2.5 bg-cyan-950/30 hover:bg-cyan-950/60 border border-cyan-500/40 text-cyan-400 rounded-lg text-xs uppercase font-bold tracking-widest transition-[color,background-color,border-color,text-decoration-color,fill,stroke,transform,translate,scale,rotate] hover:border-cyan-300 active:scale-95 duration-200 cursor-pointer flex items-center justify-center gap-2"
               >
                 <i className="ri-refresh-line text-sm"></i>
                 Retry Cold Boot
@@ -119,7 +119,7 @@ export class AppErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorB
               
               <button
                 onClick={this.handleForceSafe2D}
-                className="flex-1 px-4 py-2.5 bg-emerald-950/30 hover:bg-emerald-950/60 border border-emerald-500/40 text-emerald-400 rounded-lg text-xs uppercase font-bold tracking-widest transition-all hover:border-emerald-300 active:scale-95 duration-200 cursor-pointer flex items-center justify-center gap-2"
+                className="flex-1 px-4 py-2.5 bg-emerald-950/30 hover:bg-emerald-950/60 border border-emerald-500/40 text-emerald-400 rounded-lg text-xs uppercase font-bold tracking-widest transition-[color,background-color,border-color,text-decoration-color,fill,stroke,transform,translate,scale,rotate] hover:border-emerald-300 active:scale-95 duration-200 cursor-pointer flex items-center justify-center gap-2"
               >
                 <i className="ri-shield-keyhole-line text-sm"></i>
                 Force Safe 2D Layout
@@ -127,7 +127,7 @@ export class AppErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorB
 
               <button
                 onClick={this.handleResetAndPurge}
-                className="flex-1 px-4 py-2.5 bg-red-950/30 hover:bg-red-950/60 border border-red-500/40 text-red-400 rounded-lg text-xs uppercase font-bold tracking-widest transition-all hover:border-red-300 active:scale-95 duration-200 cursor-pointer flex items-center justify-center gap-2"
+                className="flex-1 px-4 py-2.5 bg-red-950/30 hover:bg-red-950/60 border border-red-500/40 text-red-400 rounded-lg text-xs uppercase font-bold tracking-widest transition-[color,background-color,border-color,text-decoration-color,fill,stroke,transform,translate,scale,rotate] hover:border-red-300 active:scale-95 duration-200 cursor-pointer flex items-center justify-center gap-2"
               >
                 <i className="ri-delete-bin-line text-sm"></i>
                 Purge Storage & Reset

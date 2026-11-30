@@ -26,7 +26,7 @@ const ModeSelector = <T extends AnyDisplayMode>({
           <button
             key={mode}
             onClick={() => onSetMode(mode)}
-            className={`px-2.5 py-1 text-[10px] md:text-xs rounded-md transition-all duration-150 ease-in-out border focus:outline-none focus:ring-1 focus:ring-offset-1 focus:ring-offset-slate-800
+            className={`px-2.5 py-1 text-[10px] md:text-xs rounded-md transition-[color,background-color,border-color,text-decoration-color,fill,stroke,transform,translate,scale,rotate,box-shadow] duration-150 ease-in-out border focus:outline-none focus:ring-1 focus:ring-offset-1 focus:ring-offset-slate-800
               ${currentMode === mode
                 ? 'bg-indigo-500 border-indigo-400 text-white font-semibold shadow-md transform scale-105 focus:ring-indigo-300'
                 : 'bg-slate-700 border-slate-600 hover:bg-slate-600/80 hover:border-slate-500 text-slate-300 hover:text-slate-100 focus:ring-indigo-400'

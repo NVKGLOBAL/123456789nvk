@@ -79,7 +79,7 @@ interface SimulationCellProps {
 
 const SimulationCell: React.FC<SimulationCellProps> = ({ cell, agentsOnCell }) => {
   const cellStyle: React.CSSProperties = {
-    transition: 'all 0.3s ease-in-out',
+    transition: 'box-shadow 0.3s ease-in-out',
     boxShadow: cell.isDisrupted
       ? 'inset 0 0 8px rgba(255,50,50,0.7), 0 0 4px rgba(255,50,50,0.5)'
       : `inset 0 0 12px rgba(0,255,150,${cell.resonanceField * 0.7}), 0 0 6px rgba(0,255,150,${cell.resonanceField * 0.4})`,

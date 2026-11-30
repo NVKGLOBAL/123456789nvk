@@ -29,7 +29,7 @@ const RitualAlchemyResultsModal: React.FC<RitualAlchemyResultsModalProps> = ({ i
       aria-modal="true"
       aria-labelledby="alchemy-results-title"
     >
-      <div className="bg-slate-800/95 border border-primary rounded-lg shadow-2xl p-6 w-full max-w-md text-slate-100 transform transition-all duration-300 ease-out scale-95 group-hover:scale-100 animate-fade-in-up">
+      <div className="bg-slate-800/95 border border-primary rounded-lg shadow-2xl p-6 w-full max-w-md text-slate-100 transform transition-transform duration-300 ease-out scale-95 group-hover:scale-100 animate-fade-in-up">
         <div className="flex justify-between items-center mb-4">
           <h2 id="alchemy-results-title" className="text-2xl font-cinzel text-primary drop-shadow-[0_1px_1px_rgba(79,70,229,0.5)]">
             Ritual Alchemized

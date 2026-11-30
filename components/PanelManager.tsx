@@ -135,7 +135,7 @@ export const PanelManager: React.FC<PanelManagerProps> = ({
                   onTilePanels('grid');
                 }}
                 disabled={pinnedPanelIds.length === 0}
-                className="flex flex-col items-center justify-center p-2 rounded-lg bg-slate-900 border border-slate-800/80 hover:border-cyan-500/40 text-slate-400 hover:text-cyan-400 disabled:opacity-40 disabled:hover:text-slate-400 disabled:hover:border-slate-800/80 transition-all group"
+                className="flex flex-col items-center justify-center p-2 rounded-lg bg-slate-900 border border-slate-800/80 hover:border-cyan-500/40 text-slate-400 hover:text-cyan-400 disabled:opacity-40 disabled:hover:text-slate-400 disabled:hover:border-slate-800/80 transition-[color,background-color,border-color,text-decoration-color,fill,stroke,opacity] group"
                 title="Tile all open panels in a balanced bento grid"
               >
                 <i className="ri-layout-grid-line text-sm mb-1 group-hover:scale-110 transition-transform"></i>
@@ -148,7 +148,7 @@ export const PanelManager: React.FC<PanelManagerProps> = ({
                   onTilePanels('cols');
                 }}
                 disabled={pinnedPanelIds.length === 0}
-                className="flex flex-col items-center justify-center p-2 rounded-lg bg-slate-900 border border-slate-800/80 hover:border-purple-500/40 text-slate-400 hover:text-purple-400 disabled:opacity-40 disabled:hover:text-slate-400 disabled:hover:border-slate-800/80 transition-all group"
+                className="flex flex-col items-center justify-center p-2 rounded-lg bg-slate-900 border border-slate-800/80 hover:border-purple-500/40 text-slate-400 hover:text-purple-400 disabled:opacity-40 disabled:hover:text-slate-400 disabled:hover:border-slate-800/80 transition-[color,background-color,border-color,text-decoration-color,fill,stroke,opacity] group"
                 title="Tile panels side-by-side"
               >
                 <i className="ri-layout-column-line text-sm mb-1 group-hover:scale-110 transition-transform"></i>
@@ -161,7 +161,7 @@ export const PanelManager: React.FC<PanelManagerProps> = ({
                   onTilePanels('rows');
                 }}
                 disabled={pinnedPanelIds.length === 0}
-                className="flex flex-col items-center justify-center p-2 rounded-lg bg-slate-900 border border-slate-800/80 hover:border-emerald-500/40 text-slate-400 hover:text-emerald-400 disabled:opacity-40 disabled:hover:text-slate-400 disabled:hover:border-slate-800/80 transition-all group"
+                className="flex flex-col items-center justify-center p-2 rounded-lg bg-slate-900 border border-slate-800/80 hover:border-emerald-500/40 text-slate-400 hover:text-emerald-400 disabled:opacity-40 disabled:hover:text-slate-400 disabled:hover:border-slate-800/80 transition-[color,background-color,border-color,text-decoration-color,fill,stroke,opacity] group"
                 title="Tile panels vertically stacked"
               >
                 <i className="ri-layout-row-line text-sm mb-1 group-hover:scale-110 transition-transform"></i>
@@ -177,7 +177,7 @@ export const PanelManager: React.FC<PanelManagerProps> = ({
                   onMinimizeAll();
                 }}
                 disabled={pinnedPanelIds.length === 0}
-                className="flex-1 py-1.5 px-2 bg-slate-900 border border-slate-800 hover:border-slate-700 hover:text-slate-300 text-slate-500 rounded text-[9px] font-mono uppercase tracking-wider transition-all disabled:opacity-40"
+                className="flex-1 py-1.5 px-2 bg-slate-900 border border-slate-800 hover:border-slate-700 hover:text-slate-300 text-slate-500 rounded text-[9px] font-mono uppercase tracking-wider transition-[color,background-color,border-color,text-decoration-color,fill,stroke,opacity] disabled:opacity-40"
               >
                 Minimize All
               </button>
@@ -187,7 +187,7 @@ export const PanelManager: React.FC<PanelManagerProps> = ({
                   onRestoreAll();
                 }}
                 disabled={pinnedPanelIds.length === 0}
-                className="flex-1 py-1.5 px-2 bg-slate-900 border border-slate-800 hover:border-slate-700 hover:text-slate-300 text-slate-500 rounded text-[9px] font-mono uppercase tracking-wider transition-all disabled:opacity-40"
+                className="flex-1 py-1.5 px-2 bg-slate-900 border border-slate-800 hover:border-slate-700 hover:text-slate-300 text-slate-500 rounded text-[9px] font-mono uppercase tracking-wider transition-[color,background-color,border-color,text-decoration-color,fill,stroke,opacity] disabled:opacity-40"
               >
                 Restore All
               </button>
@@ -197,7 +197,7 @@ export const PanelManager: React.FC<PanelManagerProps> = ({
                   onCloseAll();
                 }}
                 disabled={pinnedPanelIds.length === 0}
-                className="flex-1 py-1.5 px-2 bg-rose-600/30 border border-rose-500/60 hover:bg-rose-600 hover:text-white text-rose-300 font-bold rounded text-[9px] font-mono uppercase tracking-wider transition-all disabled:opacity-40 shadow-[0_0_8px_rgba(244,63,94,0.3)]"
+                className="flex-1 py-1.5 px-2 bg-rose-600/30 border border-rose-500/60 hover:bg-rose-600 hover:text-white text-rose-300 font-bold rounded text-[9px] font-mono uppercase tracking-wider transition-[color,background-color,border-color,text-decoration-color,fill,stroke,opacity] disabled:opacity-40 shadow-[0_0_8px_rgba(244,63,94,0.3)]"
               >
                 Close All
               </button>
@@ -220,7 +220,7 @@ export const PanelManager: React.FC<PanelManagerProps> = ({
                       if (panel.kind === 'node') onPinNode(panel.nodeId);
                       else onBringToFront(panel.id);
                     }}
-                    className={`flex items-center justify-between p-1.5 rounded-md text-xs cursor-pointer transition-all ${
+                    className={`flex items-center justify-between p-1.5 rounded-md text-xs cursor-pointer transition-colors ${
                       panel.isFocused
                         ? 'bg-amber-950/20 border border-amber-500/20 text-amber-300'
                         : 'hover:bg-slate-900/50 text-slate-400 hover:text-slate-200 border border-transparent'
@@ -262,7 +262,7 @@ export const PanelManager: React.FC<PanelManagerProps> = ({
                               CyberSynth.playClick();
                               onCloseNode(panel.nodeId);
                             }}
-                            className="w-5 h-5 rounded-full bg-rose-600/90 text-white hover:bg-rose-500 border border-rose-400/80 flex items-center justify-center shadow-[0_0_6px_rgba(244,63,94,0.4)] transition-all font-bold shrink-0 ml-1 cursor-pointer"
+                            className="w-5 h-5 rounded-full bg-rose-600/90 text-white hover:bg-rose-500 border border-rose-400/80 flex items-center justify-center shadow-[0_0_6px_rgba(244,63,94,0.4)] transition-colors font-bold shrink-0 ml-1 cursor-pointer"
                             title="Close this node"
                           >
                             <i className="ri-close-line text-xs font-bold"></i>
@@ -304,7 +304,7 @@ export const PanelManager: React.FC<PanelManagerProps> = ({
                               CyberSynth.playClick();
                               onClosePanel(panel.id);
                             }}
-                            className="w-5 h-5 rounded-full bg-rose-600/90 text-white hover:bg-rose-500 border border-rose-400/80 flex items-center justify-center shadow-[0_0_6px_rgba(244,63,94,0.4)] transition-all font-bold shrink-0 ml-1 cursor-pointer"
+                            className="w-5 h-5 rounded-full bg-rose-600/90 text-white hover:bg-rose-500 border border-rose-400/80 flex items-center justify-center shadow-[0_0_6px_rgba(244,63,94,0.4)] transition-colors font-bold shrink-0 ml-1 cursor-pointer"
                             title="Close / Decommission Node"
                           >
                             <i className="ri-close-line text-xs font-bold"></i>
@@ -323,7 +323,7 @@ export const PanelManager: React.FC<PanelManagerProps> = ({
       {/* Floating Capsule Button */}
       <button
         onClick={handleToggleOpen}
-        className={`pointer-events-auto flex items-center gap-2 px-3 py-1.5 rounded-full border shadow-lg transition-all active:scale-95 ${
+        className={`pointer-events-auto flex items-center gap-2 px-3 py-1.5 rounded-full border shadow-lg transition-[color,background-color,border-color,text-decoration-color,fill,stroke,transform,translate,scale,rotate,box-shadow,filter,backdrop-filter] active:scale-95 ${
           isOpen
             ? 'bg-slate-900 border-cyan-500/50 text-cyan-400 shadow-[0_0_15px_rgba(6,182,212,0.3)]'
             : 'bg-slate-950/80 backdrop-blur-md border-slate-800 hover:border-slate-700 text-slate-400 hover:text-slate-200'

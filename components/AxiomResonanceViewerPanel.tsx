@@ -25,7 +25,7 @@ const AxiomResonanceViewerPanel: React.FC<AxiomResonanceViewerPanelProps> = ({ a
     return (
       <div 
         key={axiom.id + '-' + index} 
-        className={`axiom-entry p-3 my-2 rounded-lg border ${bgColor} ${borderColor} shadow-md transition-all duration-300 hover:shadow-lg hover:border-current`}
+        className={`axiom-entry p-3 my-2 rounded-lg border ${bgColor} ${borderColor} shadow-md transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow] duration-300 hover:shadow-lg hover:border-current`}
         style={{ '--axiom-display-color': seriesColor.replace('text-', 'var(--color-') } as React.CSSProperties} // For potential future use
       >
         <div className="flex items-center mb-2">

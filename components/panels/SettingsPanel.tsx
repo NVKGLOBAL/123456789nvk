@@ -243,7 +243,7 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
             <button
               key={m.id}
               onClick={() => onWorkspaceModeChange(m.id)}
-              className={`p-2.5 rounded-lg border text-left transition-all ${
+              className={`p-2.5 rounded-lg border text-left transition-colors ${
                 workspaceMode === m.id
                   ? 'bg-cyan-950/50 border-cyan-500 text-cyan-200'
                   : 'bg-slate-900/50 border-slate-800 text-slate-400 hover:border-slate-700 hover:text-slate-200'
@@ -385,7 +385,7 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
         </div>
         <button
           onClick={onOpenModelPanel}
-          className="self-start px-3 py-2 bg-cyan-900/30 hover:bg-cyan-900/50 border border-cyan-500/40 text-cyan-200 font-mono text-[11px] rounded transition-all"
+          className="self-start px-3 py-2 bg-cyan-900/30 hover:bg-cyan-900/50 border border-cyan-500/40 text-cyan-200 font-mono text-[11px] rounded transition-colors"
         >
           Open Model Orchestrator
         </button>
@@ -412,7 +412,7 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
           />
           <button
             onClick={saveToken}
-            className="px-3 py-1.5 bg-cyan-900/30 hover:bg-cyan-900/50 border border-cyan-500/40 text-cyan-200 font-mono text-[11px] rounded transition-all shrink-0"
+            className="px-3 py-1.5 bg-cyan-900/30 hover:bg-cyan-900/50 border border-cyan-500/40 text-cyan-200 font-mono text-[11px] rounded transition-colors shrink-0"
           >
             Save for session
           </button>
@@ -469,7 +469,7 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
             />
             <button
               onClick={saveRelayToken}
-              className="px-3 py-1.5 bg-cyan-900/30 hover:bg-cyan-900/50 border border-cyan-500/40 text-cyan-200 font-mono text-[11px] rounded transition-all shrink-0"
+              className="px-3 py-1.5 bg-cyan-900/30 hover:bg-cyan-900/50 border border-cyan-500/40 text-cyan-200 font-mono text-[11px] rounded transition-colors shrink-0"
             >
               Save token
             </button>
@@ -491,7 +491,7 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
         {relayTokenSet && (
           <button
             onClick={() => { onRelayTokenClear(); setRelayTokenMsg('Desktop token cleared.'); }}
-            className="self-start px-3 py-1.5 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-mono text-[11px] rounded transition-all"
+            className="self-start px-3 py-1.5 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-mono text-[11px] rounded transition-colors"
           >
             Clear saved token
           </button>
@@ -502,7 +502,7 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
             onClick={onRelayToggleRunning}
             disabled={!relayConfigured}
             title={!relayConfigured ? 'Enable the relay and set the relay URL + desktop token first.' : undefined}
-            className="px-3 py-2 bg-cyan-900/30 hover:bg-cyan-900/50 border border-cyan-500/40 text-cyan-200 font-mono text-[11px] rounded transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+            className="px-3 py-2 bg-cyan-900/30 hover:bg-cyan-900/50 border border-cyan-500/40 text-cyan-200 font-mono text-[11px] rounded transition-[color,background-color,border-color,text-decoration-color,fill,stroke,opacity] disabled:opacity-40 disabled:cursor-not-allowed"
           >
             {relayRunning ? 'Stop relay' : 'Start relay'}
           </button>
@@ -510,7 +510,7 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
             onClick={generatePairing}
             disabled={!relayRunning}
             title={!relayRunning ? 'Start the relay first.' : undefined}
-            className="px-3 py-2 bg-cyan-900/30 hover:bg-cyan-900/50 border border-cyan-500/40 text-cyan-200 font-mono text-[11px] rounded transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+            className="px-3 py-2 bg-cyan-900/30 hover:bg-cyan-900/50 border border-cyan-500/40 text-cyan-200 font-mono text-[11px] rounded transition-[color,background-color,border-color,text-decoration-color,fill,stroke,opacity] disabled:opacity-40 disabled:cursor-not-allowed"
           >
             Generate pairing code
           </button>
@@ -518,7 +518,7 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
             onClick={disconnectAll}
             disabled={!relayRunning}
             title={!relayRunning ? 'Start the relay first.' : undefined}
-            className="px-3 py-2 bg-red-900/20 hover:bg-red-900/40 border border-red-500/40 text-red-300 font-mono text-[11px] rounded transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+            className="px-3 py-2 bg-red-900/20 hover:bg-red-900/40 border border-red-500/40 text-red-300 font-mono text-[11px] rounded transition-[color,background-color,border-color,text-decoration-color,fill,stroke,opacity] disabled:opacity-40 disabled:cursor-not-allowed"
           >
             Disconnect all phones
           </button>
@@ -584,7 +584,7 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
         <div className="flex flex-wrap gap-2">
           <button
             onClick={onOpenTutorial}
-            className="px-3 py-2 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-mono text-[11px] rounded transition-all"
+            className="px-3 py-2 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-mono text-[11px] rounded transition-colors"
           >
             Replay first-run tour
           </button>
@@ -594,7 +594,7 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
                 onResetWorkspace();
               }
             }}
-            className="px-3 py-2 bg-amber-900/20 hover:bg-amber-900/40 border border-amber-500/40 text-amber-300 font-mono text-[11px] rounded transition-all"
+            className="px-3 py-2 bg-amber-900/20 hover:bg-amber-900/40 border border-amber-500/40 text-amber-300 font-mono text-[11px] rounded transition-colors"
           >
             Reset workspace
           </button>

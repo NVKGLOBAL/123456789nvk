@@ -86,7 +86,7 @@ export const GlobalControlHub: React.FC<GlobalControlHubProps> = ({
           setIsCollapsed(!isCollapsed);
           CyberSynth.playClick();
         }}
-        className="bg-black/80 backdrop-blur-md border border-cyan-500/30 p-2 md:p-3 rounded-full text-cyan-400 shadow-[0_0_15px_rgba(0,255,179,0.2)] hover:bg-cyan-500/10 transition-all"
+        className="bg-black/80 backdrop-blur-md border border-cyan-500/30 p-2 md:p-3 rounded-full text-cyan-400 shadow-[0_0_15px_rgba(0,255,179,0.2)] hover:bg-cyan-500/10 transition-[color,background-color,border-color,text-decoration-color,fill,stroke,opacity]"
         title={isCollapsed ? "Open Control Hub" : "Close Control Hub"}
       >
         <i className={`ri-settings-3-line text-lg md:text-xl ${!isCollapsed ? 'rotate-90' : ''} transition-transform duration-300`}></i>
@@ -118,7 +118,7 @@ export const GlobalControlHub: React.FC<GlobalControlHubProps> = ({
                   type="button"
                   onClick={toggleSound}
                   className={`p-1 rounded hover:bg-cyan-500/10 text-[11px] flex items-center justify-center transition-colors cursor-pointer ${isMuted ? 'text-red-400' : 'text-cyan-400'}`}
-                  title={isMuted ? "Unmute Sound" : "Mute Sound"}
+                  aria-label={isMuted ? "Unmute Sound" : "Mute Sound"} title={isMuted ? "Unmute Sound" : "Mute Sound"}
                 >
                   <i className={isMuted ? "ri-volume-mute-line" : "ri-volume-up-line"}></i>
                 </button>
@@ -132,7 +132,7 @@ export const GlobalControlHub: React.FC<GlobalControlHubProps> = ({
                 <button
                   type="button"
                   onClick={() => onWorkspaceModeChange?.('3d')}
-                  className={`py-1 text-[10px] font-mono rounded tracking-wider uppercase transition-all ${
+                  className={`py-1 text-[10px] font-mono rounded tracking-wider uppercase transition-colors ${
                     workspaceMode === '3d'
                       ? 'bg-cyan-500/20 border border-cyan-500 text-cyan-400'
                       : 'text-slate-500 hover:text-slate-300'
@@ -143,7 +143,7 @@ export const GlobalControlHub: React.FC<GlobalControlHubProps> = ({
                 <button
                   type="button"
                   onClick={() => onWorkspaceModeChange?.('2d')}
-                  className={`py-1 text-[10px] font-mono rounded tracking-wider uppercase transition-all ${
+                  className={`py-1 text-[10px] font-mono rounded tracking-wider uppercase transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow] ${
                     workspaceMode === '2d'
                       ? 'bg-emerald-500/20 border border-emerald-500 text-emerald-400 shadow-[0_0_8px_rgba(16,185,129,0.2)]'
                       : 'text-slate-500 hover:text-slate-300'
@@ -199,13 +199,13 @@ export const GlobalControlHub: React.FC<GlobalControlHubProps> = ({
             <div className="flex gap-2">
               <button 
                 onClick={onOpenAllPanels}
-                className="flex-1 bg-emerald-900/20 hover:bg-emerald-900/40 border border-emerald-500/30 text-emerald-400 font-mono text-[10px] py-1.5 rounded transition-all flex items-center justify-center gap-1"
+                className="flex-1 bg-emerald-900/20 hover:bg-emerald-900/40 border border-emerald-500/30 text-emerald-400 font-mono text-[10px] py-1.5 rounded transition-colors flex items-center justify-center gap-1"
               >
                 <i className="ri-layout-grid-line"></i> Open All
               </button>
               <button 
                 onClick={onCloseAllPanels}
-                className="flex-1 bg-red-900/20 hover:bg-red-900/40 border border-red-500/30 text-red-400 font-mono text-[10px] py-1.5 rounded transition-all flex items-center justify-center gap-1"
+                className="flex-1 bg-red-900/20 hover:bg-red-900/40 border border-red-500/30 text-red-400 font-mono text-[10px] py-1.5 rounded transition-colors flex items-center justify-center gap-1"
               >
                 <i className="ri-close-circle-line"></i> Close All
               </button>
@@ -247,14 +247,14 @@ export const GlobalControlHub: React.FC<GlobalControlHubProps> = ({
                         };
                         input.click();
                       }}
-                      className="flex-1 bg-emerald-900/20 hover:bg-emerald-900/40 border border-emerald-500/30 text-emerald-400 font-mono text-[9px] py-1 rounded transition-all flex items-center justify-center gap-1"
+                      className="flex-1 bg-emerald-900/20 hover:bg-emerald-900/40 border border-emerald-500/30 text-emerald-400 font-mono text-[9px] py-1 rounded transition-colors flex items-center justify-center gap-1"
                     >
                       <i className="ri-image-add-line"></i> Add Photos
                     </button>
                     {photoSources && photoSources.length > 0 && (
                       <button 
                         onClick={() => onUpdateSettings({ photoSources: [] })}
-                        className="bg-red-900/20 hover:bg-red-900/40 border border-red-500/30 text-red-400 font-mono text-[9px] px-2 rounded transition-all"
+                        className="bg-red-900/20 hover:bg-red-900/40 border border-red-500/30 text-red-400 font-mono text-[9px] px-2 rounded transition-colors"
                         title="Clear Photos"
                       >
                         <i className="ri-delete-bin-line"></i>
@@ -402,7 +402,7 @@ export const GlobalControlHub: React.FC<GlobalControlHubProps> = ({
               <button
                 onClick={onSynthesize}
                 disabled={isSynthesizing}
-                className="bg-cyan-900/30 hover:bg-cyan-800/50 border border-cyan-500/50 text-cyan-300 font-mono text-xs py-2 px-4 rounded transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="bg-cyan-900/30 hover:bg-cyan-800/50 border border-cyan-500/50 text-cyan-300 font-mono text-xs py-2 px-4 rounded transition-[color,background-color,border-color,text-decoration-color,fill,stroke,opacity] flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isSynthesizing ? (
                   <><i className="ri-loader-4-line animate-spin"></i> Synthesizing...</>
@@ -414,7 +414,7 @@ export const GlobalControlHub: React.FC<GlobalControlHubProps> = ({
               {onSpawnOrbSystem && (
                 <button
                   onClick={onSpawnOrbSystem}
-                  className="bg-purple-900/30 hover:bg-purple-800/50 border border-purple-500/50 text-purple-300 font-mono text-xs py-2 px-4 rounded transition-all flex items-center justify-center gap-2"
+                  className="bg-purple-900/30 hover:bg-purple-800/50 border border-purple-500/50 text-purple-300 font-mono text-xs py-2 px-4 rounded transition-colors flex items-center justify-center gap-2"
                 >
                   <i className="ri-add-circle-line"></i> Spawn Orb System
                 </button>

@@ -265,7 +265,7 @@ const MessagingPanel: React.FC = () => {
 
             <button 
               onClick={() => setIsCalling(false)}
-              className="py-2.5 px-6 bg-rose-600 hover:bg-rose-500 text-white rounded-full text-xs font-bold font-mono tracking-widest uppercase cursor-pointer transition-all"
+              className="py-2.5 px-6 bg-rose-600 hover:bg-rose-500 text-white rounded-full text-xs font-bold font-mono tracking-widest uppercase cursor-pointer transition-[color,background-color,border-color,text-decoration-color,fill,stroke,width,height,max-width,max-height]"
             >
               Disconnect
             </button>
@@ -298,7 +298,7 @@ const MessagingPanel: React.FC = () => {
               <div 
                 key={contact.id}
                 onClick={() => setActiveContactId(contact.id)}
-                className={`p-2.5 rounded-lg flex items-start gap-2.5 cursor-pointer border transition-all ${
+                className={`p-2.5 rounded-lg flex items-start gap-2.5 cursor-pointer border transition-colors ${
                   isActive 
                     ? 'bg-slate-900 border-slate-700/60 text-white shadow' 
                     : 'bg-transparent border-transparent hover:bg-white/5'
@@ -394,10 +394,10 @@ const MessagingPanel: React.FC = () => {
               className="flex-grow bg-transparent border-none outline-none text-white placeholder-slate-600 font-sans px-1 text-xs py-1.5 focus:ring-0 min-w-0"
               autoFocus
             />
-            <button 
+            <button aria-label="Send message" 
               type="submit" 
               disabled={!input.trim()}
-              className={`text-lg p-1 transition-all ${input.trim() ? 'text-cyan-400 hover:text-cyan-300 hover:scale-105 shrink-0 cursor-pointer' : 'text-slate-700'}`}
+              className={`text-lg p-1 transition-[color,background-color,border-color,text-decoration-color,fill,stroke,transform,translate,scale,rotate] ${input.trim() ? 'text-cyan-400 hover:text-cyan-300 hover:scale-105 shrink-0 cursor-pointer' : 'text-slate-700'}`}
             >
               <i className="ri-send-plane-fill"></i>
             </button>

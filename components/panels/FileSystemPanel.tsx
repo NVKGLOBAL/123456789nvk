@@ -348,19 +348,19 @@ const FileSystemPanel: React.FC = () => {
         <div className="flex">
           <button 
             onClick={() => setActiveTab('files')}
-            className={`px-4 py-3 text-[10px] uppercase tracking-widest font-mono border-b-2 transition-all flex items-center gap-2 ${activeTab === 'files' ? 'border-cyan-500 text-cyan-400 bg-cyan-500/5 font-semibold' : 'border-transparent text-slate-500 hover:text-slate-300'}`}
+            className={`px-4 py-3 text-[10px] uppercase tracking-widest font-mono border-b-2 transition-colors flex items-center gap-2 ${activeTab === 'files' ? 'border-cyan-500 text-cyan-400 bg-cyan-500/5 font-semibold' : 'border-transparent text-slate-500 hover:text-slate-300'}`}
           >
             <i className="ri-folder-open-line"></i> File Explorer
           </button>
           <button 
             onClick={() => setActiveTab('shell')}
-            className={`px-4 py-3 text-[10px] uppercase tracking-widest font-mono border-b-2 transition-all flex items-center gap-2 ${activeTab === 'shell' ? 'border-purple-500 text-purple-400 bg-purple-500/5 font-semibold' : 'border-transparent text-slate-500 hover:text-slate-300'}`}
+            className={`px-4 py-3 text-[10px] uppercase tracking-widest font-mono border-b-2 transition-colors flex items-center gap-2 ${activeTab === 'shell' ? 'border-purple-500 text-purple-400 bg-purple-500/5 font-semibold' : 'border-transparent text-slate-500 hover:text-slate-300'}`}
           >
             <i className="ri-terminal-box-line"></i> Terminal
           </button>
           <button 
             onClick={() => setActiveTab('projects')}
-            className={`px-4 py-3 text-[10px] uppercase tracking-widest font-mono border-b-2 transition-all flex items-center gap-2 ${activeTab === 'projects' ? 'border-emerald-500 text-emerald-400 bg-emerald-500/5 font-semibold' : 'border-transparent text-slate-500 hover:text-slate-300'}`}
+            className={`px-4 py-3 text-[10px] uppercase tracking-widest font-mono border-b-2 transition-colors flex items-center gap-2 ${activeTab === 'projects' ? 'border-emerald-500 text-emerald-400 bg-emerald-500/5 font-semibold' : 'border-transparent text-slate-500 hover:text-slate-300'}`}
           >
             <i className="ri-code-s-line"></i> Build Workspace
           </button>
@@ -370,7 +370,7 @@ const FileSystemPanel: React.FC = () => {
           <div className="px-3 flex gap-2">
             <button 
               onClick={() => setIsCreating(true)}
-              className="py-1 px-2.5 bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 text-cyan-300 rounded text-[9px] uppercase font-mono tracking-wider flex items-center gap-1 transition-all"
+              className="py-1 px-2.5 bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 text-cyan-300 rounded text-[9px] uppercase font-mono tracking-wider flex items-center gap-1 transition-colors"
             >
               <i className="ri-add-line"></i> New File
             </button>
@@ -408,7 +408,7 @@ const FileSystemPanel: React.FC = () => {
                 onClick={handleGoBack} 
                 disabled={historyIndex === 0}
                 className="hover:text-white disabled:opacity-25 p-1 hover:bg-white/5 rounded"
-                title="Back"
+                aria-label="Back" title="Back"
               >
                 <i className="ri-arrow-left-line text-base"></i>
               </button>
@@ -416,7 +416,7 @@ const FileSystemPanel: React.FC = () => {
                 onClick={handleGoForward}
                 disabled={historyIndex === pathHistory.length - 1}
                 className="hover:text-white disabled:opacity-25 p-1 hover:bg-white/5 rounded"
-                title="Forward"
+                aria-label="Forward" title="Forward"
               >
                 <i className="ri-arrow-right-line text-base"></i>
               </button>
@@ -424,7 +424,7 @@ const FileSystemPanel: React.FC = () => {
                 onClick={handleGoUp}
                 disabled={currentPath === 'uploads'}
                 className="hover:text-white disabled:opacity-25 p-1 hover:bg-white/5 rounded"
-                title="Up"
+                aria-label="Up" title="Up"
               >
                 <i className="ri-arrow-up-line text-base"></i>
               </button>
@@ -439,7 +439,7 @@ const FileSystemPanel: React.FC = () => {
               
               <button 
                 onClick={() => fileInputRef.current?.click()} 
-                className="py-1 px-2 hover:bg-emerald-500/10 border border-emerald-500/20 rounded text-emerald-400 hover:text-emerald-300 transition-all text-[9px] uppercase font-mono tracking-wider flex items-center gap-1"
+                className="py-1 px-2 hover:bg-emerald-500/10 border border-emerald-500/20 rounded text-emerald-400 hover:text-emerald-300 transition-colors text-[9px] uppercase font-mono tracking-wider flex items-center gap-1"
                 title="Upload custom diagnostic file"
               >
                 <i className="ri-upload-cloud-2-line"></i> Upload
@@ -463,7 +463,7 @@ const FileSystemPanel: React.FC = () => {
               <button 
                 onClick={fetchFiles} 
                 className="p-1 rounded hover:text-slate-300 hover:bg-white/5"
-                title="Refresh File Index"
+                aria-label="Refresh File Index" title="Refresh File Index"
               >
                 <i className="ri-refresh-line text-base"></i>
               </button>
@@ -502,7 +502,7 @@ const FileSystemPanel: React.FC = () => {
                           }
                         }}
                         disabled={isSaving}
-                        className={`py-1 px-3 rounded text-[10px] uppercase font-mono font-medium tracking-widest flex items-center gap-1.5 shadow transition-all cursor-pointer ${
+                        className={`py-1 px-3 rounded text-[10px] uppercase font-mono font-medium tracking-widest flex items-center gap-1.5 shadow transition-colors cursor-pointer ${
                           isEditing 
                             ? 'bg-emerald-600 hover:bg-emerald-500 text-white' 
                             : 'bg-cyan-500/10 text-cyan-300 hover:bg-cyan-500/20 border border-cyan-500/30'
@@ -526,7 +526,7 @@ const FileSystemPanel: React.FC = () => {
 
                     <button 
                       onClick={() => handleDownload(selectedFile.name)} 
-                      className="p-1.5 bg-slate-800/60 hover:bg-slate-800 hover:text-emerald-400 rounded transition-all text-xs" 
+                      className="p-1.5 bg-slate-800/60 hover:bg-slate-800 hover:text-emerald-400 rounded transition-colors text-xs" 
                       title="Download"
                     >
                       <i className="ri-download-2-line"></i>
@@ -534,7 +534,7 @@ const FileSystemPanel: React.FC = () => {
 
                     <button 
                       onClick={() => handleDeleteFile(selectedFile.name)}
-                      className="p-1.5 bg-slate-800/60 hover:bg-rose-950 hover:text-rose-400 rounded transition-all text-xs"
+                      className="p-1.5 bg-slate-800/60 hover:bg-rose-950 hover:text-rose-400 rounded transition-colors text-xs"
                       title="Delete File"
                     >
                       <i className="ri-delete-bin-line"></i>
@@ -542,7 +542,7 @@ const FileSystemPanel: React.FC = () => {
 
                     <button 
                       onClick={() => { setIsViewing(false); setIsEditing(false); }} 
-                      className="p-1.5 bg-slate-800/60 hover:bg-slate-800 text-slate-400 hover:text-slate-100 rounded transition-all text-xs"
+                      className="p-1.5 bg-slate-800/60 hover:bg-slate-800 text-slate-400 hover:text-slate-100 rounded transition-colors text-xs"
                     >
                       <i className="ri-close-line"></i>
                     </button>
@@ -583,7 +583,7 @@ const FileSystemPanel: React.FC = () => {
                       <p className="text-xs font-mono uppercase tracking-widest text-slate-400">Preview not available for this format.</p>
                       <button 
                         onClick={() => handleDownload(selectedFile.name)} 
-                        className="px-5 py-2 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 rounded transition-all text-[10px] font-mono uppercase tracking-widest"
+                        className="px-5 py-2 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 rounded transition-colors text-[10px] font-mono uppercase tracking-widest"
                       >
                         Download file raw
                       </button>
@@ -611,7 +611,7 @@ const FileSystemPanel: React.FC = () => {
                     draggable={true}
                     onDragStart={(e) => handleDragStart(e, file)}
                     onDragEnd={handleDragEnd}
-                    className="flex flex-col items-center justify-between p-3.5 rounded-lg border border-white/5 bg-slate-900/10 hover:bg-slate-900/80 hover:border-cyan-500/25 cursor-pointer group transition-all relative cursor-grab active:cursor-grabbing"
+                    className="flex flex-col items-center justify-between p-3.5 rounded-lg border border-white/5 bg-slate-900/10 hover:bg-slate-900/80 hover:border-cyan-500/25 cursor-pointer group transition-colors relative cursor-grab active:cursor-grabbing"
                   >
                     <button 
                       onClick={(e) => handleDeleteFile(file.name, e)}
@@ -652,7 +652,7 @@ const FileSystemPanel: React.FC = () => {
                       draggable={true}
                       onDragStart={(e) => handleDragStart(e, file)}
                       onDragEnd={handleDragEnd}
-                      className="border-b border-slate-900/60 hover:bg-slate-900/50 cursor-pointer transition-all group cursor-grab active:cursor-grabbing"
+                      className="border-b border-slate-900/60 hover:bg-slate-900/50 cursor-pointer transition-colors group cursor-grab active:cursor-grabbing"
                     >
                       <td className="py-2.5 flex items-center gap-3">
                         <i className={`${getIcon(file.type, file.name)} text-lg shrink-0`}></i>
@@ -722,7 +722,7 @@ const FileSystemPanel: React.FC = () => {
         <div className="flex-grow p-4 overflow-y-auto custom-scrollbar">
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
             {projects.map((project, i) => (
-              <div key={i} className="bg-slate-900 border border-slate-800 p-4 rounded-lg hover:border-emerald-500/50 transition-all group flex flex-col justify-between">
+              <div key={i} className="bg-slate-900 border border-slate-800 p-4 rounded-lg hover:border-emerald-500/50 transition-colors group flex flex-col justify-between">
                 <div>
                   <div className="flex justify-between items-start mb-3">
                     <h4 className="text-white font-mono text-sm group-hover:text-emerald-400 transition-colors">{project.name}</h4>

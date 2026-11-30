@@ -157,7 +157,7 @@ const ClockTimerPanel: React.FC = () => {
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
-              className={`px-3 py-1.5 rounded-md text-[9px] uppercase tracking-wider font-bold transition-all cursor-pointer ${
+              className={`px-3 py-1.5 rounded-md text-[9px] uppercase tracking-wider font-bold transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow] cursor-pointer ${
                 activeTab === tab 
                   ? 'bg-slate-800 text-white shadow shadow-black' 
                   : 'text-slate-500 hover:text-slate-300'
@@ -176,7 +176,7 @@ const ClockTimerPanel: React.FC = () => {
               <button
                 key={theme.id}
                 onClick={() => setActiveTheme(theme.id)}
-                className={`w-3.5 h-3.5 rounded-full transition-all cursor-pointer border ${
+                className={`w-3.5 h-3.5 rounded-full transition-[color,background-color,border-color,text-decoration-color,fill,stroke,transform,translate,scale,rotate,opacity] cursor-pointer border ${
                   theme.id === 'slate' ? 'bg-sky-500 border-sky-450' : theme.id === 'cyber' ? 'bg-fuchsia-500 border-fuchsia-450' : 'bg-amber-500 border-amber-450'
                 } ${activeTheme === theme.id ? 'scale-110 ring-2 ring-white/20' : 'opacity-40 hover:opacity-85'}`}
                 title={theme.name}
@@ -214,7 +214,7 @@ const ClockTimerPanel: React.FC = () => {
                   minute: '2-digit' 
                 });
                 return (
-                  <div key={idx} className="bg-slate-900/30 p-2.5 rounded-lg border border-white/5 hover:border-slate-850 transition-all flex flex-col">
+                  <div key={idx} className="bg-slate-900/30 p-2.5 rounded-lg border border-white/5 hover:border-slate-850 transition-colors flex flex-col">
                     <div className="flex items-center gap-1.5 text-slate-500">
                       <i className={`${clock.icon} text-slate-400 text-xs`}></i>
                       <span className="text-[8.5px] uppercase tracking-wider font-semibold truncate">{clock.name}</span>
@@ -243,7 +243,7 @@ const ClockTimerPanel: React.FC = () => {
             <div className="flex gap-3 justify-center w-full">
               <button 
                 onClick={() => setIsSwRunning(!isSwRunning)}
-                className={`py-1.5 px-5 rounded-full text-[10px] uppercase tracking-wider font-bold transition-all cursor-pointer ${
+                className={`py-1.5 px-5 rounded-full text-[10px] uppercase tracking-wider font-bold transition-colors cursor-pointer ${
                   isSwRunning 
                     ? 'bg-rose-500/15 text-rose-400 border border-rose-500/40 hover:bg-rose-500/25' 
                     : 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/40 hover:bg-emerald-500/25'
@@ -259,14 +259,14 @@ const ClockTimerPanel: React.FC = () => {
                   }
                 }}
                 disabled={!isSwRunning}
-                className="py-1.5 px-5 rounded-full text-[10px] uppercase tracking-wider font-bold bg-slate-800/60 border border-white/5 text-slate-400 hover:text-white disabled:opacity-25 transition-all cursor-pointer"
+                className="py-1.5 px-5 rounded-full text-[10px] uppercase tracking-wider font-bold bg-slate-800/60 border border-white/5 text-slate-400 hover:text-white disabled:opacity-25 transition-[color,background-color,border-color,text-decoration-color,fill,stroke,opacity] cursor-pointer"
               >
                 LAP
               </button>
 
               <button 
                 onClick={() => { setIsSwRunning(false); setStopwatchTime(0); setLaps([]); }}
-                className="py-1.5 px-5 rounded-full text-[10px] uppercase tracking-wider font-bold bg-slate-800/80 border border-white/5 text-slate-400 hover:text-white hover:bg-slate-700 transition-all cursor-pointer"
+                className="py-1.5 px-5 rounded-full text-[10px] uppercase tracking-wider font-bold bg-slate-800/80 border border-white/5 text-slate-400 hover:text-white hover:bg-slate-700 transition-colors cursor-pointer"
               >
                 RESET
               </button>
@@ -282,7 +282,7 @@ const ClockTimerPanel: React.FC = () => {
                 {laps.map((lap, idx) => (
                   <div key={idx} className="flex justify-between text-[10px] py-0.5 border-b border-white/5 last:border-0 font-mono text-slate-400">
                     <span className="text-slate-600">LAP {laps.length - idx}</span>
-                    <span className="font-semibold text-slate-300">{formatStopwatch(lap)}</span>
+                    <span className="font-semibold text-slate-300 tabular-nums">{formatStopwatch(lap)}</span>
                   </div>
                 ))}
               </div>
@@ -302,7 +302,7 @@ const ClockTimerPanel: React.FC = () => {
             {/* Progress Visualizer Bar */}
             <div className="w-full h-1 bg-slate-900 rounded-full overflow-hidden">
               <div 
-                className="h-full bg-cyan-400 transition-all duration-1000" 
+                className="h-full bg-cyan-400 transition-[width,height,max-width,max-height] duration-1000" 
                 style={{ width: `${(countdownRemaining / Math.max(1, countdownDuration)) * 100}%` }}
               />
             </div>
@@ -318,7 +318,7 @@ const ClockTimerPanel: React.FC = () => {
                     setCountdownRemaining(mins * 60);
                     setIsCdRunning(false);
                   }}
-                  className={`py-0.5 px-2 text-[8px] font-bold rounded border transition-all cursor-pointer ${
+                  className={`py-0.5 px-2 text-[8px] font-bold rounded border transition-colors cursor-pointer ${
                     cdInput === mins.toString() 
                       ? 'bg-cyan-500/15 border-cyan-500/45 text-cyan-300' 
                       : 'bg-slate-900/50 border-white/5 text-slate-500 hover:text-slate-300'
@@ -339,7 +339,7 @@ const ClockTimerPanel: React.FC = () => {
                 step="0.5"
                 value={cdInput}
                 onChange={(e) => setCdInput(e.target.value)}
-                className="bg-transparent text-xs w-16 text-center text-white border-b border-white/10 outline-none p-0.5"
+                className="bg-transparent text-xs w-16 text-center text-white border-b border-white/10 outline-none focus:ring-2 focus:ring-cyan-400 p-0.5"
               />
               <button 
                 onClick={handleSetCountdown}
@@ -353,7 +353,7 @@ const ClockTimerPanel: React.FC = () => {
             <div className="flex gap-3 justify-center mt-2">
               <button 
                 onClick={() => setIsCdRunning(!isCdRunning)}
-                className={`py-1.5 px-6 rounded-full text-[10px] uppercase tracking-wider font-bold transition-all cursor-pointer ${
+                className={`py-1.5 px-6 rounded-full text-[10px] uppercase tracking-wider font-bold transition-colors cursor-pointer ${
                   isCdRunning 
                     ? 'bg-rose-500/15 text-rose-400 border border-rose-500/40 hover:bg-rose-500/25' 
                     : 'bg-cyan-500/15 text-cyan-400 border border-cyan-500/40 hover:bg-cyan-500/25'
@@ -363,7 +363,7 @@ const ClockTimerPanel: React.FC = () => {
               </button>
               <button 
                 onClick={() => { setIsCdRunning(false); setCountdownRemaining(countdownDuration); }}
-                className="py-1.5 px-5 rounded-full text-[10px] uppercase tracking-wider font-bold bg-slate-800/50 border border-white/5 text-slate-400 hover:text-white hover:bg-slate-700 transition-all cursor-pointer"
+                className="py-1.5 px-5 rounded-full text-[10px] uppercase tracking-wider font-bold bg-slate-800/50 border border-white/5 text-slate-400 hover:text-white hover:bg-slate-700 transition-colors cursor-pointer"
               >
                 RESET
               </button>
@@ -384,7 +384,7 @@ const ClockTimerPanel: React.FC = () => {
               </span>
             </div>
 
-            <div className="text-4xl text-fuchsia-300 py-2 font-semibold">
+            <div className="text-4xl text-fuchsia-300 py-2 font-semibold tabular-nums">
               {formatSeconds(pomoTimeLeft)}
             </div>
 
@@ -395,7 +395,7 @@ const ClockTimerPanel: React.FC = () => {
                 type="text"
                 value={pomoTask}
                 onChange={(e) => setPomoTask(e.target.value)}
-                className="bg-transparent border-none text-xs font-semibold text-white outline-none w-full p-0"
+                className="bg-transparent border-none text-xs font-semibold text-white outline-none focus:ring-2 focus:ring-cyan-400 w-full p-0"
                 placeholder="Name your focus task..."
               />
             </div>
@@ -411,7 +411,7 @@ const ClockTimerPanel: React.FC = () => {
               {!isPomoRunning && pomoState === 'idle' ? (
                 <button
                   onClick={handleStartPomo}
-                  className="py-1.5 px-6 rounded-full text-[10px] bg-fuchsia-500/15 border border-fuchsia-550/30 text-fuchsia-300 hover:bg-fuchsia-500/25 transition-all text-center uppercase tracking-widest font-bold cursor-pointer"
+                  className="py-1.5 px-6 rounded-full text-[10px] bg-fuchsia-500/15 border border-fuchsia-550/30 text-fuchsia-300 hover:bg-fuchsia-500/25 transition-colors text-center uppercase tracking-widest font-bold cursor-pointer"
                 >
                   Activate Focus Mode
                 </button>

@@ -193,7 +193,7 @@ PLACEMENT: [Suggest a mythic or structural placement (e.g., "Vault of Whispering
         {displayInterpretations.map((item) => (
           <div 
             key={item.id} 
-            className="interpretation-card bg-slate-900/70 border border-emerald-600/40 rounded-lg shadow-lg p-3 transition-all duration-300 ease-in-out hover:shadow-emerald-400/40 hover:border-emerald-500/70 hover:scale-[1.03] flex flex-col cursor-pointer h-full"
+            className="interpretation-card bg-slate-900/70 border border-emerald-600/40 rounded-lg shadow-lg p-3 transition-[color,background-color,border-color,text-decoration-color,fill,stroke,transform,translate,scale,rotate,box-shadow] duration-300 ease-in-out hover:shadow-emerald-400/40 hover:border-emerald-500/70 hover:scale-[1.03] flex flex-col cursor-pointer h-full"
             onClick={() => handleInterpretationFocus(item)}
             role="article"
             aria-labelledby={`dreambloom-title-${item.id}`}

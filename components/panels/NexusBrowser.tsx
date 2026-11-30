@@ -201,7 +201,7 @@ const NexusBrowser: React.FC<NexusBrowserProps> = ({ onOpenNewWindow, initialUrl
           <div 
             key={tab.id}
             onClick={() => setActiveTabId(tab.id)}
-            className={`group flex items-center gap-2 px-3 py-1.5 rounded-t-lg text-[10px] font-mono cursor-pointer transition-all min-w-[120px] max-w-[200px] border-t border-x ${
+            className={`group flex items-center gap-2 px-3 py-1.5 rounded-t-lg text-[10px] font-mono cursor-pointer transition-colors min-w-[120px] max-w-[200px] border-t border-x ${
               activeTabId === tab.id 
                 ? 'bg-slate-950 border-cyan-500/50 text-cyan-400' 
                 : 'bg-slate-900/50 border-transparent text-slate-500 hover:bg-slate-800'
@@ -220,7 +220,7 @@ const NexusBrowser: React.FC<NexusBrowserProps> = ({ onOpenNewWindow, initialUrl
         <button 
             onClick={handleAddTab}
             className="p-1.5 text-slate-500 hover:text-cyan-400 transition-colors"
-            title="New Tab"
+            aria-label="New Tab" title="New Tab"
         >
             <i className="ri-add-line"></i>
         </button>
@@ -232,29 +232,29 @@ const NexusBrowser: React.FC<NexusBrowserProps> = ({ onOpenNewWindow, initialUrl
           <button 
             onClick={handleBack} 
             disabled={activeTab.historyIndex === 0}
-            className="p-1.5 hover:bg-slate-800 rounded-full disabled:opacity-20 text-cyan-400 transition-all"
-            title="Back"
+            className="p-1.5 hover:bg-slate-800 rounded-full disabled:opacity-20 text-cyan-400 transition-[color,background-color,border-color,text-decoration-color,fill,stroke,opacity]"
+            aria-label="Back" title="Back"
           >
             <i className="ri-arrow-left-line"></i>
           </button>
           <button 
             onClick={handleForward} 
             disabled={activeTab.historyIndex >= activeTab.history.length - 1}
-            className="p-1.5 hover:bg-slate-800 rounded-full disabled:opacity-20 text-cyan-400 transition-all"
+            className="p-1.5 hover:bg-slate-800 rounded-full disabled:opacity-20 text-cyan-400 transition-[color,background-color,border-color,text-decoration-color,fill,stroke,opacity]"
             title="Forward"
           >
             <i className="ri-arrow-right-line"></i>
           </button>
           <button 
             onClick={handleReload} 
-            className="p-1.5 hover:bg-slate-800 rounded-full text-cyan-400 transition-all"
-            title="Reload"
+            className="p-1.5 hover:bg-slate-800 rounded-full text-cyan-400 transition-colors"
+            aria-label="Reload" title="Reload"
           >
             <i className={`ri-refresh-line ${isLoading ? 'animate-spin' : ''}`}></i>
           </button>
         </div>
 
-        <form onSubmit={handleNavigate} className="flex-grow flex items-center bg-black/60 rounded-full border border-cyan-500/30 focus-within:border-cyan-400 focus-within:shadow-[0_0_10px_rgba(0,255,179,0.2)] transition-all px-3">
+        <form onSubmit={handleNavigate} className="flex-grow flex items-center bg-black/60 rounded-full border border-cyan-500/30 focus-within:border-cyan-400 focus-within:shadow-[0_0_10px_rgba(0,255,179,0.2)] transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow] px-3">
           <div className="text-cyan-500/50">
             <i className="ri-global-line text-xs"></i>
           </div>
@@ -278,7 +278,7 @@ const NexusBrowser: React.FC<NexusBrowserProps> = ({ onOpenNewWindow, initialUrl
         <div className="flex items-center gap-2 ml-2">
           <button 
             onClick={() => onOpenNewWindow?.(activeTab.url)}
-            className="p-1.5 hover:bg-slate-800 rounded-full text-cyan-400 transition-all"
+            className="p-1.5 hover:bg-slate-800 rounded-full text-cyan-400 transition-colors"
             title="Open in new Nexus window"
           >
             <i className="ri-external-link-line"></i>
@@ -287,7 +287,7 @@ const NexusBrowser: React.FC<NexusBrowserProps> = ({ onOpenNewWindow, initialUrl
             onClick={() => setIsDurableMode(!isDurableMode)}
             disabled={isStaticHost}
             title={isStaticHost ? 'Durable proxy needs the local NVK server — unavailable on this static host, so the store loads directly.' : 'Toggle the Durable proxy (local server only)'}
-            className={`px-2 py-1 rounded text-[9px] font-bold uppercase tracking-wider transition-all border ${
+            className={`px-2 py-1 rounded text-[9px] font-bold uppercase tracking-wider transition-[color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow] border ${
               effectiveDurableMode 
                 ? 'bg-cyan-500/20 border-cyan-500 text-cyan-400 shadow-[0_0_8px_rgba(0,255,179,0.3)]' 
                 : 'bg-slate-800 border-slate-700 text-slate-500'
@@ -321,7 +321,7 @@ const NexusBrowser: React.FC<NexusBrowserProps> = ({ onOpenNewWindow, initialUrl
             <div className="flex gap-3">
               <button 
                 onClick={handleReload}
-                className="px-6 py-2 bg-cyan-600/20 hover:bg-cyan-600/40 border border-cyan-500/50 text-cyan-400 rounded transition-all text-xs font-bold uppercase tracking-widest"
+                className="px-6 py-2 bg-cyan-600/20 hover:bg-cyan-600/40 border border-cyan-500/50 text-cyan-400 rounded transition-colors text-xs font-bold uppercase tracking-widest"
               >
                 Retry Link
               </button>
@@ -336,7 +336,7 @@ const NexusBrowser: React.FC<NexusBrowserProps> = ({ onOpenNewWindow, initialUrl
                   setInputValue(DEFAULT_NEXUS_URL);
                   setError(null);
                 }}
-                className="px-6 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-300 rounded transition-all text-xs font-bold uppercase tracking-widest"
+                className="px-6 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-300 rounded transition-colors text-xs font-bold uppercase tracking-widest"
               >
                 Return Home
               </button>

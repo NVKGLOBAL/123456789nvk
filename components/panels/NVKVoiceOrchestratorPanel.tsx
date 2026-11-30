@@ -666,7 +666,7 @@ export default function NVKVoiceOrchestratorPanel() {
         <div className="flex bg-slate-900/90 p-1 rounded-lg border border-cyan-800/50">
           <button
             onClick={() => { if (isConnected) endSession(); setEngineMode('webgpu'); }}
-            className={`px-3 py-1.5 rounded text-xs font-bold transition-all ${
+            className={`px-3 py-1.5 rounded text-xs font-bold transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow] ${
               engineMode === 'webgpu' 
                 ? 'bg-cyan-500 text-black shadow-md font-extrabold' 
                 : 'text-slate-400 hover:text-cyan-300'
@@ -677,7 +677,7 @@ export default function NVKVoiceOrchestratorPanel() {
           </button>
           <button
             onClick={() => { if (isConnected) endSession(); setEngineMode('cloud_ai'); }}
-            className={`px-3 py-1.5 rounded text-xs font-bold transition-all ${
+            className={`px-3 py-1.5 rounded text-xs font-bold transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow] ${
               engineMode === 'cloud_ai' 
                 ? 'bg-fuchsia-500 text-black shadow-md font-extrabold' 
                 : 'text-slate-400 hover:text-fuchsia-300'
@@ -706,7 +706,7 @@ export default function NVKVoiceOrchestratorPanel() {
                 value={selectedModel}
                 onChange={(e) => setSelectedModel(e.target.value)}
                 disabled={isModelLoaded || loadProgress > 0}
-                className="bg-slate-950 border border-cyan-800 text-cyan-200 text-xs rounded px-2 py-1 outline-none"
+                className="bg-slate-950 border border-cyan-800 text-cyan-200 text-xs rounded px-2 py-1 outline-none focus:ring-2 focus:ring-cyan-400"
               >
                 <option value="gemma-3-1b-it-q4f16_1-MLC">Gemma 3 (1B) - WebGPU [1.5 GB]</option>
                 <option value="SmolLM2-135M-Instruct-q0f16-MLC">SmolLM2 (135M) - Fast [300 MB]</option>
@@ -743,7 +743,7 @@ export default function NVKVoiceOrchestratorPanel() {
           {loadProgress > 0 && loadProgress < 100 && (
             <div className="w-full bg-slate-950 h-2 rounded-full overflow-hidden border border-cyan-900 mt-2">
               <div
-                className="bg-gradient-to-r from-cyan-500 to-emerald-400 h-full transition-all duration-300"
+                className="bg-gradient-to-r from-cyan-500 to-emerald-400 h-full transition-[width,height,max-width,max-height] duration-300"
                 style={{ width: `${loadProgress}%` }}
               />
             </div>
@@ -802,7 +802,7 @@ export default function NVKVoiceOrchestratorPanel() {
             <select
               value={audioFxPreset}
               onChange={(e) => setAudioFxPreset(e.target.value as any)}
-              className="w-full bg-slate-950 border border-cyan-900 text-cyan-200 text-xs rounded px-2 py-1 outline-none"
+              className="w-full bg-slate-950 border border-cyan-900 text-cyan-200 text-xs rounded px-2 py-1 outline-none focus:ring-2 focus:ring-cyan-400"
             >
               <option value="cyber">Cyber Titan (Deep Pitch)</option>
               <option value="oracle">Oracle (Ethereal High)</option>
@@ -817,7 +817,7 @@ export default function NVKVoiceOrchestratorPanel() {
             <select
               value={selectedBrowserVoice}
               onChange={(e) => setSelectedBrowserVoice(e.target.value)}
-              className="w-full bg-slate-950 border border-cyan-900 text-cyan-200 text-xs rounded px-2 py-1 outline-none truncate"
+              className="w-full bg-slate-950 border border-cyan-900 text-cyan-200 text-xs rounded px-2 py-1 outline-none focus:ring-2 focus:ring-cyan-400 truncate"
             >
               {browserVoices.map((v, i) => (
                 <option key={i} value={v.name}>{v.name} ({v.lang})</option>
@@ -838,7 +838,7 @@ export default function NVKVoiceOrchestratorPanel() {
           
           {/* Glow backdrop based on persona */}
           <div 
-            className="absolute rounded-full transition-all duration-500 mb-0"
+            className="absolute rounded-full transition-[width,height,max-width,max-height] duration-500 mb-0"
             style={{
               width: `${70 + (audioLevel * 0.4)}%`,
               height: `${70 + (audioLevel * 0.4)}%`,

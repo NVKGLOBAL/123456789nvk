@@ -161,8 +161,8 @@ const MapsPanel: React.FC = () => {
           {/* Save Place Button */}
           <button 
             onClick={handleSaveCurrentPlace}
-            className="p-2.5 bg-slate-950 hover:bg-slate-850 rounded-lg border border-white/10 text-cyan-400 hover:text-white transition-all text-xs cursor-pointer shadow-lg shrink-0"
-            title="Bookmark Current Node Coordinate"
+            className="p-2.5 bg-slate-950 hover:bg-slate-850 rounded-lg border border-white/10 text-cyan-400 hover:text-white transition-colors text-xs cursor-pointer shadow-lg shrink-0"
+            aria-label="Bookmark Current Node Coordinate" title="Bookmark Current Node Coordinate"
           >
             <i className="ri-bookmark-fill"></i>
           </button>
@@ -178,7 +178,7 @@ const MapsPanel: React.FC = () => {
                 key={idx}
                 type="button"
                 onClick={() => traverseToBookmark(landmark)}
-                className={`py-0.5 px-2 text-[8px] rounded border uppercase font-bold tracking-wider transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+                className={`py-0.5 px-2 text-[8px] rounded border uppercase font-bold tracking-wider transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   isActive 
                     ? 'bg-cyan-500/10 text-cyan-400 border-cyan-500/40 font-semibold shadow' 
                     : 'bg-slate-950/60 border-white/5 text-slate-500 hover:text-slate-300 hover:border-slate-800'
@@ -206,7 +206,7 @@ const MapsPanel: React.FC = () => {
             <select
               value={activeFilterId}
               onChange={(e) => setActiveFilterId(e.target.value)}
-              className="bg-slate-950 text-[8px] font-mono py-0.5 px-1 rounded border border-white/5 text-slate-300 outline-none"
+              className="bg-slate-950 text-[8px] font-mono py-0.5 px-1 rounded border border-white/5 text-slate-300 outline-none focus:ring-2 focus:ring-cyan-400"
             >
               {MAP_FILTERS.map(f => (
                 <option key={f.id} value={f.id} className="bg-slate-950 text-slate-300">{f.name}</option>
@@ -227,7 +227,7 @@ const MapsPanel: React.FC = () => {
           scrolling="no" 
           src={mapUrl} 
           style={{ filter: getActiveFilterStyle() }}
-          className="w-full h-full opacity-90 transition-all duration-700"
+          className="w-full h-full opacity-90 transition-[filter,backdrop-filter] duration-700"
           title="NVK Cartography Node View"
         />
 
@@ -240,7 +240,7 @@ const MapsPanel: React.FC = () => {
                 <div 
                   key={idx} 
                   onClick={() => traverseToBookmark(bmk)}
-                  className="flex justify-between items-center text-[9px] hover:text-white hover:bg-white/5 p-1 rounded cursor-pointer group/bmk whitespace-nowrap overflow-hidden transition-all text-slate-400 font-mono"
+                  className="flex justify-between items-center text-[9px] hover:text-white hover:bg-white/5 p-1 rounded cursor-pointer group/bmk whitespace-nowrap overflow-hidden transition-colors text-slate-400 font-mono"
                 >
                   <span className="truncate flex-grow">{bmk.name}</span>
                   <button

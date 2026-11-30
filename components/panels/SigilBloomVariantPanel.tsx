@@ -91,7 +91,7 @@ const SigilBloomVariantPanel: React.FC<SigilBloomVariantPanelProps> = ({
             <div
               key={variant.id}
               onClick={() => onSelectBloomVariant(variant.id)}
-              className={`p-2.5 rounded-md border-2 cursor-pointer transition-all duration-150 ease-in-out bg-slate-800/60 hover:bg-slate-700/70
+              className={`p-2.5 rounded-md border-2 cursor-pointer transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow] duration-150 ease-in-out bg-slate-800/60 hover:bg-slate-700/70
                 ${selectedBloomVariantId === variant.id ? 'border-pink-500 ring-2 ring-pink-500/50 shadow-lg' : 'border-slate-700 hover:border-pink-600/50'}
                 ${getVisualCueClasses(variant.visualCue)}`}
               style={getVisualCueStyles(variant.visualCue)}

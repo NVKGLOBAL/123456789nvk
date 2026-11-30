@@ -116,7 +116,7 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
         <button
           onClick={() => setIsMobileMenuOpen(true)}
-          className="w-11 h-11 min-h-[44px] min-w-[44px] rounded-lg bg-slate-900/80 hover:bg-slate-800 border border-slate-700 text-slate-200 flex items-center justify-center transition-all shrink-0 cursor-pointer"
+          className="w-11 h-11 min-h-[44px] min-w-[44px] rounded-lg bg-slate-900/80 hover:bg-slate-800 border border-slate-700 text-slate-200 flex items-center justify-center transition-colors shrink-0 cursor-pointer"
           title="Menu"
           aria-label="Open menu"
         >
@@ -167,19 +167,19 @@ export const Header: React.FC<HeaderProps> = ({
                   <div className="flex items-center bg-slate-900/90 border border-slate-800/90 rounded-full p-0.5">
                     <button
                       onClick={() => { onWorkspaceModeChange('split'); closeMobileMenu(); }}
-                      className={`flex-1 px-2 py-1 min-h-[44px] rounded-full text-[10px] font-mono uppercase tracking-wider transition-all cursor-pointer ${workspaceMode === 'split' ? 'bg-cyan-500/25 text-cyan-300 border border-cyan-400/80 font-bold' : 'text-slate-400'}`}
+                      className={`flex-1 px-2 py-1 min-h-[44px] rounded-full text-[10px] font-mono uppercase tracking-wider transition-colors cursor-pointer ${workspaceMode === 'split' ? 'bg-cyan-500/25 text-cyan-300 border border-cyan-400/80 font-bold' : 'text-slate-400'}`}
                     >
                       3D Split
                     </button>
                     <button
                       onClick={() => { onWorkspaceModeChange('immersive'); closeMobileMenu(); }}
-                      className={`flex-1 px-2 py-1 min-h-[44px] rounded-full text-[10px] font-mono uppercase tracking-wider transition-all cursor-pointer ${workspaceMode === 'immersive' ? 'bg-purple-500/25 text-purple-300 border border-purple-400/80 font-bold' : 'text-slate-400'}`}
+                      className={`flex-1 px-2 py-1 min-h-[44px] rounded-full text-[10px] font-mono uppercase tracking-wider transition-colors cursor-pointer ${workspaceMode === 'immersive' ? 'bg-purple-500/25 text-purple-300 border border-purple-400/80 font-bold' : 'text-slate-400'}`}
                     >
                       3D Universe
                     </button>
                     <button
                       onClick={() => { onWorkspaceModeChange('grid'); closeMobileMenu(); }}
-                      className={`flex-1 px-2 py-1 min-h-[44px] rounded-full text-[10px] font-mono uppercase tracking-wider transition-all cursor-pointer ${workspaceMode === 'grid' || workspaceMode === '2d' ? 'bg-emerald-500/25 text-emerald-300 border border-emerald-400/80 font-bold' : 'text-slate-400'}`}
+                      className={`flex-1 px-2 py-1 min-h-[44px] rounded-full text-[10px] font-mono uppercase tracking-wider transition-colors cursor-pointer ${workspaceMode === 'grid' || workspaceMode === '2d' ? 'bg-emerald-500/25 text-emerald-300 border border-emerald-400/80 font-bold' : 'text-slate-400'}`}
                     >
                       3D Desk
                     </button>
@@ -321,7 +321,7 @@ export const Header: React.FC<HeaderProps> = ({
         {/* Global OmniSearch Bar */}
         <button
           onClick={onOpenSearch}
-          className="flex-1 min-w-0 max-w-md min-h-[44px] bg-slate-900/90 hover:bg-slate-900 border border-slate-700/80 hover:border-cyan-500/50 rounded-xl px-3 py-1.5 text-xs text-slate-400 hover:text-slate-200 transition-all flex items-center justify-between shadow-inner group cursor-pointer"
+          className="flex-1 min-w-0 max-w-md min-h-[44px] bg-slate-900/90 hover:bg-slate-900 border border-slate-700/80 hover:border-cyan-500/50 rounded-xl px-3 py-1.5 text-xs text-slate-400 hover:text-slate-200 transition-colors flex items-center justify-between shadow-inner group cursor-pointer"
         >
           <div className="flex items-center gap-2 truncate">
             <i className="ri-search-line text-cyan-400 group-hover:scale-110 transition-transform"></i>
@@ -337,7 +337,7 @@ export const Header: React.FC<HeaderProps> = ({
           <div className="flex items-center shrink-0 bg-slate-900/90 border border-slate-800/90 rounded-full p-0.5 shadow-lg overflow-x-auto max-w-full">
             <button
               onClick={() => onWorkspaceModeChange('split')}
-              className={`px-2.5 sm:px-3 py-1 min-h-[44px] rounded-full text-[9px] sm:text-[10px] font-mono uppercase tracking-wider transition-all flex items-center gap-1 cursor-pointer whitespace-nowrap ${
+              className={`px-2.5 sm:px-3 py-1 min-h-[44px] rounded-full text-[9px] sm:text-[10px] font-mono uppercase tracking-wider transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow] flex items-center gap-1 cursor-pointer whitespace-nowrap ${
                 workspaceMode === 'split'
                   ? 'bg-cyan-500/25 text-cyan-300 border border-cyan-400/80 font-bold shadow-[0_0_12px_rgba(6,182,212,0.35)]'
                   : 'text-slate-400 hover:text-slate-200'
@@ -349,7 +349,7 @@ export const Header: React.FC<HeaderProps> = ({
             </button>
             <button
               onClick={() => onWorkspaceModeChange('immersive')}
-              className={`px-2.5 sm:px-3 py-1 min-h-[44px] rounded-full text-[9px] sm:text-[10px] font-mono uppercase tracking-wider transition-all flex items-center gap-1 cursor-pointer whitespace-nowrap ${
+              className={`px-2.5 sm:px-3 py-1 min-h-[44px] rounded-full text-[9px] sm:text-[10px] font-mono uppercase tracking-wider transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow] flex items-center gap-1 cursor-pointer whitespace-nowrap ${
                 workspaceMode === 'immersive' || workspaceMode === '3d'
                   ? 'bg-purple-500/25 text-purple-300 border border-purple-400/80 font-bold shadow-[0_0_12px_rgba(168,85,247,0.35)]'
                   : 'text-slate-400 hover:text-slate-200'
@@ -361,7 +361,7 @@ export const Header: React.FC<HeaderProps> = ({
             </button>
             <button
               onClick={() => onWorkspaceModeChange('grid')}
-              className={`px-2.5 sm:px-3 py-1 min-h-[44px] rounded-full text-[9px] sm:text-[10px] font-mono uppercase tracking-wider transition-all flex items-center gap-1 cursor-pointer whitespace-nowrap ${
+              className={`px-2.5 sm:px-3 py-1 min-h-[44px] rounded-full text-[9px] sm:text-[10px] font-mono uppercase tracking-wider transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow] flex items-center gap-1 cursor-pointer whitespace-nowrap ${
                 workspaceMode === 'grid' || workspaceMode === '2d'
                   ? 'bg-emerald-500/25 text-emerald-300 border border-emerald-400/80 font-bold shadow-[0_0_12px_rgba(16,185,129,0.35)]'
                   : 'text-slate-400 hover:text-slate-200'
@@ -382,7 +382,7 @@ export const Header: React.FC<HeaderProps> = ({
           <div className="relative">
             <button
               onClick={() => setIsEnvPopoverOpen(!isEnvPopoverOpen)}
-              className="px-2.5 py-1.5 min-h-[44px] rounded-lg bg-slate-900/80 hover:bg-slate-800 border border-slate-700 text-slate-300 text-xs font-mono transition-all flex items-center gap-1.5"
+              className="px-2.5 py-1.5 min-h-[44px] rounded-lg bg-slate-900/80 hover:bg-slate-800 border border-slate-700 text-slate-300 text-xs font-mono transition-colors flex items-center gap-1.5"
               title="Tweak Master Chaos, Order, and Flow Settings"
             >
               <i className="ri-sound-module-line text-cyan-400"></i>
@@ -465,7 +465,7 @@ export const Header: React.FC<HeaderProps> = ({
           <div className="relative">
             <button
               onClick={() => setIsCodexModeMenuOpen(!isCodexModeMenuOpen)}
-              className="px-2.5 py-1.5 min-h-[44px] rounded-lg bg-purple-900/40 hover:bg-purple-900/60 border border-purple-500/40 text-purple-200 text-xs font-mono transition-all flex items-center gap-1.5"
+              className="px-2.5 py-1.5 min-h-[44px] rounded-lg bg-purple-900/40 hover:bg-purple-900/60 border border-purple-500/40 text-purple-200 text-xs font-mono transition-colors flex items-center gap-1.5"
             >
               <i className="ri-compass-discover-line text-purple-400"></i>
               <span className="hidden md:inline">Codex Mode</span>
@@ -495,7 +495,7 @@ export const Header: React.FC<HeaderProps> = ({
           <div className="relative">
             <button
               onClick={() => setIsOracleMenuOpen(!isOracleMenuOpen)}
-              className="px-2.5 py-1.5 min-h-[44px] rounded-lg bg-fuchsia-900/40 hover:bg-fuchsia-900/60 border border-fuchsia-500/40 text-fuchsia-200 text-xs font-mono transition-all flex items-center gap-1.5"
+              className="px-2.5 py-1.5 min-h-[44px] rounded-lg bg-fuchsia-900/40 hover:bg-fuchsia-900/60 border border-fuchsia-500/40 text-fuchsia-200 text-xs font-mono transition-colors flex items-center gap-1.5"
             >
               <i className="ri-sparkling-2-line text-fuchsia-400"></i>
               <span className="hidden md:inline">Oracle AI</span>
@@ -517,7 +517,7 @@ export const Header: React.FC<HeaderProps> = ({
           <div className="relative">
             <button
               onClick={() => setIsSystemMenuOpen(!isSystemMenuOpen)}
-              className="px-2.5 py-1.5 min-h-[44px] rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 text-xs font-mono transition-all flex items-center gap-1.5"
+              className="px-2.5 py-1.5 min-h-[44px] rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 text-xs font-mono transition-colors flex items-center gap-1.5"
             >
               <i className="ri-settings-3-line text-slate-400"></i>
               <span className="hidden md:inline">System</span>

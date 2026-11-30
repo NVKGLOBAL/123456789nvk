@@ -40,3 +40,24 @@ body {
 button, [role="button"] {
     touch-action: manipulation;
 }
+
+/* P8 — prefers-reduced-motion (was zero handling anywhere in src/components).
+   Collapse all motion to a short opacity cross-fade: no movement, no delays,
+   no looping animation. CSS transitions/animations only — JS-driven motion
+   (three.js orb loop, GSAP timelines) is NOT covered by this rule and is
+   listed as unhandled in the P8 audit report. */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+        animation-iteration-count: 1 !important;
+        transition-delay: 0ms !important;
+        /* Opacity is the only property that still transitions, briefly. */
+        transition-duration: 0.15s !important;
+        transition-property: opacity !important;
+        scroll-behavior: auto !important;
+    }
+}
+

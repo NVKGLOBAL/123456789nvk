@@ -61,7 +61,7 @@ const OrbitingGlyph: React.FC<{
         
         {/* Holographic Label */}
         <Html position={[0, 0.8, 0]} center distanceFactor={10}>
-          <div className={`px-2 py-1 rounded border backdrop-blur-md transition-all duration-500 cursor-pointer ${isFocused ? 'scale-125 border-cyan-400 bg-cyan-950/40' : 'border-white/10 bg-black/40'}`}>
+          <div className={`px-2 py-1 rounded border backdrop-blur-md transition-[color,background-color,border-color,text-decoration-color,fill,stroke,transform,translate,scale,rotate] duration-500 cursor-pointer ${isFocused ? 'scale-125 border-cyan-400 bg-cyan-950/40' : 'border-white/10 bg-black/40'}`}>
             <span className={`text-[10px] font-mono whitespace-nowrap uppercase tracking-widest ${isFocused ? 'text-cyan-400' : 'text-white/60'}`}>
               {glyph.name}
             </span>
@@ -73,7 +73,7 @@ const OrbitingGlyph: React.FC<{
              <div className="w-[88vw] sm:w-[420px] max-h-[280px] sm:max-h-[340px] bg-slate-950/95 border border-cyan-500/40 rounded-xl shadow-2xl p-3 sm:p-4 overflow-hidden relative group">
                 <div className="flex justify-between items-center mb-2 pb-1.5 border-b border-white/10">
                    <span className="text-[10px] font-mono text-cyan-400 uppercase tracking-widest truncate">{glyph.name} // NODE_ALPHA</span>
-                   <button onClick={(e) => { e.stopPropagation(); onClick(); }} className="w-11 h-11 -m-3 rounded-full bg-slate-800 hover:bg-rose-500/80 text-white/70 hover:text-white flex items-center justify-center transition-all cursor-pointer shrink-0" aria-label="Close node">
+                   <button onClick={(e) => { e.stopPropagation(); onClick(); }} className="w-11 h-11 -m-3 rounded-full bg-slate-800 hover:bg-rose-500/80 text-white/70 hover:text-white flex items-center justify-center transition-colors cursor-pointer shrink-0" aria-label="Close node">
                       <i className="ri-close-line text-xs font-bold"></i>
                    </button>
                 </div>
@@ -380,7 +380,7 @@ export const JarvisDesktop3D: React.FC<JarvisDesktop3DProps> = ({
           <div className="mt-6 flex flex-col gap-2">
             <button 
               onClick={() => window.location.reload()}
-              className="px-4 py-2 bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 font-bold uppercase tracking-widest text-[9px] rounded-lg transition-all cursor-pointer"
+              className="px-4 py-2 bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 font-bold uppercase tracking-widest text-[9px] rounded-lg transition-colors cursor-pointer"
             >
               Retry Initialization
             </button>
@@ -407,7 +407,7 @@ export const JarvisDesktop3D: React.FC<JarvisDesktop3DProps> = ({
         onClick={(e) => { e.stopPropagation(); setShowPerfDetails(v => !v); }}
         title={showPerfDetails ? 'Hide performance details' : 'Show performance details'}
         aria-expanded={showPerfDetails}
-        className="absolute top-[68px] left-4 z-10 font-mono text-[10px] text-cyan-400/80 bg-slate-950/80 border border-cyan-500/20 rounded px-2.5 py-1.5 backdrop-blur-md shadow-[0_0_15px_rgba(6,182,212,0.15)] flex items-center gap-3 select-none transition-all duration-300 hover:text-cyan-400 hover:border-cyan-500/40 min-h-[44px] cursor-pointer"
+        className="absolute top-[68px] left-4 z-10 font-mono tabular-nums text-[10px] text-cyan-400/80 bg-slate-950/80 border border-cyan-500/20 rounded px-2.5 py-1.5 backdrop-blur-md shadow-[0_0_15px_rgba(6,182,212,0.15)] flex items-center gap-3 select-none transition-colors duration-300 hover:text-cyan-400 hover:border-cyan-500/40 min-h-[44px] cursor-pointer"
       >
         <div className="flex items-center gap-1.5">
           <span className={`w-1.5 h-1.5 rounded-full ${fps >= 55 ? 'bg-emerald-500 animate-pulse' : fps >= 40 ? 'bg-amber-500 animate-pulse' : 'bg-rose-500 animate-pulse'}`} />
@@ -430,7 +430,7 @@ export const JarvisDesktop3D: React.FC<JarvisDesktop3DProps> = ({
             e.stopPropagation();
             setTargetDistance(prev => Math.max(8, prev - 4));
           }}
-          className="w-11 h-11 rounded-lg bg-slate-950/85 border border-cyan-500/20 hover:border-cyan-400/60 text-cyan-400/80 hover:text-cyan-300 flex items-center justify-center backdrop-blur-md transition-all duration-200 hover:shadow-[0_0_12px_rgba(6,182,212,0.25)] active:scale-95 shadow-lg"
+          className="w-11 h-11 rounded-lg bg-slate-950/85 border border-cyan-500/20 hover:border-cyan-400/60 text-cyan-400/80 hover:text-cyan-300 flex items-center justify-center backdrop-blur-md transition-[color,background-color,border-color,text-decoration-color,fill,stroke,transform,translate,scale,rotate,box-shadow] duration-200 hover:shadow-[0_0_12px_rgba(6,182,212,0.25)] active:scale-95 shadow-lg"
           title="Zoom In"
         >
           <i className="ri-add-line text-lg"></i>
@@ -440,7 +440,7 @@ export const JarvisDesktop3D: React.FC<JarvisDesktop3DProps> = ({
             e.stopPropagation();
             setTargetDistance(prev => Math.min(isMobile ? 55 : 35, prev + 4));
           }}
-          className="w-11 h-11 rounded-lg bg-slate-950/85 border border-cyan-500/20 hover:border-cyan-400/60 text-cyan-400/80 hover:text-cyan-300 flex items-center justify-center backdrop-blur-md transition-all duration-200 hover:shadow-[0_0_12px_rgba(6,182,212,0.25)] active:scale-95 shadow-lg"
+          className="w-11 h-11 rounded-lg bg-slate-950/85 border border-cyan-500/20 hover:border-cyan-400/60 text-cyan-400/80 hover:text-cyan-300 flex items-center justify-center backdrop-blur-md transition-[color,background-color,border-color,text-decoration-color,fill,stroke,transform,translate,scale,rotate,box-shadow] duration-200 hover:shadow-[0_0_12px_rgba(6,182,212,0.25)] active:scale-95 shadow-lg"
           title="Zoom Out"
         >
           <i className="ri-subtract-line text-lg"></i>
@@ -450,7 +450,7 @@ export const JarvisDesktop3D: React.FC<JarvisDesktop3DProps> = ({
             e.stopPropagation();
             setResetTrigger(true);
           }}
-          className="w-11 h-11 rounded-lg bg-slate-950/85 border border-cyan-500/20 hover:border-cyan-400/60 text-cyan-400/80 hover:text-cyan-300 flex items-center justify-center backdrop-blur-md transition-all duration-200 hover:shadow-[0_0_12px_rgba(6,182,212,0.25)] active:scale-95 shadow-lg"
+          className="w-11 h-11 rounded-lg bg-slate-950/85 border border-cyan-500/20 hover:border-cyan-400/60 text-cyan-400/80 hover:text-cyan-300 flex items-center justify-center backdrop-blur-md transition-[color,background-color,border-color,text-decoration-color,fill,stroke,transform,translate,scale,rotate,box-shadow] duration-200 hover:shadow-[0_0_12px_rgba(6,182,212,0.25)] active:scale-95 shadow-lg"
           title="Reset Viewport"
         >
           <i className="ri-refresh-line text-base"></i>

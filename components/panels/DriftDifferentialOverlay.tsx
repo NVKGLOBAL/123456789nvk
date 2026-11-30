@@ -36,7 +36,7 @@ const NarrativeEntropyGauge: React.FC<NarrativeEntropyGaugeProps> = React.memo((
       <div className="flex items-center gap-2">
         <div className="w-full h-3 bg-slate-700 rounded-full overflow-hidden">
           <div
-            className={`h-full rounded-full transition-all duration-500 ease-in-out ${getEntropyColor(currentEntropy)}`}
+            className={`h-full rounded-full transition-[width,height,max-width,max-height] duration-500 ease-in-out ${getEntropyColor(currentEntropy)}`}
             style={{ width: `${Math.min(currentEntropy, 1) * 100}%` }}
             role="progressbar"
             aria-valuenow={currentEntropy}
@@ -75,7 +75,7 @@ const DriftSeverityMeter: React.FC<DriftSeverityMeterProps> = React.memo(({ seve
       <h4 className="text-xs font-mono text-slate-400 uppercase mb-1.5 tracking-wider">Drift Severity</h4>
       <div className="w-full h-4 bg-slate-700 rounded-full overflow-hidden mb-1">
         <div
-          className={`h-full rounded-full transition-all duration-500 ease-in-out ${getColor(severity.level)}`}
+          className={`h-full rounded-full transition-[width,height,max-width,max-height] duration-500 ease-in-out ${getColor(severity.level)}`}
           style={{ width: `${severity.score * 100}%` }}
           role="progressbar"
           aria-valuenow={severity.score}
@@ -425,7 +425,7 @@ const DriftDifferentialOverlay: React.FC<DriftDifferentialOverlayPropsActual> = 
                 <button 
                   key={node.id}
                   onClick={() => setSelectedGlyphSymbol(node.label || node.glyphId)}
-                  className={`px-2.5 py-1 rounded-full text-xs transition-all duration-150 ease-in-out border
+                  className={`px-2.5 py-1 rounded-full text-xs transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow] duration-150 ease-in-out border
                     ${selectedGlyphSymbol === (node.label || node.glyphId) 
                       ? 'bg-lime-500/40 border-lime-400 text-lime-100 font-semibold ring-1 ring-lime-400 shadow-md' 
                       : 'bg-slate-700/60 border-slate-600 hover:bg-slate-600/80 hover:border-slate-500 text-slate-300 hover:text-slate-100'

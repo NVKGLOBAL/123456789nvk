@@ -105,7 +105,7 @@ const MeaningPulseGraph: React.FC<MeaningPulseGraphProps> = ({ glyphSymbol }) =>
           return (
             <div 
               key={entry.id} 
-              className={`pulse-point ${className} absolute rounded-full transition-all duration-500 ease-out`}
+              className={`pulse-point ${className} absolute rounded-full transition-[transform,translate,scale,rotate,width,height,max-width,max-height,left,top,right,bottom] duration-500 ease-out`}
               style={{
                 ...position,
                 width: `${size}px`,

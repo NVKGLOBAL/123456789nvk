@@ -50,7 +50,7 @@ const AxiomRadialMenu: React.FC<AxiomRadialMenuProps> = ({ selectedAxiom, onSele
             aria-checked={selectedAxiom === axiomInfo.key}
             className={`axiom-orb absolute w-[${orbSize}px] h-[${orbSize}px] rounded-full 
                         flex items-center justify-center cursor-pointer 
-                        border-2 transition-all duration-200 ease-in-out transform hover:scale-110
+                        border-2 transition-[color,background-color,border-color,text-decoration-color,fill,stroke,transform,translate,scale,rotate,opacity,box-shadow,width,height,max-width,max-height] duration-200 ease-in-out transform hover:scale-110
                         focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-slate-900 focus:ring-emerald-400
                         ${selectedAxiom === axiomInfo.key 
                           ? `${axiomInfo.color} border-emerald-300 shadow-lg scale-110 ring-2 ring-emerald-300` 

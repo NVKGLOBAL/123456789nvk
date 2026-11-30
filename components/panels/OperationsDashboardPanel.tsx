@@ -270,7 +270,7 @@ const OperationsDashboardPanel: React.FC = () => {
             <button 
               key={module.id}
               onClick={() => setActiveModule(module.id as any)}
-              className={`w-full text-left p-2.5 rounded-lg border flex flex-col gap-1 transition-all text-xs cursor-pointer shrink-0 md:shrink ${activeModule === module.id ? `bg-slate-900 border-slate-650 shadow` : `bg-slate-900/10 border-white/5 hover:bg-slate-900/60`}`}
+              className={`w-full text-left p-2.5 rounded-lg border flex flex-col gap-1 transition-colors text-xs cursor-pointer shrink-0 md:shrink ${activeModule === module.id ? `bg-slate-900 border-slate-650 shadow` : `bg-slate-900/10 border-white/5 hover:bg-slate-900/60`}`}
               style={{ minWidth: '140px' }}
             >
               <div className="flex items-center gap-2">
@@ -300,7 +300,7 @@ const OperationsDashboardPanel: React.FC = () => {
                     type="number"
                     value={revenue}
                     onChange={(e) => setRevenue(parseInt(e.target.value) || 0)}
-                    className="bg-transparent border-none text-white text-sm font-semibold outline-none mt-1 p-0 font-mono w-full"
+                    className="bg-transparent border-none text-white text-sm font-semibold outline-none focus:ring-2 focus:ring-cyan-400 mt-1 p-0 font-mono w-full"
                   />
                 </div>
                 <div className="bg-slate-950 p-2.5 rounded-lg border border-slate-900 flex flex-col">
@@ -309,7 +309,7 @@ const OperationsDashboardPanel: React.FC = () => {
                     type="number"
                     value={burnRate}
                     onChange={(e) => setBurnRate(parseInt(e.target.value) || 0)}
-                    className="bg-transparent border-none text-white text-sm font-semibold outline-none mt-1 p-0 font-mono w-full"
+                    className="bg-transparent border-none text-white text-sm font-semibold outline-none focus:ring-2 focus:ring-cyan-400 mt-1 p-0 font-mono w-full"
                   />
                 </div>
                 <div className="bg-slate-950 p-2.5 rounded-lg border border-slate-900 flex flex-col items-center justify-center relative">
@@ -354,7 +354,7 @@ const OperationsDashboardPanel: React.FC = () => {
                     placeholder="Expense item name"
                     value={newExpName}
                     onChange={(e) => setNewExpName(e.target.value)}
-                    className="bg-slate-950 rounded px-2 py-1 text-slate-300 border border-slate-900 outline-none w-full"
+                    className="bg-slate-950 rounded px-2 py-1 text-slate-300 border border-slate-900 outline-none focus:ring-2 focus:ring-cyan-400 w-full"
                     required
                   />
                   <input
@@ -362,7 +362,7 @@ const OperationsDashboardPanel: React.FC = () => {
                     placeholder="Monthly Amount ($)"
                     value={newExpAmount}
                     onChange={(e) => setNewExpAmount(e.target.value)}
-                    className="bg-slate-950 rounded px-2 py-1 text-slate-300 border border-slate-900 outline-none w-full font-mono"
+                    className="bg-slate-950 rounded px-2 py-1 text-slate-300 border border-slate-900 outline-none focus:ring-2 focus:ring-cyan-400 w-full font-mono"
                     required
                   />
                   <button type="submit" className="bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-400 border border-emerald-500/40 font-bold rounded text-[11px] uppercase tracking-wider cursor-pointer">
@@ -396,7 +396,7 @@ const OperationsDashboardPanel: React.FC = () => {
                     <div className="flex justify-between items-center mt-2.5 pt-1.5 border-t border-white/5">
                       <div className="flex items-center gap-1.5">
                         <span className="text-slate-600 text-[10px] font-bold">ENERGY:</span>
-                        <span className={`font-bold font-mono text-[11px] ${mbr.sentiment >= 8.0 ? 'text-emerald-400' : 'text-amber-400'}`}>
+                        <span className={`font-bold font-mono tabular-nums text-[11px] ${mbr.sentiment >= 8.0 ? 'text-emerald-400' : 'text-amber-400'}`}>
                           {mbr.sentiment.toFixed(1)}/10
                         </span>
                       </div>
@@ -419,13 +419,13 @@ const OperationsDashboardPanel: React.FC = () => {
                   placeholder="Candidate full name"
                   value={newHireName}
                   onChange={(e) => setNewHireName(e.target.value)}
-                  className="bg-slate-950 rounded px-2 py-1 text-slate-300 border border-slate-900 outline-none w-full"
+                  className="bg-slate-950 rounded px-2 py-1 text-slate-300 border border-slate-900 outline-none focus:ring-2 focus:ring-cyan-400 w-full"
                   required
                 />
                 <select
                   value={newHireRole}
                   onChange={(e) => setNewHireRole(e.target.value)}
-                  className="bg-slate-950 rounded px-1.5 py-1 text-slate-300 border border-slate-900 outline-none w-full text-[11px]"
+                  className="bg-slate-950 rounded px-1.5 py-1 text-slate-300 border border-slate-900 outline-none focus:ring-2 focus:ring-cyan-400 w-full text-[11px]"
                 >
                   <option value="Lead Scientist">Lead Scientist</option>
                   <option value="Developer">Developer</option>
@@ -450,7 +450,7 @@ const OperationsDashboardPanel: React.FC = () => {
               {/* Leads lists */}
               <div className="space-y-1.5 max-h-36 overflow-y-auto custom-scrollbar pr-1 text-xs">
                 {leads.map((lead) => (
-                  <div key={lead.id} className="bg-slate-950 border border-slate-900 rounded-lg p-2 flex justify-between items-center hover:border-orange-550/30 transition-all select-all">
+                  <div key={lead.id} className="bg-slate-950 border border-slate-900 rounded-lg p-2 flex justify-between items-center hover:border-orange-550/30 transition-colors select-all">
                     <div>
                       <div className="flex items-center gap-1.5">
                         <span className="w-1.5 h-1.5 rounded-full bg-orange-400"></span>
@@ -484,7 +484,7 @@ const OperationsDashboardPanel: React.FC = () => {
                   placeholder="Lead Corporation Name"
                   value={newLeadName}
                   onChange={(e) => setNewLeadName(e.target.value)}
-                  className="bg-slate-950 rounded px-2 py-1 text-slate-300 border border-slate-900 outline-none w-full col-span-2"
+                  className="bg-slate-950 rounded px-2 py-1 text-slate-300 border border-slate-900 outline-none focus:ring-2 focus:ring-cyan-400 w-full col-span-2"
                   required
                 />
                 <input
@@ -492,7 +492,7 @@ const OperationsDashboardPanel: React.FC = () => {
                   placeholder="Expected deal value"
                   value={newLeadValue}
                   onChange={(e) => setNewLeadValue(e.target.value)}
-                  className="bg-slate-950 rounded px-2 py-1 text-slate-300 border border-slate-900 outline-none w-full font-mono"
+                  className="bg-slate-950 rounded px-2 py-1 text-slate-300 border border-slate-900 outline-none focus:ring-2 focus:ring-cyan-400 w-full font-mono"
                   required
                 />
                 <button type="submit" className="bg-orange-600/20 hover:bg-orange-600/30 text-orange-400 border border-orange-500/40 font-bold rounded text-[10px] tracking-wider uppercase cursor-pointer py-1 w-full">
@@ -515,7 +515,7 @@ const OperationsDashboardPanel: React.FC = () => {
                   <select
                     value={logOrigin}
                     onChange={(e) => setLogOrigin(e.target.value)}
-                    className="bg-slate-900 text-xs px-2 py-1 border border-white/5 rounded text-slate-300 outline-none"
+                    className="bg-slate-900 text-xs px-2 py-1 border border-white/5 rounded text-slate-300 outline-none focus:ring-2 focus:ring-cyan-400"
                   >
                     <option value="Neo-Tokyo Hub">Neo-Tokyo Hub ➔ Silicon Valley</option>
                     <option value="Svalbard seed repository">Svalbard Vault ➔ London Gateway</option>
@@ -529,7 +529,7 @@ const OperationsDashboardPanel: React.FC = () => {
                     type="number"
                     value={logWeight}
                     onChange={(e) => setLogWeight(e.target.value)}
-                    className="bg-slate-900 text-xs px-2 py-0.5 border border-white/5 rounded text-white outline-none font-mono"
+                    className="bg-slate-900 text-xs px-2 py-0.5 border border-white/5 rounded text-white outline-none focus:ring-2 focus:ring-cyan-400 font-mono"
                     placeholder="Mass in kilograms"
                   />
                 </div>
@@ -561,12 +561,12 @@ const OperationsDashboardPanel: React.FC = () => {
                     value={mktProduct}
                     onChange={(e) => setMktProduct(e.target.value)}
                     placeholder="Asset e.g. NVK OS"
-                    className="bg-slate-900 rounded px-2 py-1 text-white border border-white/5 outline-none font-mono text-xs"
+                    className="bg-slate-900 rounded px-2 py-1 text-white border border-white/5 outline-none focus:ring-2 focus:ring-cyan-400 font-mono text-xs"
                   />
                   <select
                     value={mktTone}
                     onChange={(e) => setMktTone(e.target.value as any)}
-                    className="bg-slate-900 rounded px-1.5 py-1 text-slate-300 border border-white/5 outline-none text-[10px] uppercase font-bold"
+                    className="bg-slate-900 rounded px-1.5 py-1 text-slate-300 border border-white/5 outline-none focus:ring-2 focus:ring-cyan-400 text-[10px] uppercase font-bold"
                   >
                     <option value="cyber">Matrix Cyber Tone</option>
                     <option value="executive">Corporate Executive</option>
@@ -631,13 +631,13 @@ const OperationsDashboardPanel: React.FC = () => {
                   placeholder="Task specifications..."
                   value={newTaskTitle}
                   onChange={(e) => setNewTaskTitle(e.target.value)}
-                  className="bg-slate-950 px-2 py-1 flex-grow outline-none border border-slate-900 rounded text-slate-300"
+                  className="bg-slate-950 px-2 py-1 flex-grow outline-none focus:ring-2 focus:ring-cyan-400 border border-slate-900 rounded text-slate-300"
                   required
                 />
                 <select
                   value={newTaskPriority}
                   onChange={(e) => setNewTaskPriority(e.target.value as any)}
-                  className="bg-slate-950 rounded py-1 px-1 border border-slate-900 outline-none text-[10px] uppercase"
+                  className="bg-slate-950 rounded py-1 px-1 border border-slate-900 outline-none focus:ring-2 focus:ring-cyan-400 text-[10px] uppercase"
                 >
                   <option value="High">HIGH</option>
                   <option value="Medium">MEDIUM</option>

@@ -191,7 +191,7 @@ const GlyphMutationTreePanel: React.FC<Props> = ({ nodes: initialNodes, title = 
                   strokeWidth={1 + link.target.entropyLevel * 2.5}
                   opacity={0.6 + link.target.entropyLevel * 0.1} // Slightly more opaque for higher entropy (more "active" path)
                   fill="none"
-                  className="transition-all duration-300 ease-in-out"
+                  className="transition-[color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,translate,scale,rotate,filter,backdrop-filter] duration-300 ease-in-out"
                 />
               );
             })}
@@ -223,7 +223,7 @@ const GlyphMutationTreePanel: React.FC<Props> = ({ nodes: initialNodes, title = 
                     stroke={node.hasSyntaxThorns ? 'rgba(255, 82, 82, 0.9)' : `hsla(${240 - node.entropyLevel * 240}, 80%, 85%, 0.7)`}
                     strokeWidth={node.hasSyntaxThorns ? 2 : 1.5}
                     filter="url(#node-glow)"
-                    className="transition-all duration-300 ease-in-out group-hover:stroke-width-2.5"
+                    className="transition-colors duration-300 ease-in-out group-hover:stroke-width-2.5"
                   />
                   {node.hasSyntaxThorns && [...Array(numThorns)].map((_, i) => {
                     const angle = (i / numThorns) * 2 * Math.PI;

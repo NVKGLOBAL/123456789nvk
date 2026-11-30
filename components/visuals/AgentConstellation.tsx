@@ -34,7 +34,7 @@ const AgentConstellationMap: React.FC<AgentConstellationProps> = ({ nodes }) => 
         return (
           <div 
             key={node.id}
-            className={`absolute rounded-full ${agentColorClass} transition-all duration-700 ease-out`}
+            className={`absolute rounded-full ${agentColorClass} transition-[transform,translate,scale,rotate,opacity,box-shadow,width,height,max-width,max-height,left,top,right,bottom] duration-700 ease-out`}
             style={{
               left: `${node.xPercent}%`,
               top: `${node.yPercent}%`,

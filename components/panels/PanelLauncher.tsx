@@ -55,7 +55,7 @@ const PanelLauncher: React.FC<PanelLauncherProps> = ({ panels, onPanelSelect }) 
         href="https://www.nvkglobal.com"
         target="_blank"
         rel="noopener noreferrer"
-        className="w-full text-center p-1 px-2 mb-2 text-[10px] sm:text-xs rounded-md bg-purple-600/90 hover:bg-purple-500 text-white font-mono tracking-wider transition-all duration-200 flex items-center justify-center gap-1.5"
+        className="w-full text-center p-1 px-2 mb-2 text-[10px] sm:text-xs rounded-md bg-purple-600/90 hover:bg-purple-500 text-white font-mono tracking-wider transition-colors duration-200 flex items-center justify-center gap-1.5"
       >
         <i className="ri-global-line"></i>
         NVK NEXUS
@@ -80,7 +80,7 @@ const PanelLauncher: React.FC<PanelLauncherProps> = ({ panels, onPanelSelect }) 
                 <button
                   key={panel.id}
                   onClick={() => { if (!dead) onPanelSelect(panel.id); }}
-                  className={`panel-entry flex items-center p-2 rounded-md border transition-all duration-200 text-left w-full ${dead ? 'bg-slate-900/50 border-rose-900/50 cursor-not-allowed' : 'bg-slate-800/50 hover:bg-sky-800/40 border-transparent hover:border-sky-600'}`}
+                  className={`panel-entry flex items-center p-2 rounded-md border transition-colors duration-200 text-left w-full ${dead ? 'bg-slate-900/50 border-rose-900/50 cursor-not-allowed' : 'bg-slate-800/50 hover:bg-sky-800/40 border-transparent hover:border-sky-600'}`}
                   title={dead ? `${panel.name} — ${deadReason}` : panel.description}
                 >
                   <i className={`${panel.icon} text-2xl ${dead ? 'text-slate-600' : 'text-sky-400'} mr-3 flex-shrink-0`}></i>

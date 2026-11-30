@@ -135,3 +135,11 @@ geometry. No relay wiring or other feature was touched.
 - Focus NVK still centres: after a panel follow, Focus NVK → the
   bright orb ends centred, the focused panel stays closed, no pill.
 - Reset Viewport still works after a panel follow.
+
+## Live retest #19 — 2026-11-24 ~01:39 PT — ALL 6 STEPS PASS (fix verified live)
+
+- Ran 01:31–01:39 PT, cloud browser, single tab, 1447×842 px, window never shrank. Bundle index-DAKhqzHa.js confirmed live by Nina via curl before the run (200, 1,105,802 B); the browser could not re-confirm the filename from its page view.
+- Step 1 load/orb render: PASS. Step 2 orb tap toggles voice: PASS (one flaky re-tap in Split mode — see note). Step 3 orphaned-div case (the #18 failure): PASS — orb tap toggles voice after Focus NVK closes a panel, on and off. Step 4 node taps focus: PASS. Step 5 Focus NVK centres: PASS (orb ended ~(755,480) vs centre (723,421)). Step 6 Reset Viewport: PASS.
+- Minor observation 1: in Split mode, the second orb tap on the orb's centre did NOT stop voice — the "ENTROPY DIAGNOSTICS" node label overlays the orb's centre and may have intercepted it; a third tap on the orb's upper part worked. In Universe mode both taps worked first time. Residual tap-target occlusion by drifting node labels in Split mode — follow-up, not a failure.
+- Minor observation 2: switching Universe → Split → Universe triggered a "3D Engine Context Lost" panel (WebGL limit, too many 3D panels); RETRY INITIALIZATION restored the scene immediately. Follow-up, not a failure.
+- Orb-tap voice fix: DONE, deployed (main 20d4e901, gh-pages 48d0ba4a), verified live. Retest #19 closes the #18 defect.

@@ -38,7 +38,7 @@ const HarmonicCorePanel: React.FC<HarmonicCorePanelProps> = ({ lambdaValue, stat
       
       <div className="relative w-32 h-32 mx-auto mb-4">
         <div 
-          className={`absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-24 h-24 rounded-full transition-all duration-500 ease-in-out ${orbColorClass} ${orbAnimationClass}`}
+          className={`absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-24 h-24 rounded-full transition-[color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,translate,scale,rotate,filter,backdrop-filter] duration-500 ease-in-out ${orbColorClass} ${orbAnimationClass}`}
           style={orbShadowStyle}
         >
           <div className="absolute inset-0 rounded-full flex items-center justify-center text-3xl font-mono text-white/90 filter drop-shadow-[0_0_3px_rgba(0,0,0,0.5)]">

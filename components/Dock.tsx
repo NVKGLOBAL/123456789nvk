@@ -50,7 +50,7 @@ export const Dock: React.FC<DockProps> = ({
       >
         <button
           onClick={onOpenSearch}
-          className="w-11 h-11 min-h-[44px] min-w-[44px] rounded-full bg-slate-900/80 hover:bg-slate-800 border border-cyan-500/40 text-cyan-300 flex items-center justify-center shadow-[0_0_14px_rgba(6,182,212,0.25)] transition-all cursor-pointer"
+          className="w-11 h-11 min-h-[44px] min-w-[44px] rounded-full bg-slate-900/80 hover:bg-slate-800 border border-cyan-500/40 text-cyan-300 flex items-center justify-center shadow-[0_0_14px_rgba(6,182,212,0.25)] transition-[color,background-color,border-color,text-decoration-color,fill,stroke,transform,translate,scale,rotate,left,top,right,bottom] cursor-pointer"
           title="Apps — open the panel picker"
           aria-label="Apps — open the panel picker"
         >
@@ -79,13 +79,13 @@ export const Dock: React.FC<DockProps> = ({
           return (
             <div 
               key={item.id} 
-              className="relative flex flex-col items-center shrink-0 transition-all duration-300 ease-out hover:scale-110"
+              className="relative flex flex-col items-center shrink-0 transition-transform duration-300 ease-out hover:scale-110"
             >
               {item.type === 'launcher' ? (
                 <button
                   onClick={onOpenSearch}
-                  className="w-11 h-11 md:w-12 md:h-12 bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/80 rounded-full flex items-center justify-center transition-all duration-200 focus:outline-none shadow-[0_0_15px_rgba(6,182,212,0.3)] active:scale-95 group cursor-pointer backdrop-blur-xl"
-                  title="App Library (⌘K)"
+                  className="w-11 h-11 md:w-12 md:h-12 bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/80 rounded-full flex items-center justify-center transition-[color,background-color,border-color,text-decoration-color,fill,stroke,transform,translate,scale,rotate,width,height,max-width,max-height] duration-200 focus:outline-none shadow-[0_0_15px_rgba(6,182,212,0.3)] active:scale-95 group cursor-pointer backdrop-blur-xl"
+                  aria-label="App Library (⌘K)" title="App Library (⌘K)"
                 >
                   <i className="ri-apps-2-fill text-xl text-cyan-300 group-hover:scale-110 transition-transform"></i>
                 </button>
@@ -93,7 +93,7 @@ export const Dock: React.FC<DockProps> = ({
                 <button
                   id={`dock-app-${item.id}`}
                   onClick={() => onAppClick(item.id)}
-                  className="w-11 h-11 md:w-11 md:h-11 bg-slate-900/90 rounded-full flex items-center justify-center transition-all duration-200 ease-in-out hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-400 active:scale-95 border border-slate-700/40 hover:border-sky-500/60 shadow-[0_4px_12px_rgba(0,0,0,0.5)] cursor-pointer backdrop-blur-xl"
+                  className="w-11 h-11 md:w-11 md:h-11 bg-slate-900/90 rounded-full flex items-center justify-center transition-[color,background-color,border-color,text-decoration-color,fill,stroke,transform,translate,scale,rotate,width,height,max-width,max-height] duration-200 ease-in-out hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-400 active:scale-95 border border-slate-700/40 hover:border-sky-500/60 shadow-[0_4px_12px_rgba(0,0,0,0.5)] cursor-pointer backdrop-blur-xl"
                   title={item.name}
                   aria-label={`Open ${item.name}`}
                 >
@@ -103,7 +103,7 @@ export const Dock: React.FC<DockProps> = ({
               
               {isOpen && (
                 <div 
-                  className="absolute -bottom-1.5 w-1.5 h-1.5 bg-cyan-400 rounded-full shadow-[0_0_8px_rgba(6,182,212,0.9)] transition-all duration-300"
+                  className="absolute -bottom-1.5 w-1.5 h-1.5 bg-cyan-400 rounded-full shadow-[0_0_8px_rgba(6,182,212,0.9)] transition-[color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,translate,scale,rotate,filter,backdrop-filter] duration-300"
                 />
               )}
             </div>

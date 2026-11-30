@@ -25,7 +25,7 @@ const ModeSelectorAny = <T extends AnyGenericMode>({
           <button
             key={mode} // Mode itself is used as key, assuming it's unique
             onClick={() => onSetMode(mode)}
-            className={`px-2 py-0.5 text-[9px] md:text-[10px] rounded transition-all duration-150 ease-in-out border focus:outline-none focus:ring-1 focus:ring-offset-1 focus:ring-offset-slate-800
+            className={`px-2 py-0.5 text-[9px] md:text-[10px] rounded transition-[color,background-color,border-color,text-decoration-color,fill,stroke,transform,translate,scale,rotate,box-shadow] duration-150 ease-in-out border focus:outline-none focus:ring-1 focus:ring-offset-1 focus:ring-offset-slate-800
               ${currentMode === mode
                 ? 'bg-purple-500 border-purple-400 text-white font-semibold shadow-md transform scale-105 focus:ring-purple-300'
                 : 'bg-slate-700 border-slate-600 hover:bg-slate-600/80 hover:border-slate-500 text-slate-300 hover:text-slate-100 focus:ring-purple-400'

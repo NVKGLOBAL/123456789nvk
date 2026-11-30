@@ -147,7 +147,7 @@ const TraitGateLock: React.FC<TraitGateLockProps> = ({
   }, [gateState, isReflectionModeActive]);
 
   return (
-    <div className={`trait-gate-lock p-6 rounded-xl shadow-2xl border transition-all duration-1000 ease-in-out w-full max-w-md mx-auto my-4
+    <div className={`trait-gate-lock p-6 rounded-xl shadow-2xl border transition-colors duration-1000 ease-in-out w-full max-w-md mx-auto my-4
       ${gateState === 'locked' || gateState === 'monitoring' ? 'border-slate-700 bg-slate-900/95' : ''}
       ${gateState === 'unlocking' ? 'border-purple-500 bg-gradient-to-br from-slate-900 via-purple-900/70 to-slate-900 animate-pulse-fast' : ''}
       ${gateState === 'unlocked' ? 'border-emerald-500 bg-gradient-to-br from-slate-900 via-emerald-800/60 to-slate-900' : ''}

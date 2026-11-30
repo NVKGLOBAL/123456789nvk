@@ -109,19 +109,19 @@ const AdvancedReasoningPanel: React.FC<AdvancedReasoningPanelProps> = ({  width,
         <div className="flex bg-slate-900/80 p-1 rounded-lg border border-slate-700 mb-6">
           <button 
             onClick={() => { setIsCloudMode(false); setSelectedProvider('cloud'); }}
-            className={`px-3 py-1.5 rounded-md text-[10px] font-mono transition-all ${!isCloudMode && selectedProvider !== 'ollama' ? 'bg-cyan-600 text-white shadow-lg' : 'text-slate-500 hover:text-cyan-400'}`}
+            className={`px-3 py-1.5 rounded-md text-[10px] font-mono transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow] ${!isCloudMode && selectedProvider !== 'ollama' ? 'bg-cyan-600 text-white shadow-lg' : 'text-slate-500 hover:text-cyan-400'}`}
           >
             LOCAL (WebGPU)
           </button>
           <button 
             onClick={() => { setIsCloudMode(false); setSelectedProvider('ollama'); }}
-            className={`px-3 py-1.5 rounded-md text-[10px] font-mono transition-all ${selectedProvider === 'ollama' ? 'bg-orange-600 text-white shadow-lg' : 'text-slate-500 hover:text-orange-400'}`}
+            className={`px-3 py-1.5 rounded-md text-[10px] font-mono transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow] ${selectedProvider === 'ollama' ? 'bg-orange-600 text-white shadow-lg' : 'text-slate-500 hover:text-orange-400'}`}
           >
             OLLAMA
           </button>
           <button 
             onClick={() => setIsCloudMode(true)}
-            className={`px-3 py-1.5 rounded-md text-[10px] font-mono transition-all ${isCloudMode ? 'bg-indigo-600 text-white shadow-lg' : 'text-slate-500 hover:text-indigo-400'}`}
+            className={`px-3 py-1.5 rounded-md text-[10px] font-mono transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow] ${isCloudMode ? 'bg-indigo-600 text-white shadow-lg' : 'text-slate-500 hover:text-indigo-400'}`}
           >
             CLOUD
           </button>
@@ -196,7 +196,7 @@ const AdvancedReasoningPanel: React.FC<AdvancedReasoningPanelProps> = ({  width,
                         <span>{Math.round(loadProgress)}%</span>
                     </div>
                     <div className="w-full bg-slate-800 rounded-full h-2 overflow-hidden shadow-inner">
-                        <div className="bg-cyan-600 h-full rounded-full transition-all duration-300 shadow-[0_0_10px_rgba(6,182,212,0.5)]" style={{ width: `${loadProgress}%` }}></div>
+                        <div className="bg-cyan-600 h-full rounded-full transition-[width,height,max-width,max-height] duration-300 shadow-[0_0_10px_rgba(6,182,212,0.5)]" style={{ width: `${loadProgress}%` }}></div>
                     </div>
                  </div>
             )}
@@ -251,19 +251,19 @@ const AdvancedReasoningPanel: React.FC<AdvancedReasoningPanelProps> = ({  width,
             <div className="flex bg-slate-900/80 p-0.5 rounded border border-slate-700 mb-1">
               <button 
                 onClick={() => { setIsCloudMode(false); setSelectedProvider('cloud'); }}
-                className={`px-2 py-0.5 rounded text-[8px] font-mono transition-all ${!isCloudMode && selectedProvider !== 'ollama' ? 'bg-cyan-600 text-white' : 'text-slate-500 hover:text-cyan-400'}`}
+                className={`px-2 py-0.5 rounded text-[8px] font-mono transition-colors ${!isCloudMode && selectedProvider !== 'ollama' ? 'bg-cyan-600 text-white' : 'text-slate-500 hover:text-cyan-400'}`}
               >
                 LOCAL
               </button>
               <button 
                 onClick={() => { setIsCloudMode(false); setSelectedProvider('ollama'); }}
-                className={`px-2 py-0.5 rounded text-[8px] font-mono transition-all ${selectedProvider === 'ollama' ? 'bg-orange-600 text-white' : 'text-slate-500 hover:text-orange-400'}`}
+                className={`px-2 py-0.5 rounded text-[8px] font-mono transition-colors ${selectedProvider === 'ollama' ? 'bg-orange-600 text-white' : 'text-slate-500 hover:text-orange-400'}`}
               >
                 OLLAMA
               </button>
               <button 
                 onClick={() => setIsCloudMode(true)}
-                className={`px-2 py-0.5 rounded text-[8px] font-mono transition-all ${isCloudMode ? 'bg-indigo-600 text-white' : 'text-slate-500 hover:text-indigo-400'}`}
+                className={`px-2 py-0.5 rounded text-[8px] font-mono transition-colors ${isCloudMode ? 'bg-indigo-600 text-white' : 'text-slate-500 hover:text-indigo-400'}`}
               >
                 CLOUD
               </button>
@@ -309,13 +309,13 @@ const AdvancedReasoningPanel: React.FC<AdvancedReasoningPanelProps> = ({  width,
       <div className="flex gap-2 mb-4 justify-center">
         <button
           onClick={() => setMode('tree')}
-          className={`px-4 py-2 rounded-lg text-xs font-bold transition-all font-cinzel tracking-wider ${mode === 'tree' ? 'bg-cyan-600 text-white shadow-lg scale-105 shadow-cyan-500/20' : 'bg-slate-800 text-slate-400 hover:bg-slate-700'}`}
+          className={`px-4 py-2 rounded-lg text-xs font-bold transition-[color,background-color,border-color,text-decoration-color,fill,stroke,transform,translate,scale,rotate,box-shadow] font-cinzel tracking-wider ${mode === 'tree' ? 'bg-cyan-600 text-white shadow-lg scale-105 shadow-cyan-500/20' : 'bg-slate-800 text-slate-400 hover:bg-slate-700'}`}
         >
           Tree of Thought
         </button>
         <button
           onClick={() => setMode('reflection')}
-          className={`px-4 py-2 rounded-lg text-xs font-bold transition-all font-cinzel tracking-wider ${mode === 'reflection' ? 'bg-purple-600 text-white shadow-lg scale-105 shadow-purple-500/20' : 'bg-slate-800 text-slate-400 hover:bg-slate-700'}`}
+          className={`px-4 py-2 rounded-lg text-xs font-bold transition-[color,background-color,border-color,text-decoration-color,fill,stroke,transform,translate,scale,rotate,box-shadow] font-cinzel tracking-wider ${mode === 'reflection' ? 'bg-purple-600 text-white shadow-lg scale-105 shadow-purple-500/20' : 'bg-slate-800 text-slate-400 hover:bg-slate-700'}`}
         >
           Self-Reflection
         </button>
@@ -326,7 +326,7 @@ const AdvancedReasoningPanel: React.FC<AdvancedReasoningPanelProps> = ({  width,
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder={mode === 'tree' ? "Enter a complex problem for TurboQuant to decompose..." : "Enter a prompt for reflective refinement..."}
-          className="h-24 text-sm bg-slate-900/50 border-slate-700 focus:border-cyan-500/50 transition-all font-cormorant text-lg"
+          className="h-24 text-sm bg-slate-900/50 border-slate-700 focus:border-cyan-500/50 transition-colors font-cormorant text-lg"
           disabled={isProcessing || isGenerating}
         />
         <Button

@@ -419,7 +419,7 @@ const EmeraldTabletDecryptionPanel: React.FC<EmeraldTabletDecryptionPanelProps> 
                 <span>{phaseDetails[currentPhase].label}</span>
              </div>
              <div className="w-full bg-slate-700/50 h-1.5 rounded-full overflow-hidden">
-                <div className="bg-emerald-500 h-full transition-all duration-300 ease-out" style={{ width: `${overallProgressPercent}%` }}></div>
+                <div className="bg-emerald-500 h-full transition-[width,height,max-width,max-height] duration-300 ease-out" style={{ width: `${overallProgressPercent}%` }}></div>
              </div>
           </div>
         </div>
@@ -480,7 +480,7 @@ const EmeraldTabletDecryptionPanel: React.FC<EmeraldTabletDecryptionPanelProps> 
         <Button
           onClick={handleIgniteDecryption}
           disabled={isDecrypting || currentPhase === "DECRYPTION_COMPLETE"}
-          className={`text-[10px] py-1.5 font-semibold transition-all duration-300 ${isDecrypting ? 'bg-emerald-800/50 text-emerald-400/50 cursor-not-allowed' : 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg hover:shadow-emerald-500/30'}`}
+          className={`text-[10px] py-1.5 font-semibold transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow] duration-300 ${isDecrypting ? 'bg-emerald-800/50 text-emerald-400/50 cursor-not-allowed' : 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg hover:shadow-emerald-500/30'}`}
         >
            {isDecrypting ? "DECRYPTING..." : "IGNITE DECRYPTION"}
         </Button>

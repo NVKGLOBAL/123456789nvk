@@ -398,7 +398,7 @@ const ModelOrchestratorPanel: React.FC = () => {
                     <span className="text-[10px] text-amber-400 italic">Getting stuck? You can run instantly on cloud instead:</span>
                     <button 
                       onClick={handleFallBackToCloud}
-                      className="px-3 py-1 bg-gradient-to-r from-amber-600 to-orange-650 hover:from-amber-500 hover:to-orange-550 text-white rounded text-[10px] font-mono font-bold uppercase tracking-wider transition-all shadow-md animate-pulse"
+                      className="px-3 py-1 bg-gradient-to-r from-amber-600 to-orange-650 hover:from-amber-500 hover:to-orange-550 text-white rounded text-[10px] font-mono font-bold uppercase tracking-wider transition-colors shadow-md animate-pulse"
                     >
                       Instant Cloud Mode Fallback
                     </button>
@@ -425,7 +425,7 @@ const ModelOrchestratorPanel: React.FC = () => {
                   <button 
                     disabled={!hasWebGpu || megalithStatus.toLowerCase().includes('compil') || megalithStatus.toLowerCase().includes('awaken')}
                     onClick={initMegalith}
-                    className="px-4 py-2 bg-gradient-to-r from-cyan-600 to-indigo-600 hover:from-cyan-500 hover:to-indigo-500 text-white rounded text-xs font-mono font-bold transition-all disabled:opacity-50"
+                    className="px-4 py-2 bg-gradient-to-r from-cyan-600 to-indigo-600 hover:from-cyan-500 hover:to-indigo-500 text-white rounded text-xs font-mono font-bold transition-[color,background-color,border-color,text-decoration-color,fill,stroke,opacity] disabled:opacity-50"
                   >
                     {megalithStatus.toLowerCase().includes('awaken') ? 'Awakening Core...' : 'INITIALIZE GPU LLMCORE'}
                   </button>
@@ -559,7 +559,7 @@ const ModelOrchestratorPanel: React.FC = () => {
                     <button
                       disabled={!megalithLoaded || megalithGenerating || !megalithPrompt.trim()}
                       onClick={generateMegalith}
-                      className="px-5 py-2.5 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold font-mono rounded text-xs flex items-center justify-center gap-2 transition-all disabled:opacity-50 shadow-[0_0_15px_rgba(6,182,212,0.15)] disabled:shadow-none"
+                      className="px-5 py-2.5 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold font-mono rounded text-xs flex items-center justify-center gap-2 transition-[color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow] disabled:opacity-50 shadow-[0_0_15px_rgba(6,182,212,0.15)] disabled:shadow-none"
                     >
                       {megalithGenerating ? (
                         <>
@@ -665,7 +665,7 @@ const ModelOrchestratorPanel: React.FC = () => {
                       setSelectedProvider(provider);
                       if (provider === 'ollama') setIsCloudMode(false);
                     }}
-                    className={`p-4 rounded border cursor-pointer transition-all ${selectedProvider === provider ? 'border-indigo-500 bg-indigo-900/20 shadow-[0_0_15px_rgba(99,102,241,0.15)]' : 'border-slate-700 bg-slate-800/50 hover:border-slate-500'}`}
+                    className={`p-4 rounded border cursor-pointer transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow] ${selectedProvider === provider ? 'border-indigo-500 bg-indigo-900/20 shadow-[0_0_15px_rgba(99,102,241,0.15)]' : 'border-slate-700 bg-slate-800/50 hover:border-slate-500'}`}
                   >
                     <div className="flex items-center justify-between">
                       <span className="capitalize font-medium text-white font-mono text-xs">{provider}</span>
@@ -881,7 +881,7 @@ const ModelOrchestratorPanel: React.FC = () => {
                     <span className="text-[10px] text-amber-400 italic">Trouble loading? Use a cloud provider instead:</span>
                     <button 
                       onClick={handleFallBackToCloud}
-                      className="px-3 py-1 bg-gradient-to-r from-amber-600 to-orange-650 hover:from-amber-500 hover:to-orange-550 text-white rounded text-[10px] font-mono font-bold uppercase tracking-wider transition-all shadow-md animate-pulse"
+                      className="px-3 py-1 bg-gradient-to-r from-amber-600 to-orange-650 hover:from-amber-500 hover:to-orange-550 text-white rounded text-[10px] font-mono font-bold uppercase tracking-wider transition-colors shadow-md animate-pulse"
                     >
                       Instant Cloud Mode Fallback
                     </button>
@@ -907,7 +907,7 @@ const ModelOrchestratorPanel: React.FC = () => {
                     <div
                       key={model.id}
                       onClick={() => { if (!gated) setSelectedModel(model.id); }}
-                      className={`p-4 rounded border transition-all flex flex-col gap-2 ${gated ? 'border-slate-800 bg-slate-900/30 opacity-60 cursor-not-allowed' : `cursor-pointer ${selectedModel === model.id ? 'border-emerald-500 bg-emerald-900/20' : 'border-slate-700 bg-slate-800/30 hover:border-slate-600'}`}`}
+                      className={`p-4 rounded border transition-[color,background-color,border-color,text-decoration-color,fill,stroke,opacity] flex flex-col gap-2 ${gated ? 'border-slate-800 bg-slate-900/30 opacity-60 cursor-not-allowed' : `cursor-pointer ${selectedModel === model.id ? 'border-emerald-500 bg-emerald-900/20' : 'border-slate-700 bg-slate-800/30 hover:border-slate-600'}`}`}
                     >
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
@@ -964,7 +964,7 @@ const ModelOrchestratorPanel: React.FC = () => {
                       <div
                         key={model}
                         onClick={() => { if (!gated8B) setSelectedModel(model); }}
-                        className={`p-3 rounded border transition-all flex items-center justify-between ${gated8B ? 'border-slate-800 bg-slate-900/30 opacity-60 cursor-not-allowed' : `cursor-pointer ${selectedModel === model ? 'border-emerald-500 bg-emerald-900/20' : 'border-slate-700 bg-slate-800/30 hover:border-slate-600'}`}`}
+                        className={`p-3 rounded border transition-[color,background-color,border-color,text-decoration-color,fill,stroke,opacity] flex items-center justify-between ${gated8B ? 'border-slate-800 bg-slate-900/30 opacity-60 cursor-not-allowed' : `cursor-pointer ${selectedModel === model ? 'border-emerald-500 bg-emerald-900/20' : 'border-slate-700 bg-slate-800/30 hover:border-slate-600'}`}`}
                       >
                         <span className="font-mono text-sm text-slate-300">{model}</span>
                         {gated8B ? (
@@ -1026,7 +1026,7 @@ const ModelOrchestratorPanel: React.FC = () => {
                                   loadModel(customModelId);
                                 }
                               }}
-                              className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-mono rounded transition-all"
+                              className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-mono rounded transition-colors"
                             >
                               Load
                             </button>
@@ -1039,7 +1039,7 @@ const ModelOrchestratorPanel: React.FC = () => {
 
                    <button
                     onClick={handleClearCache}
-                    className="w-full py-2 bg-rose-900/10 hover:bg-rose-900/20 border border-rose-500/10 text-rose-500 text-[10px] font-mono rounded transition-all flex items-center justify-center gap-2"
+                    className="w-full py-2 bg-rose-900/10 hover:bg-rose-900/20 border border-rose-500/10 text-rose-500 text-[10px] font-mono rounded transition-[color,background-color,border-color,text-decoration-color,fill,stroke,opacity] flex items-center justify-center gap-2"
                    >
                      <i className="ri-delete-bin-line"></i> Purge Logic Core Cache
                    </button>

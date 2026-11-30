@@ -155,7 +155,7 @@ export const AuthGateway: React.FC = () => {
               placeholder="Search providers... (Google, OpenAI...)"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-slate-950 border border-slate-850 rounded-xl py-2 pl-9 pr-4 text-xs font-mono text-slate-300 focus:outline-none focus:border-indigo-500 transition-all placeholder:text-slate-600"
+              className="w-full bg-slate-950 border border-slate-850 rounded-xl py-2 pl-9 pr-4 text-xs font-mono text-slate-300 focus:outline-none focus:border-indigo-500 transition-colors placeholder:text-slate-600"
             />
             {searchQuery && (
               <button onClick={() => setSearchQuery('')} className="absolute right-3 top-2 text-slate-500 hover:text-slate-300">
@@ -173,14 +173,14 @@ export const AuthGateway: React.FC = () => {
                 <div
                   key={p.id}
                   onClick={() => setSelectedId(p.id)}
-                  className={`w-full group rounded-xl p-2.5 transition-all duration-200 cursor-pointer flex items-center justify-between border-2 ${
+                  className={`w-full group rounded-xl p-2.5 transition-colors duration-200 cursor-pointer flex items-center justify-between border-2 ${
                     isSelected
                       ? 'bg-slate-900 border-indigo-600/70 text-white'
                       : 'bg-transparent border-transparent hover:bg-slate-900/40 text-slate-400 hover:text-slate-200'
                   }`}
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div className={`w-8 h-8 rounded-lg flex items-center justify-center text-sm transition-all duration-200 ${
+                    <div className={`w-8 h-8 rounded-lg flex items-center justify-center text-sm transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow] duration-200 ${
                       isSelected
                         ? 'bg-indigo-600/20 text-indigo-400 border border-indigo-500/40 shadow-[0_0_8px_rgba(99,102,241,0.2)]'
                         : 'bg-slate-900 border border-slate-800 text-slate-400 group-hover:text-slate-300'
@@ -315,7 +315,7 @@ export const AuthGateway: React.FC = () => {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="flex-1 py-3 px-4 bg-indigo-600 hover:bg-indigo-500 font-mono font-bold text-[10px] uppercase tracking-wider text-white rounded-xl shadow-lg hover:shadow-indigo-500/20 active:scale-98 transition-all disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
+                    className="flex-1 py-3 px-4 bg-indigo-600 hover:bg-indigo-500 font-mono font-bold text-[10px] uppercase tracking-wider text-white rounded-xl shadow-lg hover:shadow-indigo-500/20 active:scale-98 transition-[color,background-color,border-color,text-decoration-color,fill,stroke,transform,translate,scale,rotate,opacity,box-shadow] disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
                   >
                     Sync Credentials Lattice
                   </button>
@@ -328,7 +328,7 @@ export const AuthGateway: React.FC = () => {
                         alert('Handshake context: Click on top bar mode matrix to return.');
                       }
                     }}
-                    className="py-3 px-5 hover:bg-slate-850 border border-transparent hover:border-slate-800 font-mono text-[10px] uppercase tracking-wider text-slate-400 rounded-xl transition-all cursor-pointer"
+                    className="py-3 px-5 hover:bg-slate-850 border border-transparent hover:border-slate-800 font-mono text-[10px] uppercase tracking-wider text-slate-400 rounded-xl transition-colors cursor-pointer"
                   >
                     Close
                   </button>

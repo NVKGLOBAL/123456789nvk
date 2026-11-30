@@ -196,7 +196,7 @@ export const OmniSearchModal: React.FC<OmniSearchModalProps> = ({
               }}
               onKeyDown={handleKeyDown}
               placeholder="Search panels, system actions, AI models... (e.g. Email, Voice, Logic Core)"
-              className="w-full bg-transparent text-slate-100 placeholder-slate-500 text-sm font-sans outline-none"
+              className="w-full bg-transparent text-slate-100 placeholder-slate-500 text-sm font-sans outline-none focus:ring-2 focus:ring-cyan-400"
             />
             {query && (
               <button 
@@ -209,9 +209,9 @@ export const OmniSearchModal: React.FC<OmniSearchModalProps> = ({
             <span className="hidden sm:inline-flex items-center gap-1 text-[10px] font-mono text-slate-500 bg-slate-800 border border-slate-700 px-2 py-1 rounded">
               <kbd className="text-slate-300">ESC</kbd> to close
             </span>
-            <button 
+            <button aria-label="Close search" 
               onClick={onClose}
-              className="w-7 h-7 rounded-full bg-rose-600/90 hover:bg-rose-500 border border-rose-400 text-white shadow-[0_0_8px_rgba(244,63,94,0.5)] flex items-center justify-center transition-all font-bold shrink-0 ml-1"
+              className="w-7 h-7 rounded-full bg-rose-600/90 hover:bg-rose-500 border border-rose-400 text-white shadow-[0_0_8px_rgba(244,63,94,0.5)] flex items-center justify-center transition-colors font-bold shrink-0 ml-1"
             >
               <i className="ri-close-line text-sm font-bold"></i>
             </button>
@@ -227,7 +227,7 @@ export const OmniSearchModal: React.FC<OmniSearchModalProps> = ({
                   setSelectedCategory(cat);
                   setSelectedIndex(0);
                 }}
-                className={`px-2.5 py-1 rounded-full whitespace-nowrap transition-all ${
+                className={`px-2.5 py-1 rounded-full whitespace-nowrap transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow] ${
                   selectedCategory === cat
                     ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/60 font-bold shadow-[0_0_8px_rgba(6,182,212,0.3)]'
                     : 'bg-slate-800/60 text-slate-400 hover:bg-slate-800 hover:text-slate-200 border border-transparent'
@@ -258,7 +258,7 @@ export const OmniSearchModal: React.FC<OmniSearchModalProps> = ({
                           onClose();
                         }}
                         onMouseEnter={() => setSelectedIndex(idx)}
-                        className={`flex items-center justify-between p-2.5 rounded-xl cursor-pointer transition-all border ${
+                        className={`flex items-center justify-between p-2.5 rounded-xl cursor-pointer transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow] border ${
                           isSelected
                             ? 'bg-cyan-950/40 border-cyan-500/80 text-cyan-200 shadow-[0_0_15px_rgba(6,182,212,0.2)]'
                             : 'bg-slate-950/30 border-slate-800/60 text-slate-300 hover:bg-slate-800/50'
@@ -321,7 +321,7 @@ export const OmniSearchModal: React.FC<OmniSearchModalProps> = ({
                         }}
                         onMouseEnter={() => setSelectedIndex(actualIdx)}
                         title={dead ? `${panel.name} — ${deadReason}` : blocked ? `${panel.name} — ${panel.availability!.reason}` : panel.name}
-                        className={`flex items-start gap-3 p-2.5 rounded-xl transition-all border ${
+                        className={`flex items-start gap-3 p-2.5 rounded-xl transition-[color,background-color,border-color,text-decoration-color,fill,stroke,transform,translate,scale,rotate,box-shadow] border ${
                           unselectable
                             ? 'bg-slate-950/30 border-slate-800/60 text-slate-600 cursor-not-allowed'
                             : isSelected

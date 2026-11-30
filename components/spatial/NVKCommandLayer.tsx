@@ -829,7 +829,7 @@ export const NVKCommandLayer: React.FC<NVKCommandLayerProps> = ({
           </div>
 
           <div className="flex items-center gap-1.5" onPointerDown={(e) => e.stopPropagation()}>
-            <div className={`px-2 py-0.5 rounded-full text-[8px] uppercase tracking-wider font-semibold border flex items-center gap-1 transition-all ${badge.color}`}>
+            <div className={`px-2 py-0.5 rounded-full text-[8px] uppercase tracking-wider font-semibold border flex items-center gap-1 transition-[color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,translate,scale,rotate,filter,backdrop-filter] ${badge.color}`}>
               {badge.ping && <span className="w-1 h-1 rounded-full bg-current animate-ping" />}
               <span>{badge.label}</span>
             </div>
@@ -839,8 +839,8 @@ export const NVKCommandLayer: React.FC<NVKCommandLayerProps> = ({
             {!isDeskMode && (
             <button 
               onClick={handleResetPosition}
-              className="w-8 h-8 rounded bg-slate-900 border border-slate-700 hover:border-cyan-500/40 text-slate-400 hover:text-cyan-300 flex items-center justify-center text-[10px] transition-all"
-              title="Reset to Top-Left"
+              className="w-8 h-8 rounded bg-slate-900 border border-slate-700 hover:border-cyan-500/40 text-slate-400 hover:text-cyan-300 flex items-center justify-center text-[10px] transition-colors"
+              aria-label="Reset to Top-Left" title="Reset to Top-Left"
             >
               <RotateCcw className="w-2.5 h-2.5" />
             </button>
@@ -855,7 +855,7 @@ export const NVKCommandLayer: React.FC<NVKCommandLayerProps> = ({
                 phones). The "−" button stays the plain collapse path. */}
             <button
               onClick={() => window.dispatchEvent(new CustomEvent('nvk-focus-orb'))}
-              className="w-8 h-8 rounded bg-slate-900 border border-emerald-500/40 hover:border-emerald-400 text-emerald-400 hover:text-emerald-300 flex items-center justify-center transition-all"
+              className="w-8 h-8 rounded bg-slate-900 border border-emerald-500/40 hover:border-emerald-400 text-emerald-400 hover:text-emerald-300 flex items-center justify-center transition-colors"
               title="Focus NVK — centre the orb"
               aria-label="Focus NVK — centre the orb"
             >
@@ -864,7 +864,7 @@ export const NVKCommandLayer: React.FC<NVKCommandLayerProps> = ({
 
             <button 
               onClick={() => setIsMinimized(v => !v)}
-              className="w-8 h-8 rounded bg-slate-900 border border-slate-700 hover:border-cyan-500/40 text-slate-400 hover:text-cyan-300 flex items-center justify-center text-xs transition-all font-bold"
+              className="w-8 h-8 rounded bg-slate-900 border border-slate-700 hover:border-cyan-500/40 text-slate-400 hover:text-cyan-300 flex items-center justify-center text-xs transition-colors font-bold"
               title={isMinimized ? "Expand Console" : "Collapse Console"}
             >
               {isMinimized ? '+' : '−'}
@@ -1072,7 +1072,7 @@ export const NVKCommandLayer: React.FC<NVKCommandLayerProps> = ({
                     <button
                       key={idx}
                       onClick={() => handleSendCommand(cmd.label)}
-                      className="px-2.5 py-1 min-h-[44px] sm:min-h-0 rounded-full bg-slate-900/90 hover:bg-cyan-950 border border-slate-800 hover:border-cyan-500/50 text-[10px] text-slate-300 hover:text-cyan-300 whitespace-nowrap transition-all flex items-center gap-1.5 shrink-0 active:scale-95 cursor-pointer"
+                      className="px-2.5 py-1 min-h-[44px] sm:min-h-0 rounded-full bg-slate-900/90 hover:bg-cyan-950 border border-slate-800 hover:border-cyan-500/50 text-[10px] text-slate-300 hover:text-cyan-300 whitespace-nowrap transition-[color,background-color,border-color,text-decoration-color,fill,stroke,transform,translate,scale,rotate,width,height,max-width,max-height] flex items-center gap-1.5 shrink-0 active:scale-95 cursor-pointer"
                     >
                       <Icon className="w-3 h-3 text-cyan-400/80" />
                       <span>{cmd.label}</span>
@@ -1102,8 +1102,8 @@ export const NVKCommandLayer: React.FC<NVKCommandLayerProps> = ({
             type="button"
             onClick={handleSynthesizeShard}
             disabled={isSynthesizingShard}
-            title="Synthesize a shard from the current input using the local model"
-            className="shrink-0 px-3 py-1.5 min-h-[36px] bg-slate-800/80 hover:bg-slate-800 disabled:opacity-40 text-cyan-300 border border-cyan-500/30 rounded-lg text-[11px] font-bold uppercase tracking-wider transition-all flex items-center"
+            aria-label="Synthesize a shard from the current input using the local model" title="Synthesize a shard from the current input using the local model"
+            className="shrink-0 px-3 py-1.5 min-h-[36px] bg-slate-800/80 hover:bg-slate-800 disabled:opacity-40 text-cyan-300 border border-cyan-500/30 rounded-lg text-[11px] font-bold uppercase tracking-wider transition-[color,background-color,border-color,text-decoration-color,fill,stroke,opacity] flex items-center"
           >
             {isSynthesizingShard ? 'Synthesizing…' : 'Synthesize shard'}
           </button>
@@ -1119,7 +1119,7 @@ export const NVKCommandLayer: React.FC<NVKCommandLayerProps> = ({
             e.preventDefault();
             handleSendCommand();
           }}
-          className="flex items-center gap-2 bg-slate-900/90 border border-cyan-500/30 rounded-xl p-1.5 focus-within:border-cyan-400 focus-within:shadow-[0_0_20px_rgba(0,229,255,0.3)] transition-all"
+          className="flex items-center gap-2 bg-slate-900/90 border border-cyan-500/30 rounded-xl p-1.5 focus-within:border-cyan-400 focus-within:shadow-[0_0_20px_rgba(0,229,255,0.3)] transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow]"
         >
           {/* Collapsed mobile bar: tap to expand into the full console
               sheet. The Ret12 auto-expand (a reply landing while
@@ -1162,12 +1162,12 @@ export const NVKCommandLayer: React.FC<NVKCommandLayerProps> = ({
           <button
             type="button"
             onClick={handleToggleListening}
-            className={`shrink-0 min-h-[44px] min-w-[44px] p-2 rounded-lg transition-all flex items-center justify-center ${
+            className={`shrink-0 min-h-[44px] min-w-[44px] p-2 rounded-lg transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow] flex items-center justify-center ${
               isListening || isVoiceActive
                 ? 'bg-cyan-500 text-slate-950 shadow-[0_0_15px_rgba(0,229,255,0.8)] animate-pulse'
                 : 'bg-slate-800/80 hover:bg-slate-800 text-slate-300 hover:text-cyan-400 border border-slate-700'
             }`}
-            title={isListening || isVoiceActive ? "Listening (Click to stop)" : "Voice Command"}
+            aria-label={isListening || isVoiceActive ? "Listening (Click to stop)" : "Voice Command"} title={isListening || isVoiceActive ? "Listening (Click to stop)" : "Voice Command"}
           >
             {isListening || isVoiceActive ? <Mic className="w-3.5 h-3.5" /> : <Mic className="w-3.5 h-3.5" />}
           </button>
@@ -1175,7 +1175,7 @@ export const NVKCommandLayer: React.FC<NVKCommandLayerProps> = ({
           <button
             type="submit"
             disabled={!inputValue.trim()}
-            className="shrink-0 px-3.5 min-h-[44px] bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 disabled:opacity-40 disabled:pointer-events-none text-slate-950 font-bold rounded-lg text-xs uppercase tracking-wider flex items-center gap-1.5 transition-all shadow-[0_0_12px_rgba(0,229,255,0.3)] active:scale-95"
+            className="shrink-0 px-3.5 min-h-[44px] bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 disabled:opacity-40 disabled:pointer-events-none text-slate-950 font-bold rounded-lg text-xs uppercase tracking-wider flex items-center gap-1.5 transition-[color,background-color,border-color,text-decoration-color,fill,stroke,transform,translate,scale,rotate,opacity] shadow-[0_0_12px_rgba(0,229,255,0.3)] active:scale-95"
           >
             <span>Send</span>
             <Send className="w-3 h-3" />

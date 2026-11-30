@@ -38,7 +38,7 @@ export const GlassmorphismSlider: React.FC<GlassmorphismSliderProps> = ({
     <div ref={containerRef} className={`relative inline-block ${className}`}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className={`w-6 h-6 rounded flex items-center justify-center transition-all cursor-pointer ${
+        className={`w-6 h-6 rounded flex items-center justify-center transition-colors cursor-pointer ${
           isOpen ? 'text-cyan-400 bg-white/10 ring-1 ring-cyan-500/30' : 'text-slate-500 hover:text-slate-200'
         }`}
         title="Adjust panel transparency and glassmorphism levels"
@@ -98,7 +98,7 @@ export const GlassmorphismSlider: React.FC<GlassmorphismSliderProps> = ({
                   key={presetVal}
                   type="button"
                   onClick={() => onChange(presetVal)}
-                  className={`py-0.5 text-[8px] font-mono rounded border transition-all cursor-pointer ${
+                  className={`py-0.5 text-[8px] font-mono rounded border transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow] cursor-pointer ${
                     isActive
                       ? 'bg-cyan-500/15 text-cyan-300 border-cyan-500/40 font-semibold shadow-[0_0_8px_rgba(6,182,212,0.1)]'
                       : 'bg-transparent text-slate-500 border-white/5 hover:bg-white/5 hover:text-slate-300'

@@ -74,7 +74,7 @@ const GlyphDriftTracer: React.FC<GlyphDriftTracerProps> = ({ glyphHistory }) => 
           <button 
             key={gh.glyphSymbol}
             onClick={() => setActiveGlyphSymbol(gh.glyphSymbol)}
-            className={`px-2.5 py-1 rounded-full text-xs transition-all duration-150 ease-in-out border
+            className={`px-2.5 py-1 rounded-full text-xs transition-colors duration-150 ease-in-out border
               ${activeGlyphSymbol === gh.glyphSymbol 
                 ? 'bg-cyan-500/30 border-cyan-400 text-cyan-200 font-semibold ring-1 ring-cyan-400' 
                 : 'bg-slate-800/70 border-slate-700 hover:bg-slate-700/90 hover:border-slate-500 text-slate-300 hover:text-slate-100'
@@ -131,7 +131,7 @@ const GlyphDriftTracer: React.FC<GlyphDriftTracerProps> = ({ glyphHistory }) => 
                 left: `${x - approxElementWidth / 2}px`,
                 top: `${y - approxElementHeight / 2}px`,
                 transform: `scale(${scaleFactor})`,
-                transition: "all 0.7s cubic-bezier(0.22, 1, 0.36, 1)",
+                transition: "left 0.7s cubic-bezier(0.22, 1, 0.36, 1), top 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1)",
                 opacity: interp.confidence * recencyOpacity,
                 minWidth: '80px', 
                 maxWidth: '120px',

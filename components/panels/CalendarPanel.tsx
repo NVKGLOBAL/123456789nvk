@@ -154,7 +154,7 @@ const CalendarPanel: React.FC = () => {
         <div 
           key={i} 
           onClick={() => handleDaySelect(i)}
-          className={`p-1.5 sm:p-2 rounded-lg border min-h-[46px] sm:min-h-[64px] flex flex-col justify-between transition-all cursor-pointer ${
+          className={`p-1.5 sm:p-2 rounded-lg border min-h-[46px] sm:min-h-[64px] flex flex-col justify-between transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow,width,height,max-width,max-height] cursor-pointer ${
             isToday 
               ? 'bg-cyan-500/10 border-cyan-500/60 shadow-lg shadow-cyan-950/20' 
               : isSelected 
@@ -207,17 +207,17 @@ const CalendarPanel: React.FC = () => {
         <div className="flex gap-2">
           <button 
             onClick={handleExportEvents}
-            className="py-1 px-2.5 bg-slate-900 hover:bg-slate-800 border border-white/5 rounded text-[9px] font-mono tracking-widest text-slate-400 hover:text-white transition-all uppercase"
+            className="py-1 px-2.5 bg-slate-900 hover:bg-slate-800 border border-white/5 rounded text-[9px] font-mono tracking-widest text-slate-400 hover:text-white transition-colors uppercase"
           >
             Export Archive
           </button>
           
           <div className="w-px h-5 bg-slate-850"></div>
 
-          <button onClick={prevMonth} className="p-1 rounded-md hover:bg-slate-800 text-slate-400 hover:text-white transition-colors">
+          <button aria-label="Previous month" onClick={prevMonth} className="p-1 rounded-md hover:bg-slate-800 text-slate-400 hover:text-white transition-colors">
             <i className="ri-arrow-left-s-line text-lg"></i>
           </button>
-          <button onClick={nextMonth} className="p-1 rounded-md hover:bg-slate-800 text-slate-400 hover:text-white transition-colors">
+          <button aria-label="Next month" onClick={nextMonth} className="p-1 rounded-md hover:bg-slate-800 text-slate-400 hover:text-white transition-colors">
             <i className="ri-arrow-right-s-line text-lg"></i>
           </button>
         </div>
@@ -283,7 +283,7 @@ const CalendarPanel: React.FC = () => {
                     <select 
                       value={newCategory} 
                       onChange={(e) => setNewCategory(e.target.value as any)}
-                      className="bg-slate-950 text-[9px] px-1 py-1 border border-slate-800 rounded outline-none text-slate-300"
+                      className="bg-slate-950 text-[9px] px-1 py-1 border border-slate-800 rounded outline-none focus:ring-2 focus:ring-cyan-400 text-slate-300"
                     >
                       <option value="Personal">Personal</option>
                       <option value="System">System</option>
@@ -324,7 +324,7 @@ const CalendarPanel: React.FC = () => {
                       </div>
                     ) : (
                       getEventsForDay().map((evt) => (
-                        <div key={evt.id} className="p-2 bg-slate-900/60 rounded border border-white/5 relative group hover:border-slate-800 transition-all select-all">
+                        <div key={evt.id} className="p-2 bg-slate-900/60 rounded border border-white/5 relative group hover:border-slate-800 transition-colors select-all">
                           <button 
                             onClick={() => handleDeleteEvent(evt.id)}
                             className="absolute top-1.5 right-1.5 text-slate-500 hover:text-rose-400 opacity-0 group-hover:opacity-100 transition-opacity p-0.5 text-xs cursor-pointer"
@@ -365,7 +365,7 @@ const CalendarPanel: React.FC = () => {
                         const evtDay = parseInt(evt.date.split('-')[2]);
                         setSelectedDay(evtDay);
                       }}
-                      className="p-1 px-2.5 bg-slate-900/40 hover:bg-slate-900/90 rounded border border-white/5 flex flex-col cursor-pointer transition-all hover:border-cyan-500/20"
+                      className="p-1 px-2.5 bg-slate-900/40 hover:bg-slate-900/90 rounded border border-white/5 flex flex-col cursor-pointer transition-colors hover:border-cyan-500/20"
                     >
                       <div className="flex justify-between items-center">
                         <span className="text-white font-medium text-[10.5px] truncate w-2/3 pr-1">{evt.title}</span>

@@ -708,8 +708,8 @@ const GlyphComposerPanel: React.FC<GlyphComposerPanelProps> = ({  isBugaModeActi
             <div>
               <label className="block text-slate-400 text-[10px] mb-0.5">{isBugaModeActive ? "Peptide Stability (Chaos/Harmony)" : "Entropy/Harmony:"}</label>
               <div className="w-full h-3 bg-slate-700 rounded-full flex overflow-hidden">
-                <div className="bg-rose-500 transition-all duration-300" style={{ width: `${(currentEntropyVisual?.chaos || 0) * 100}%` }} title={`Chaos/Instability: ${((currentEntropyVisual?.chaos || 0)*100).toFixed(0)}%`}></div>
-                <div className="bg-emerald-500 transition-all duration-300" style={{ width: `${(currentEntropyVisual?.harmony || 0) * 100}%` }} title={`Harmony/Stability: ${((currentEntropyVisual?.harmony || 0)*100).toFixed(0)}%`}></div>
+                <div className="bg-rose-500 transition-[width,height,max-width,max-height] duration-300" style={{ width: `${(currentEntropyVisual?.chaos || 0) * 100}%` }} title={`Chaos/Instability: ${((currentEntropyVisual?.chaos || 0)*100).toFixed(0)}%`}></div>
+                <div className="bg-emerald-500 transition-[width,height,max-width,max-height] duration-300" style={{ width: `${(currentEntropyVisual?.harmony || 0) * 100}%` }} title={`Harmony/Stability: ${((currentEntropyVisual?.harmony || 0)*100).toFixed(0)}%`}></div>
               </div>
             </div>
             <div>
@@ -718,7 +718,7 @@ const GlyphComposerPanel: React.FC<GlyphComposerPanelProps> = ({  isBugaModeActi
                     <svg width="100%" height="100%" viewBox="0 0 100 25"> 
                         <path d={`M0,12.5 C${20 + currentEntropyVisual.harmony*20},${5 + currentEntropyVisual.chaos*8} ${40 - currentEntropyVisual.harmony*10},${20 - currentEntropyVisual.chaos*8} 50,12.5 S${70 + currentEntropyVisual.chaos*5},${5 + currentEntropyVisual.harmony*8} 100,${12.5 - currentEntropyVisual.harmony*3 + currentEntropyVisual.chaos*3}`} 
                               stroke={currentProbability > 0.7 ? "gold" : (currentProbability > 0.4 ? "violet" : "azure")} 
-                              strokeWidth="0.8" fill="none" className="transition-all duration-300"
+                              strokeWidth="0.8" fill="none" className="transition-[width,height,max-width,max-height] duration-300"
                         />
                     </svg>
                 </div>
@@ -726,7 +726,7 @@ const GlyphComposerPanel: React.FC<GlyphComposerPanelProps> = ({  isBugaModeActi
             <div>
               <label className="block text-slate-400 text-[10px] mb-0.5">{isBugaModeActive ? "Bioactivity Score %" : "Outcome Probability:"}</label>
               <div className="w-full h-1.5 bg-slate-700 rounded-full overflow-hidden"> 
-                <div className="bg-sky-500 transition-all duration-300 h-full" style={{ width: `${currentProbability * 100}%` }}></div>
+                <div className="bg-sky-500 transition-[width,height,max-width,max-height] duration-300 h-full" style={{ width: `${currentProbability * 100}%` }}></div>
               </div>
               <p className="text-center text-slate-300 mt-0.5 text-[10px]">{((currentProbability || 0) * 100).toFixed(1)}%</p>
             </div>
@@ -747,7 +747,7 @@ const GlyphComposerPanel: React.FC<GlyphComposerPanelProps> = ({  isBugaModeActi
       </div>
       
       {isBugaModeActive && (
-        <div className={`peptide-output-display mt-2 p-3 bg-slate-800/70 border border-lime-600/60 rounded-lg shadow-md text-xs transition-all duration-300 ${isSimulating ? 'ring-1 ring-lime-400' : ''}`}>
+        <div className={`peptide-output-display mt-2 p-3 bg-slate-800/70 border border-lime-600/60 rounded-lg shadow-md text-xs transition-colors duration-300 ${isSimulating ? 'ring-1 ring-lime-400' : ''}`}>
             <h5 className="font-cinzel text-lime-200 text-sm mb-1.5 text-center">Decoded Peptide Sequence</h5>
             <div className="font-mono text-lime-50 break-all bg-black/40 p-2 rounded text-xs flex flex-wrap gap-x-0.5 items-center justify-center">
               {currentBugaPeptideDisplay.split('').map((aminoAcid, index) => {
@@ -768,7 +768,7 @@ const GlyphComposerPanel: React.FC<GlyphComposerPanelProps> = ({  isBugaModeActi
                 else specialClass = aminoAcidColorClass;
 
                 return (
-                  <span key={index} className={`px-0.5 rounded transition-all duration-150 ${specialClass}`}>
+                  <span key={index} className={`px-0.5 rounded transition-[color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,translate,scale,rotate,filter,backdrop-filter] duration-150 ${specialClass}`}>
                     {aminoAcid === '_' ? '·' : aminoAcid}
                   </span>
                 );

@@ -18,7 +18,7 @@ const RitualRewriteSuggestionsModal: React.FC<RitualRewriteSuggestionsModalProps
       aria-modal="true"
       aria-labelledby="rewrite-suggestions-title"
     >
-      <div className="bg-slate-800/95 border border-sky-500/70 rounded-lg shadow-2xl p-6 w-full max-w-lg text-slate-100 transform transition-all duration-300 ease-out scale-95 group-hover:scale-100 animate-fade-in-up">
+      <div className="bg-slate-800/95 border border-sky-500/70 rounded-lg shadow-2xl p-6 w-full max-w-lg text-slate-100 transform transition-transform duration-300 ease-out scale-95 group-hover:scale-100 animate-fade-in-up">
         <div className="flex justify-between items-center mb-4">
           <h2 id="rewrite-suggestions-title" className="text-xl font-cinzel text-sky-300 drop-shadow-[0_1px_1px_rgba(56,189,248,0.5)]">
             Ritual Rewrite Oracle

@@ -75,7 +75,7 @@ const EchoThreadArcs: React.FC<EchoArcProps> = ({ relations, echoes }) => {
             strokeDasharray={arc!.type === "reflection" ? "4,3" : "none"}
             fill="none"
             strokeOpacity={0.5 + arc!.strength * 0.4} // Dynamic opacity based on strength
-            className="transition-all duration-300" // Removed hover effect from prompt as SVG is pointer-events-none
+            className="transition-[color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,translate,scale,rotate,filter,backdrop-filter] duration-300" // Removed hover effect from prompt as SVG is pointer-events-none
             // filter="url(#arc-glow)" // Glow can be performance intensive, enable with caution
           />
         ))}

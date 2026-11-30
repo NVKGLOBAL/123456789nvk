@@ -32,7 +32,7 @@ const PricingPage: React.FC = () => {
             Recommended
           </div>
           <h2 className="text-2xl font-mono text-indigo-300 mb-2">Architect</h2>
-          <div className="text-3xl font-bold text-white mb-6">$20<span className="text-lg text-slate-400 font-normal">/mo</span></div>
+          <div className="text-3xl font-bold text-white mb-6 tabular-nums">$20<span className="text-lg text-slate-400 font-normal">/mo</span></div>
           <ul className="space-y-3 mb-8 flex-grow text-sm text-slate-300">
             <li className="flex items-center"><i className="ri-check-line text-indigo-400 mr-2"></i> Advanced multi-agent collaboration</li>
             <li className="flex items-center"><i className="ri-check-line text-indigo-400 mr-2"></i> Expanded context memory</li>

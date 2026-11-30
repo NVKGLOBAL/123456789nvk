@@ -96,7 +96,7 @@ export const WorkflowWorkspace: React.FC<WorkflowWorkspaceProps> = ({
 
         <button
           onClick={handleTogglePlayPause}
-          className="px-3 py-1 rounded-lg bg-slate-900 border border-slate-700 hover:border-cyan-500/40 text-slate-200 text-[10px] uppercase flex items-center gap-1.5 transition-all"
+          className="px-3 py-1 rounded-lg bg-slate-900 border border-slate-700 hover:border-cyan-500/40 text-slate-200 text-[10px] uppercase flex items-center gap-1.5 transition-colors"
         >
           {workflow.status === 'running' ? <Pause className="w-3 h-3 text-amber-400" /> : <Play className="w-3 h-3 text-emerald-400" />}
           {workflow.status === 'running' ? 'Pause' : 'Resume'}
@@ -138,7 +138,7 @@ export const WorkflowWorkspace: React.FC<WorkflowWorkspaceProps> = ({
           <div
             key={task.id}
             onClick={() => toggleTaskStatus(task.id)}
-            className={`flex items-start gap-3 p-3 rounded-xl border transition-all cursor-pointer select-none ${
+            className={`flex items-start gap-3 p-3 rounded-xl border transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow] cursor-pointer select-none ${
               task.status === 'completed'
                 ? 'bg-slate-900/30 border-emerald-500/20 text-slate-300'
                 : task.status === 'active'

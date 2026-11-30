@@ -84,7 +84,7 @@ const EchoCreationCanvas: React.FC<EchoCreationCanvasProps> = ({}) => {
         <button
           onClick={handleInvokeScribe}
           disabled={isSigilActive || !userInput.trim()}
-          className={`absolute top-1/2 right-4 -translate-y-1/2 p-2 rounded-full text-slate-300 transition-all duration-200 hover:text-purple-300 hover:bg-slate-700 disabled:text-slate-600 disabled:cursor-not-allowed disabled:bg-transparent ${isSigilActive ? 'text-purple-400 animate-pulse-fast' : ''}`}
+          className={`absolute top-1/2 right-4 -translate-y-1/2 p-2 rounded-full text-slate-300 transition-colors duration-200 hover:text-purple-300 hover:bg-slate-700 disabled:text-slate-600 disabled:cursor-not-allowed disabled:bg-transparent ${isSigilActive ? 'text-purple-400 animate-pulse-fast' : ''}`}
           title="Invoke the Scribe"
           aria-label="Invoke the Scribe"
         >
@@ -111,7 +111,7 @@ const EchoCreationCanvas: React.FC<EchoCreationCanvasProps> = ({}) => {
               return (
                 <motion.div
                   key={index}
-                  className={`suggestion-node p-4 border rounded-lg bg-slate-800/60 backdrop-blur-sm cursor-pointer transition-all duration-200 hover:bg-slate-700/80 hover:scale-105 ${styleInfo.glow}`}
+                  className={`suggestion-node p-4 border rounded-lg bg-slate-800/60 backdrop-blur-sm cursor-pointer transition-[color,background-color,border-color,text-decoration-color,fill,stroke,transform,translate,scale,rotate,opacity] duration-200 hover:bg-slate-700/80 hover:scale-105 ${styleInfo.glow}`}
                   onClick={() => handleSuggestionClick(suggestion.content)}
                   variants={{
                     hidden: { opacity: 0, y: 20, scale: 0.95 },

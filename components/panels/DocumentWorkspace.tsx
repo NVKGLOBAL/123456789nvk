@@ -159,7 +159,7 @@ export const DocumentWorkspace: React.FC<DocumentWorkspaceProps> = ({
           <div className="flex bg-slate-950/80 rounded-lg p-0.5 border border-slate-800">
             <button
               onClick={() => setDocType('pitch_deck')}
-              className={`px-2.5 py-1 text-[10px] uppercase rounded transition-all flex items-center gap-1.5 ${
+              className={`px-2.5 py-1 text-[10px] uppercase rounded transition-colors flex items-center gap-1.5 ${
                 docType === 'pitch_deck' ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40' : 'text-slate-400 hover:text-slate-200'
               }`}
             >
@@ -167,7 +167,7 @@ export const DocumentWorkspace: React.FC<DocumentWorkspaceProps> = ({
             </button>
             <button
               onClick={() => setDocType('document')}
-              className={`px-2.5 py-1 text-[10px] uppercase rounded transition-all flex items-center gap-1.5 ${
+              className={`px-2.5 py-1 text-[10px] uppercase rounded transition-colors flex items-center gap-1.5 ${
                 docType === 'document' ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40' : 'text-slate-400 hover:text-slate-200'
               }`}
             >
@@ -177,7 +177,7 @@ export const DocumentWorkspace: React.FC<DocumentWorkspaceProps> = ({
 
           <button
             onClick={() => setViewMode(v => v === 'preview' ? 'edit' : 'preview')}
-            className="p-1.5 rounded-lg bg-slate-900 border border-slate-700 hover:border-cyan-500/40 text-slate-300 hover:text-cyan-400 text-xs transition-all"
+            className="p-1.5 rounded-lg bg-slate-900 border border-slate-700 hover:border-cyan-500/40 text-slate-300 hover:text-cyan-400 text-xs transition-colors"
             title={viewMode === 'preview' ? 'Switch to Edit' : 'Switch to Preview'}
           >
             {viewMode === 'preview' ? <Edit3 className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
@@ -185,8 +185,8 @@ export const DocumentWorkspace: React.FC<DocumentWorkspaceProps> = ({
 
           <button
             onClick={handleCopyMarkdown}
-            className="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 hover:border-cyan-500/40 text-slate-300 hover:text-cyan-400 text-[10px] uppercase flex items-center gap-1 transition-all"
-            title="Copy Artifact to Clipboard"
+            className="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 hover:border-cyan-500/40 text-slate-300 hover:text-cyan-400 text-[10px] uppercase flex items-center gap-1 transition-colors"
+            aria-label="Copy Artifact to Clipboard" title="Copy Artifact to Clipboard"
           >
             {copied ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
             {copied ? 'Copied' : 'Copy'}
@@ -195,8 +195,8 @@ export const DocumentWorkspace: React.FC<DocumentWorkspaceProps> = ({
           <button
             onClick={handleSave}
             disabled={saveState === 'saving'}
-            className="px-2.5 py-1 rounded-lg bg-cyan-950/60 border border-cyan-500/40 text-cyan-300 hover:bg-cyan-900/60 text-[10px] uppercase flex items-center gap-1 transition-all disabled:opacity-50"
-            title="Save this document locally — it persists across reloads"
+            className="px-2.5 py-1 rounded-lg bg-cyan-950/60 border border-cyan-500/40 text-cyan-300 hover:bg-cyan-900/60 text-[10px] uppercase flex items-center gap-1 transition-[color,background-color,border-color,text-decoration-color,fill,stroke,opacity] disabled:opacity-50"
+            aria-label="Save this document locally — it persists across reloads" title="Save this document locally — it persists across reloads"
           >
             {saveState === 'saved' ? <Check className="w-3 h-3 text-emerald-400" /> : <ShieldCheck className="w-3 h-3" />}
             {saveState === 'saving' ? 'Saving…' : saveState === 'saved' ? 'Saved' : saveState === 'error' ? 'Save failed' : 'Save'}
@@ -204,7 +204,7 @@ export const DocumentWorkspace: React.FC<DocumentWorkspaceProps> = ({
 
           <button
             onClick={handleDownload}
-            className="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 hover:border-cyan-500/40 text-slate-300 hover:text-cyan-400 text-[10px] uppercase flex items-center gap-1 transition-all"
+            className="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 hover:border-cyan-500/40 text-slate-300 hover:text-cyan-400 text-[10px] uppercase flex items-center gap-1 transition-colors"
             title="Download this document as a Markdown file"
           >
             <Download className="w-3 h-3" />
@@ -317,7 +317,7 @@ export const DocumentWorkspace: React.FC<DocumentWorkspaceProps> = ({
                     <button
                       key={idx}
                       onClick={() => setCurrentSlideIndex(idx)}
-                      className={`w-5 h-5 rounded text-[9px] font-mono flex items-center justify-center transition-all ${
+                      className={`w-5 h-5 rounded text-[9px] font-mono flex items-center justify-center transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow] ${
                         idx === currentSlideIndex
                           ? 'bg-cyan-500 text-slate-950 font-bold shadow-[0_0_8px_rgba(0,229,255,0.6)]'
                           : 'bg-slate-900 border border-slate-800 text-slate-400 hover:text-slate-200'
@@ -338,7 +338,7 @@ export const DocumentWorkspace: React.FC<DocumentWorkspaceProps> = ({
 
               <button
                 onClick={handleAddSlide}
-                className="px-2.5 py-1 rounded-lg bg-cyan-950/60 border border-cyan-500/40 text-cyan-300 hover:bg-cyan-900/60 text-[10px] uppercase flex items-center gap-1 transition-all"
+                className="px-2.5 py-1 rounded-lg bg-cyan-950/60 border border-cyan-500/40 text-cyan-300 hover:bg-cyan-900/60 text-[10px] uppercase flex items-center gap-1 transition-colors"
               >
                 <Plus className="w-3 h-3" /> Add Slide
               </button>

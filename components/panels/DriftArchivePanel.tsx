@@ -88,7 +88,7 @@ Your commentary:`;
 
     return (
         <div
-            className={`entry-card p-3 rounded-md border transition-all duration-200 ease-in-out cursor-pointer hover:shadow-lg ${
+            className={`entry-card p-3 rounded-md border transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow] duration-200 ease-in-out cursor-pointer hover:shadow-lg ${
                 isActive ? 'bg-slate-700/70 border-lime-500/70 ring-1 ring-lime-500' : 'bg-slate-800/50 border-slate-700 hover:bg-slate-700/50 hover:border-slate-600'
             }`}
             onClick={onClick}
@@ -142,7 +142,7 @@ Your commentary:`;
                 onClick={handleGeneratecloud_aiCommentary}
                 disabled={isGeneratingCommentary || iscloud_aiGeneratingGlobal || entry.id === undefined}
                 className="mt-2 w-full text-xs px-2 py-1 rounded-md bg-purple-600/80 hover:bg-purple-500/80 text-purple-100 transition-colors disabled:bg-slate-600 disabled:text-slate-400 disabled:cursor-not-allowed flex items-center justify-center group"
-                title={entry.id === undefined ? "Entry has no ID, cannot comment." : "Channel Agent cloud_ai's commentary on this drift"}
+                aria-label={entry.id === undefined ? "Entry has no ID, cannot comment." : "Channel Agent cloud_ai's commentary on this drift"} title={entry.id === undefined ? "Entry has no ID, cannot comment." : "Channel Agent cloud_ai's commentary on this drift"}
              >
                 <i className={`ri-chat-voice-line mr-1.5 ${isGeneratingCommentary || iscloud_aiGeneratingGlobal ? 'animate-pulse-fast' : 'group-hover:animate-ping-slow'}`}></i>
                 {isGeneratingCommentary || iscloud_aiGeneratingGlobal ? 'Channeling...' : 'cloud_ai Commentary'}

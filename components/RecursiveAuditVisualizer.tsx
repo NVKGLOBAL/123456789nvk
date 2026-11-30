@@ -22,7 +22,7 @@ const RecursiveAuditVisualizer: React.FC = () => {
         {SYSTEM_NODES.map((node, index) => (
           <div 
             key={node.id} 
-            className={`p-4 rounded-lg border ${node.color.replace('text-','border-')}/60 bg-slate-800/60 shadow-lg animate-audit-node-pulse transition-all duration-300 hover:shadow-cyan-500/30 hover:border-${node.color.replace('text-','')}/90`}
+            className={`p-4 rounded-lg border ${node.color.replace('text-','border-')}/60 bg-slate-800/60 shadow-lg animate-audit-node-pulse transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow] duration-300 hover:shadow-cyan-500/30 hover:border-${node.color.replace('text-','')}/90`}
             style={{ animationDuration: `${1.5 + index * 0.15}s`, animationDelay: `${index * 0.2}s` }}
             role="status"
             aria-label={`Auditing system: ${node.name}`}

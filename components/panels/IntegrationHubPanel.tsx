@@ -256,7 +256,7 @@ const IntegrationHubPanel: React.FC = () => {
             <button 
               key={tab.id}
               onClick={() => { setActiveTab(tab.id as any); setEditingConnectorId(null); }}
-              className={`px-3 py-1 text-[9px] uppercase tracking-wider font-bold transition-all rounded ${activeTab === tab.id ? 'bg-violet-600 text-white shadow' : 'text-slate-500 hover:text-slate-300 cursor-pointer'}`}
+              className={`px-3 py-1 text-[9px] uppercase tracking-wider font-bold transition-colors rounded ${activeTab === tab.id ? 'bg-violet-600 text-white shadow' : 'text-slate-500 hover:text-slate-300 cursor-pointer'}`}
             >
               {tab.name}
             </button>
@@ -332,7 +332,7 @@ const IntegrationHubPanel: React.FC = () => {
                   <div 
                     key={conn.id} 
                     onClick={() => openConnectorDetails(conn)}
-                    className="bg-slate-900/40 p-4 border border-white/5 rounded-xl flex flex-col justify-between hover:bg-slate-905 hover:border-violet-500/20 group relative transition-all cursor-pointer"
+                    className="bg-slate-900/40 p-4 border border-white/5 rounded-xl flex flex-col justify-between hover:bg-slate-905 hover:border-violet-500/20 group relative transition-colors cursor-pointer"
                   >
                     <button 
                       type="button"
@@ -365,13 +365,13 @@ const IntegrationHubPanel: React.FC = () => {
                     <div className="flex gap-1.5 select-none pt-2 border-t border-white/5">
                       <button 
                         onClick={(e) => { e.stopPropagation(); openConnectorDetails(conn); }}
-                        className="flex-grow py-1 bg-slate-950 border border-slate-800 hover:border-violet-500/30 text-[8.5px] uppercase font-bold tracking-wider rounded text-slate-400 group-hover:text-white transition-all cursor-pointer"
+                        className="flex-grow py-1 bg-slate-950 border border-slate-800 hover:border-violet-500/30 text-[8.5px] uppercase font-bold tracking-wider rounded text-slate-400 group-hover:text-white transition-colors cursor-pointer"
                       >
                         config
                       </button>
                       <button 
                         onClick={(e) => handleToggleConnector(conn.id, e)}
-                        className={`px-2.5 py-1 text-[8.5px] uppercase font-bold tracking-wider rounded border cursor-pointer transition-all ${
+                        className={`px-2.5 py-1 text-[8.5px] uppercase font-bold tracking-wider rounded border cursor-pointer transition-colors ${
                           conn.status === 'connected' 
                             ? 'bg-emerald-900/10 border-emerald-500/15 text-emerald-400' 
                             : 'bg-slate-950 border-white/5 text-slate-500 hover:text-slate-300'
@@ -422,7 +422,7 @@ const IntegrationHubPanel: React.FC = () => {
                       value={newWhName}
                       onChange={(e) => setNewWhName(e.target.value)}
                       required
-                      className="w-full bg-slate-950 border border-slate-800 rounded px-2 py-1 text-white placeholder-slate-700 outline-none font-mono"
+                      className="w-full bg-slate-950 border border-slate-800 rounded px-2 py-1 text-white placeholder-slate-700 outline-none focus:ring-2 focus:ring-cyan-400 font-mono"
                     />
                   </div>
                   <div>
@@ -433,7 +433,7 @@ const IntegrationHubPanel: React.FC = () => {
                       value={newWhUrl}
                       onChange={(e) => setNewWhUrl(e.target.value)}
                       required
-                      className="w-full bg-slate-950 border border-slate-800 rounded px-2 py-1 text-white placeholder-slate-700 outline-none font-mono"
+                      className="w-full bg-slate-950 border border-slate-800 rounded px-2 py-1 text-white placeholder-slate-700 outline-none focus:ring-2 focus:ring-cyan-400 font-mono"
                     />
                   </div>
                 </div>
@@ -491,7 +491,7 @@ const IntegrationHubPanel: React.FC = () => {
         {activeTab === 'plugins' && (
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {plugins.map(plug => (
-              <div key={plug.id} className="bg-slate-900/40 p-4 border border-white/5 rounded-xl flex flex-col justify-between hover:border-slate-850 transition-all font-mono">
+              <div key={plug.id} className="bg-slate-900/40 p-4 border border-white/5 rounded-xl flex flex-col justify-between hover:border-slate-850 transition-colors font-mono">
                 <div>
                   <div className="flex items-center gap-2.5 mb-3">
                     <i className={`${plug.icon} text-2xl ${plug.color}`}></i>
@@ -502,7 +502,7 @@ const IntegrationHubPanel: React.FC = () => {
                 
                 <button 
                   onClick={() => handleTogglePlugin(plug.id)}
-                  className={`w-full py-1.5 rounded text-[9px] uppercase font-bold tracking-wider transition-all border cursor-pointer ${
+                  className={`w-full py-1.5 rounded text-[9px] uppercase font-bold tracking-wider transition-colors border cursor-pointer ${
                     plug.installed 
                       ? 'bg-emerald-950/20 border-emerald-500/20 text-emerald-400 hover:bg-emerald-950/40' 
                       : 'bg-violet-900/15 border-violet-500/25 text-violet-300 hover:bg-violet-900/30'

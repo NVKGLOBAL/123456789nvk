@@ -173,7 +173,7 @@ export const BootSequence: React.FC<BootSequenceProps> = ({ onComplete }) => {
         {/* Progress Bar — derived from completed checks, not a timer */}
         <div className="w-full h-1 bg-cyan-900/30 rounded-full mb-6 overflow-hidden">
           <div
-            className="h-full bg-cyan-500 shadow-[0_0_10px_rgba(6,182,212,0.8)] transition-all duration-300 ease-out"
+            className="h-full bg-cyan-500 shadow-[0_0_10px_rgba(6,182,212,0.8)] transition-[width,height,max-width,max-height] duration-300 ease-out"
             style={{ width: `${progress}%` }}
           />
         </div>
@@ -183,7 +183,7 @@ export const BootSequence: React.FC<BootSequenceProps> = ({ onComplete }) => {
           {isReady ? (
             <button
               onClick={onComplete}
-              className="px-8 py-3 bg-cyan-900/20 border border-cyan-500/50 text-cyan-300 hover:bg-cyan-500 hover:text-black hover:border-cyan-400 transition-all duration-200 font-['Cinzel'] tracking-widest uppercase text-lg shadow-[0_0_15px_rgba(6,182,212,0.2)] group"
+              className="px-8 py-3 bg-cyan-900/20 border border-cyan-500/50 text-cyan-300 hover:bg-cyan-500 hover:text-black hover:border-cyan-400 transition-[color,background-color,border-color,text-decoration-color,fill,stroke,width,height,max-width,max-height] duration-200 font-['Cinzel'] tracking-widest uppercase text-lg shadow-[0_0_15px_rgba(6,182,212,0.2)] group"
             >
               <span className="group-hover:animate-pulse">Launch Workspace</span>
             </button>
@@ -192,7 +192,7 @@ export const BootSequence: React.FC<BootSequenceProps> = ({ onComplete }) => {
           )}
           <button
             onClick={onComplete}
-            className="px-5 py-3 bg-transparent border border-slate-700 text-slate-400 hover:text-slate-200 hover:border-slate-500 transition-all duration-200 tracking-widest uppercase text-sm"
+            className="px-5 py-3 bg-transparent border border-slate-700 text-slate-400 hover:text-slate-200 hover:border-slate-500 transition-colors duration-200 tracking-widest uppercase text-sm"
           >
             Skip
           </button>

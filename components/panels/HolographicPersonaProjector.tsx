@@ -241,7 +241,7 @@ export const HolographicPersonaProjector: React.FC<HolographicPersonaProjectorPr
                      <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/80 z-20">
                         <p className="text-sky-300 text-xs mb-1 px-4 text-center w-full truncate" title={loadStatus}>{loadStatus}</p>
                         <div className="w-32 bg-slate-700 rounded-full h-1">
-                            <div className="bg-sky-500 h-1 rounded-full transition-all duration-200" style={{ width: `${loadProgress}%`}}></div>
+                            <div className="bg-sky-500 h-1 rounded-full transition-[width,height,max-width,max-height] duration-200" style={{ width: `${loadProgress}%`}}></div>
                         </div>
                      </div>
                 )}
@@ -258,7 +258,7 @@ export const HolographicPersonaProjector: React.FC<HolographicPersonaProjectorPr
                 <div className="flex flex-wrap gap-2 justify-center">
                 {ORACLE_PERSONAS.map(p => (
                     <button key={p.id} onClick={() => setSelectedPersona(p)}
-                        className={`flex flex-col items-center p-2 rounded-md border-2 transition-all w-20 ${selectedPersona.id === p.id ? 'border-sky-400 bg-sky-900/50' : 'border-slate-700 bg-slate-800/50 hover:border-sky-500'}`}
+                        className={`flex flex-col items-center p-2 rounded-md border-2 transition-colors w-20 ${selectedPersona.id === p.id ? 'border-sky-400 bg-sky-900/50' : 'border-slate-700 bg-slate-800/50 hover:border-sky-500'}`}
                         title={p.name}>
                         <i className={`${p.icon} text-2xl ${p.color}`}></i>
                         <span className="text-xs mt-1">{p.name}</span>

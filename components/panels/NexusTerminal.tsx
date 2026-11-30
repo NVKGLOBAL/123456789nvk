@@ -359,7 +359,7 @@ const NexusTerminal: React.FC<NexusTerminalProps> = ({ addThought, spawnSubAgent
               value={tokenInput}
               onChange={(e) => setTokenInput(e.target.value)}
               onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); handleUnlock(); } }}
-              className="flex-grow bg-black/50 border border-slate-700 rounded px-2 py-1 text-xs text-slate-300 placeholder-slate-600 outline-none"
+              className="flex-grow bg-black/50 border border-slate-700 rounded px-2 py-1 text-xs text-slate-300 placeholder-slate-600 outline-none focus:ring-2 focus:ring-cyan-400"
               placeholder="Dispatch token (printed once at server startup)..."
             />
             <button onClick={handleUnlock} className="px-3 py-1 bg-cyan-600/20 hover:bg-cyan-600/40 text-cyan-300 border border-cyan-500/30 rounded text-xs font-bold transition-colors">Unlock</button>
@@ -380,7 +380,7 @@ const NexusTerminal: React.FC<NexusTerminalProps> = ({ addThought, spawnSubAgent
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={handleKeyDown}
-          className="flex-grow bg-transparent border-none outline-none text-slate-300 placeholder-slate-700"
+          className="flex-grow bg-transparent border-none outline-none focus:ring-2 focus:ring-cyan-400 text-slate-300 placeholder-slate-700"
           placeholder="Enter command..."
           autoFocus
         />

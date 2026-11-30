@@ -260,13 +260,13 @@ Do NOT write To/From headers or Subject lines in your output block—start direc
       <div className="flex bg-slate-900 border-b border-slate-800">
         <button 
           onClick={() => { setActiveSubTab('list'); setSelectedEmailId(null); }}
-          className={`px-4 py-3 text-[10px] uppercase tracking-widest font-mono border-b-2 transition-all flex items-center gap-1.5 ${activeSubTab === 'list' ? 'border-cyan-500 text-cyan-400 bg-cyan-500/5 font-semibold' : 'border-transparent text-slate-500 hover:text-slate-300'}`}
+          className={`px-4 py-3 text-[10px] uppercase tracking-widest font-mono border-b-2 transition-colors flex items-center gap-1.5 ${activeSubTab === 'list' ? 'border-cyan-500 text-cyan-400 bg-cyan-500/5 font-semibold' : 'border-transparent text-slate-500 hover:text-slate-300'}`}
         >
           <i className="ri-inbox-archive-line"></i> Mailbox ({emails.length})
         </button>
         <button 
           onClick={() => setActiveSubTab('compose')}
-          className={`px-4 py-3 text-[10px] uppercase tracking-widest font-mono border-b-2 transition-all flex items-center gap-1.5 ${activeSubTab === 'compose' ? 'border-cyan-500 text-cyan-400 bg-cyan-500/5 font-semibold' : 'border-transparent text-slate-500 hover:text-slate-300'}`}
+          className={`px-4 py-3 text-[10px] uppercase tracking-widest font-mono border-b-2 transition-colors flex items-center gap-1.5 ${activeSubTab === 'compose' ? 'border-cyan-500 text-cyan-400 bg-cyan-500/5 font-semibold' : 'border-transparent text-slate-500 hover:text-slate-300'}`}
         >
           <i className="ri-edit-box-line"></i> Compose communiQue
         </button>
@@ -291,7 +291,7 @@ Do NOT write To/From headers or Subject lines in your output block—start direc
                   setActiveSubTab('list');
                   setSelectedEmailId(null);
                 }}
-                className={`w-full text-left py-1.5 px-2.5 rounded-lg flex items-center justify-between text-xs font-medium transition-all cursor-pointer ${
+                className={`w-full text-left py-1.5 px-2.5 rounded-lg flex items-center justify-between text-xs font-medium transition-colors cursor-pointer ${
                   activeTab === tab.id 
                     ? 'bg-slate-900 text-cyan-400 font-semibold' 
                     : 'text-slate-500 hover:text-slate-350 hover:bg-white/5'
@@ -351,12 +351,12 @@ Do NOT write To/From headers or Subject lines in your output block—start direc
                       <div 
                         key={email.id} 
                         onClick={() => handleSelectMail(email.id)}
-                        className={`p-3.5 flex items-start gap-3 cursor-pointer hover:bg-slate-900/75 transition-all ${email.unread ? 'bg-slate-900/20' : ''}`}
+                        className={`p-3.5 flex items-start gap-3 cursor-pointer hover:bg-slate-900/75 transition-colors ${email.unread ? 'bg-slate-900/20' : ''}`}
                       >
                         {/* Star symbol click */}
                         <button 
                           onClick={(e) => handleToggleStar(email.id, e)}
-                          className={`mt-0.5 text-sm cursor-pointer hover:scale-115 transition-all ${email.starred ? 'text-amber-400' : 'text-slate-650 hover:text-slate-500'}`}
+                          className={`mt-0.5 text-sm cursor-pointer hover:scale-115 transition-[color,background-color,border-color,text-decoration-color,fill,stroke,transform,translate,scale,rotate] ${email.starred ? 'text-amber-400' : 'text-slate-650 hover:text-slate-500'}`}
                         >
                           <i className={email.starred ? "ri-star-fill" : "ri-star-line"}></i>
                         </button>
@@ -485,7 +485,7 @@ Do NOT write To/From headers or Subject lines in your output block—start direc
                 <button 
                   type="submit" 
                   disabled={isSending}
-                  className="bg-cyan-600 hover:bg-cyan-500 text-white px-5 py-2 rounded-lg font-bold tracking-widest transition-all gap-1.5 flex items-center text-[10px] uppercase cursor-pointer shadow-lg hover:shadow-cyan-500/10"
+                  className="bg-cyan-600 hover:bg-cyan-500 text-white px-5 py-2 rounded-lg font-bold tracking-widest transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow] gap-1.5 flex items-center text-[10px] uppercase cursor-pointer shadow-lg hover:shadow-cyan-500/10"
                 >
                   {isSending ? (
                     <>

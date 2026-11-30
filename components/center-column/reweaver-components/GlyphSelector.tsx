@@ -18,7 +18,7 @@ const GlyphSelector: React.FC<GlyphSelectorProps> = ({ glyphMutationNodes, selec
         <button
           key={glyphNode.id}
           onClick={() => onSelectGlyph(glyphNode.id)}
-          className={`w-full text-left p-2.5 rounded border transition-all duration-150 ease-in-out transform hover:scale-[1.02]
+          className={`w-full text-left p-2.5 rounded border transition-[color,background-color,border-color,text-decoration-color,fill,stroke,transform,translate,scale,rotate,box-shadow] duration-150 ease-in-out transform hover:scale-[1.02]
             ${selectedGlyphId === glyphNode.id
               ? 'bg-emerald-600/40 border-emerald-500 text-emerald-100 shadow-lg ring-2 ring-emerald-500/70'
               : 'bg-slate-800/60 border-slate-700 hover:bg-slate-700/80 hover:border-slate-500 text-slate-300 hover:text-slate-100'}`}

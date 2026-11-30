@@ -2737,7 +2737,7 @@ export const CodexOrbSystem: React.FC<CodexOrbSystemProps> = ({
         const panelNode = currentPanelNodesGroup.getObjectByName(nodeId);
         if (panelNode) {
           const panelElement = document.createElement('div');
-          panelElement.className = 'border rounded-lg shadow-2xl flex flex-col overflow-hidden transition-all duration-200';
+          panelElement.className = 'border rounded-lg shadow-2xl flex flex-col overflow-hidden transition-[color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,translate,scale,rotate,filter,backdrop-filter] duration-200';
           panelElement.style.width = '850px';
           panelElement.style.height = '750px';
           panelElement.style.pointerEvents = 'auto';
@@ -3505,7 +3505,7 @@ export const CodexOrbSystem: React.FC<CodexOrbSystemProps> = ({
                 setRendererError(false);
                 setRetryCount(prev => prev + 1);
             }}
-            className="px-6 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg font-mono text-sm transition-all shadow-lg hover:shadow-emerald-500/20"
+            className="px-6 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg font-mono text-sm transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow] shadow-lg hover:shadow-emerald-500/20"
           >
             RETRY INITIALIZATION
           </button>
@@ -3552,7 +3552,7 @@ export const CodexOrbSystem: React.FC<CodexOrbSystemProps> = ({
               setBlackFallbackReason(null);
               setBlackFallback(false);
             }}
-            className="pointer-events-auto mt-5 px-6 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg font-mono text-sm transition-all shadow-lg hover:shadow-emerald-500/20"
+            className="pointer-events-auto mt-5 px-6 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg font-mono text-sm transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow] shadow-lg hover:shadow-emerald-500/20"
           >
             RETRY 3D
           </button>
@@ -3585,7 +3585,7 @@ export const CodexOrbSystem: React.FC<CodexOrbSystemProps> = ({
             // the wheel uses — no gsap camera tween.
             zoomBy(0.75);
           }}
-          className="w-10 h-10 rounded-xl bg-slate-950/85 border border-cyan-500/30 hover:border-cyan-400 text-cyan-400 flex items-center justify-center backdrop-blur-md transition-all shadow-[0_0_15px_rgba(0,255,255,0.2)] active:scale-95"
+          className="w-10 h-10 rounded-xl bg-slate-950/85 border border-cyan-500/30 hover:border-cyan-400 text-cyan-400 flex items-center justify-center backdrop-blur-md transition-[color,background-color,border-color,text-decoration-color,fill,stroke,transform,translate,scale,rotate] shadow-[0_0_15px_rgba(0,255,255,0.2)] active:scale-95"
           title="Zoom In 3D Space"
         >
           <i className="ri-zoom-in-line text-lg"></i>
@@ -3598,7 +3598,7 @@ export const CodexOrbSystem: React.FC<CodexOrbSystemProps> = ({
             // the wheel uses — no gsap camera tween.
             zoomBy(1.33);
           }}
-          className="w-10 h-10 rounded-xl bg-slate-950/85 border border-cyan-500/30 hover:border-cyan-400 text-cyan-400 flex items-center justify-center backdrop-blur-md transition-all shadow-[0_0_15px_rgba(0,255,255,0.2)] active:scale-95"
+          className="w-10 h-10 rounded-xl bg-slate-950/85 border border-cyan-500/30 hover:border-cyan-400 text-cyan-400 flex items-center justify-center backdrop-blur-md transition-[color,background-color,border-color,text-decoration-color,fill,stroke,transform,translate,scale,rotate] shadow-[0_0_15px_rgba(0,255,255,0.2)] active:scale-95"
           title="Zoom Out 3D Space"
         >
           <i className="ri-zoom-out-line text-lg"></i>
@@ -3611,7 +3611,7 @@ export const CodexOrbSystem: React.FC<CodexOrbSystemProps> = ({
             // the console header's Focus button via 'nvk-focus-orb').
             focusNvk();
           }}
-          className="w-10 h-10 rounded-xl bg-slate-950/85 border border-emerald-500/40 hover:border-emerald-400 text-emerald-400 flex items-center justify-center backdrop-blur-md transition-all shadow-[0_0_20px_rgba(16,185,129,0.3)] active:scale-95"
+          className="w-10 h-10 rounded-xl bg-slate-950/85 border border-emerald-500/40 hover:border-emerald-400 text-emerald-400 flex items-center justify-center backdrop-blur-md transition-[color,background-color,border-color,text-decoration-color,fill,stroke,transform,translate,scale,rotate] shadow-[0_0_20px_rgba(16,185,129,0.3)] active:scale-95"
           title="Focus NVK"
         >
           <i className="ri-focus-3-line text-xl"></i>
@@ -3637,7 +3637,7 @@ export const CodexOrbSystem: React.FC<CodexOrbSystemProps> = ({
               if (IS_MOBILE) window.dispatchEvent(new CustomEvent('nvk-collapse-console'));
             }
           }}
-          className="w-10 h-10 rounded-xl bg-slate-950/85 border border-cyan-500/30 hover:border-cyan-400 text-cyan-400 flex items-center justify-center backdrop-blur-md transition-all shadow-[0_0_15px_rgba(0,255,255,0.2)] active:scale-95"
+          className="w-10 h-10 rounded-xl bg-slate-950/85 border border-cyan-500/30 hover:border-cyan-400 text-cyan-400 flex items-center justify-center backdrop-blur-md transition-[color,background-color,border-color,text-decoration-color,fill,stroke,transform,translate,scale,rotate] shadow-[0_0_15px_rgba(0,255,255,0.2)] active:scale-95"
           title="Reset Viewport"
         >
           <i className="ri-refresh-line text-lg"></i>
@@ -3651,7 +3651,7 @@ export const CodexOrbSystem: React.FC<CodexOrbSystemProps> = ({
               e.stopPropagation();
               onToggleAutoRecenter();
             }}
-            className={`w-10 h-10 rounded-xl bg-slate-950/85 border flex items-center justify-center backdrop-blur-md transition-all shadow-[0_0_15px_rgba(0,255,255,0.2)] active:scale-95 ${autoRecenter ? 'border-emerald-500/60 text-emerald-400' : 'border-slate-600/40 text-slate-500'}`}
+            className={`w-10 h-10 rounded-xl bg-slate-950/85 border flex items-center justify-center backdrop-blur-md transition-[color,background-color,border-color,text-decoration-color,fill,stroke,transform,translate,scale,rotate] shadow-[0_0_15px_rgba(0,255,255,0.2)] active:scale-95 ${autoRecenter ? 'border-emerald-500/60 text-emerald-400' : 'border-slate-600/40 text-slate-500'}`}
             title={autoRecenter ? 'Auto-recenter: ON — camera returns home after 30s idle' : 'Auto-recenter: OFF — camera stays where you leave it'}
             aria-pressed={autoRecenter}
           >

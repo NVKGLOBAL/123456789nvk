@@ -42,7 +42,7 @@ const BloodInkFloraChamber: React.FC<BloodInkFloraChamberProps> = ({ activeSpeci
 
   return (
     <div 
-      className={`blood-ink-flora-chamber w-full max-w-lg mx-auto p-4 rounded-lg border-2 transition-all duration-500 ease-in-out relative overflow-hidden ${theme.bg} ${theme.border} shadow-lg ${theme.shadow}`}
+      className={`blood-ink-flora-chamber w-full max-w-lg mx-auto p-4 rounded-lg border-2 transition-[color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,translate,scale,rotate,filter,backdrop-filter] duration-500 ease-in-out relative overflow-hidden ${theme.bg} ${theme.border} shadow-lg ${theme.shadow}`}
       style={{ minHeight: '120px' }}
       role="region"
       aria-label="Blood-Ink Flora Nurturing Chamber"

@@ -120,7 +120,7 @@ export const InvestorMindMapPanel: React.FC = () => {
                   onMouseLeave={() => setActiveNode(null)}
                 >
                   <div className={`
-                    flex flex-col items-center justify-center gap-3 p-4 rounded-2xl border transition-all duration-300
+                    flex flex-col items-center justify-center gap-3 p-4 rounded-2xl border transition-[color,background-color,border-color,text-decoration-color,fill,stroke,transform,translate,scale,rotate,box-shadow,left,top,right,bottom] duration-300
                     ${isActive ? 'bg-slate-900/90 border-cyan-400 scale-110 shadow-[0_0_30px_rgba(0,255,179,0.4)]' : 'bg-slate-900/60 border-slate-700/50 hover:border-cyan-500/50 hover:bg-slate-800/80 hover:shadow-[0_0_15px_rgba(0,255,179,0.2)]'}
                     backdrop-blur-md cursor-pointer
                   `}

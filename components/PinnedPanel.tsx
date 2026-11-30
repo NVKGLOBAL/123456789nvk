@@ -40,7 +40,7 @@ class PanelErrorBoundary extends React.Component<{ children: React.ReactNode, pa
                     </div>
                     <button
                         onClick={() => this.setState({ hasError: false, error: null })}
-                        className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 hover:border-slate-600 rounded text-xs transition-all flex items-center gap-2"
+                        className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 hover:border-slate-600 rounded text-xs transition-colors flex items-center gap-2"
                     >
                         <i className="ri-refresh-line"></i> Re-verify Matrix Link
                     </button>
@@ -538,35 +538,35 @@ export const PinnedPanel: React.FC<PinnedPanelProps> = ({
                             <button 
                                 className={`panel-control min-h-8 min-w-8 flex items-center justify-center ${isFocused ? 'text-amber-400 hover:text-amber-300 animate-pulse' : 'text-slate-400 hover:text-amber-400'}`} 
                                 onClick={onToggleFocus} 
-                                title={isFocused ? "Exit Focus Mode" : "Enter Deep Focus Mode"}
+                                aria-label={isFocused ? "Exit Focus Mode" : "Enter Deep Focus Mode"} title={isFocused ? "Exit Focus Mode" : "Enter Deep Focus Mode"}
                             >
                                 <i className="ri-focus-3-line"></i>
                             </button>
                         )}
 
-                        <button className="panel-control hover:text-emerald-400 min-h-8 min-w-8 flex items-center justify-center" onClick={onUnpin} title="Unpin to 3D Cluster">
+                        <button className="panel-control hover:text-emerald-400 min-h-8 min-w-8 flex items-center justify-center" onClick={onUnpin} aria-label="Unpin to 3D Cluster" title="Unpin to 3D Cluster">
                             <i className="ri-pushpin-2-line"></i>
                         </button>
 
                         {/* Primary Window Control Cluster (Minimize, Maximize, CLOSE) */}
                         <div className="flex items-center gap-1 pl-1 sm:pl-2 border-l border-slate-700/80 shrink-0">
                             <button 
-                                className="px-2 py-1 min-h-[44px] min-w-[44px] bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-600/80 rounded-md text-xs transition-all flex items-center justify-center shrink-0" 
+                                className="px-2 py-1 min-h-[44px] min-w-[44px] bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-600/80 rounded-md text-xs transition-colors flex items-center justify-center shrink-0" 
                                 onClick={handleMinimizeToggle} 
-                                title={isMinimized ? "Restore Panel" : "Minimize Panel"}
+                                aria-label={isMinimized ? "Restore Panel" : "Minimize Panel"} title={isMinimized ? "Restore Panel" : "Minimize Panel"}
                             >
                                 <i className="ri-subtract-line"></i>
                             </button>
                             <button 
-                                className="px-2 py-1 min-h-[44px] min-w-[44px] bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-600/80 rounded-md text-xs transition-all flex items-center justify-center shrink-0" 
+                                className="px-2 py-1 min-h-[44px] min-w-[44px] bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-600/80 rounded-md text-xs transition-colors flex items-center justify-center shrink-0" 
                                 onClick={handleMaximizeToggle} 
-                                title={isMaximized ? "Restore Panel" : "Maximize Panel"}
+                                aria-label={isMaximized ? "Restore Panel" : "Maximize Panel"} title={isMaximized ? "Restore Panel" : "Maximize Panel"}
                             >
                                 <i className={isMaximized ? "ri-fullscreen-exit-line" : "ri-fullscreen-line"}></i>
                             </button>
                             {/* PROMINENT CLOSE BUTTON */}
                             <button 
-                                className="px-2.5 py-1 min-h-[44px] min-w-[44px] bg-rose-600 hover:bg-rose-500 active:bg-rose-700 text-white font-extrabold border border-rose-400/90 rounded-md text-xs transition-all flex items-center gap-1 shrink-0 shadow-[0_0_12px_rgba(244,63,94,0.7)] hover:shadow-[0_0_18px_rgba(244,63,94,0.9)] cursor-pointer" 
+                                className="px-2.5 py-1 min-h-[44px] min-w-[44px] bg-rose-600 hover:bg-rose-500 active:bg-rose-700 text-white font-extrabold border border-rose-400/90 rounded-md text-xs transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow] flex items-center gap-1 shrink-0 shadow-[0_0_12px_rgba(244,63,94,0.7)] hover:shadow-[0_0_18px_rgba(244,63,94,0.9)] cursor-pointer" 
                                 onClick={onClose} 
                                 title="Close Panel (X)"
                             >

@@ -15,7 +15,7 @@ const TraitGatePanel: React.FC<Props> = ({ gates, onAttemptUnlock }) => {
       {gates.map((gate) => (
         <div 
           key={gate.id} 
-          className={`p-4 border rounded-md ${gate.unlocked ? 'border-emerald-500/70 bg-slate-800/60' : 'border-rose-600/70 bg-slate-800/40'} shadow-lg transition-all duration-300 ease-in-out`}
+          className={`p-4 border rounded-md ${gate.unlocked ? 'border-emerald-500/70 bg-slate-800/60' : 'border-rose-600/70 bg-slate-800/40'} shadow-lg transition-colors duration-300 ease-in-out`}
           role="region"
           aria-labelledby={`gate-title-${gate.id}`}
         >
@@ -40,7 +40,7 @@ const TraitGatePanel: React.FC<Props> = ({ gates, onAttemptUnlock }) => {
           {!gate.unlocked && (
             <button
               onClick={() => onAttemptUnlock(gate.id)}
-              className="mt-2 w-full px-4 py-2 text-sm rounded-button bg-indigo-600 hover:bg-indigo-500 text-indigo-50 transition-all duration-150 ease-in-out flex items-center justify-center group focus:ring-2 focus:ring-indigo-400 focus:outline-none"
+              className="mt-2 w-full px-4 py-2 text-sm rounded-button bg-indigo-600 hover:bg-indigo-500 text-indigo-50 transition-colors duration-150 ease-in-out flex items-center justify-center group focus:ring-2 focus:ring-indigo-400 focus:outline-none"
               aria-label={`Attempt to unlock gate for glyph ${gate.glyphId}`}
               disabled={gate.unlocked}
             >
