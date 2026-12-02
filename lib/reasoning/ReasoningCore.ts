@@ -100,7 +100,7 @@ Each step should:
 Return ONLY a valid JSON array of objects with this structure: [{ "content": "next step description", "state": "optional string describing new state" }]
     `.trim();
 
-    const response = await this.invokecloud_ai(prompt, "You are a logical reasoning engine.");
+    const response = await this.invokecloud_ai(prompt, "You are a logical reasoning engine. Be concrete; do not invent terms, facts, or steps that don't follow from the problem.");
     return this.parseLLMResponse(response || "[]");
   }
 
@@ -121,7 +121,7 @@ Rate from 0.0 to 1.0 on:
 Return ONLY a valid JSON object: { "correctness": 0.8, "completeness": 0.7, "coherence": 0.9 }
     `.trim();
 
-    const response = await this.invokecloud_ai(prompt, "You are a critical evaluator.");
+    const response = await this.invokecloud_ai(prompt, "You are a critical evaluator. Score honestly: if a step is uncertain or unverifiable, score it low and say why — never guess a high score. Do not invent facts to fill gaps.");
     return this.parseEvaluation(response || "{}");
   }
 
@@ -178,7 +178,7 @@ ${reasoningChain}
 Provide a clear, concise final answer that synthesizes all steps into a solution.
     `.trim();
 
-    return (await this.invokecloud_ai(prompt, "You are a synthesizer of truth.")) || "Synthesis failed.";
+    return (await this.invokecloud_ai(prompt, "You are a synthesizer of truth. If steps conflict or a step is uncertain, say so in the final answer instead of smoothing over it.")) || "Synthesis failed.";
   }
 
   private createThoughtNode(content: string, parentId: string | null, depth: number, state: any): ThoughtNode {
