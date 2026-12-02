@@ -46,6 +46,8 @@
  * returned no evidence at all).
  */
 import { nvkEventBus } from '../events/NVKEventBus';
+import { classifyOsCapability, buildOsDiff } from '../risk-tiers/riskTiers';
+import { publishRiskTierTrace, notifyRiskTierToast, recordOsTier2Pending } from '../risk-tiers/riskTierGate';
 import { artifactRegistry } from '../artifacts/ArtifactRegistry';
 import { sovereignLedger } from '../../../services/SovereignLedger';
 import { eventBus } from '../../../services/EventBus';
@@ -268,8 +270,44 @@ export class UnifiedCapabilityRegistry {
       };
     }
 
+    // Risk-tiered guardrail (2026-12-02, Observability & Autonomy):
+    // Tier 0 auto-executes with a visual trace on the orb event bus,
+    // Tier 1 executes with a dismissible toast, Tier 2 is the hard gate
+    // (HITL block below). Fail-closed: an unclassified capability is
+    // Tier 2, so the HITL guard still blocks it — the tier never
+    // weakens the gate.
+    const riskClass = classifyOsCapability(capabilityId, input);
+    publishRiskTierTrace({
+      capabilityId,
+      tier: riskClass.tier,
+      intent: `capability:${capabilityId}`,
+      action: `Execute ${cap.name}`,
+      state:
+        riskClass.tier === 2 && !context.confirmedByUser
+          ? 'held for sign-off — nothing executed'
+          : riskClass.tier === 1
+            ? 'executed with a soft-flag toast'
+            : 'auto-executed with a visual trace',
+    });
+    if (riskClass.tier === 1) {
+      notifyRiskTierToast({
+        capabilityId,
+        message: `Ran ${cap.name} now (Tier 1 — non-destructive external call).`,
+      });
+    }
+
     // Human-in-the-Loop (HITL) Authorization Guard
     if (cap.requiresConfirmation && !context.confirmedByUser) {
+      // Tier 2 hard gate: file the exact pending diff so the approval
+      // card shows WHAT changes, not just "approve?".
+      if (riskClass.tier === 2) {
+        recordOsTier2Pending({
+          capabilityId,
+          name: cap.name,
+          diff: buildOsDiff(capabilityId, input),
+          rationale: riskClass.rationale,
+        });
+      }
       const blockedRes: NVKCapabilityResult = {
         success: false,
         capabilityId,

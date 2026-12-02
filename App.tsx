@@ -9,6 +9,7 @@ const CodexOrbSystem = React.lazy(() =>
 );
 
 import { PinnedPanel } from './components/PinnedPanel';
+import { RiskTierPanel } from './components/RiskTierPanel';
 import { PanelManager } from './components/PanelManager';
 import { OrbModeSelector } from './components/ui/OrbModeSelector';
 import { PANEL_DEFINITIONS, DOCK_APPS } from './constants';
@@ -2117,6 +2118,10 @@ const mockShatterpointData = {
         onMouseMove={handleContainerMouseMove}
         onClick={handleContainerClick}
       >
+        {/* Risk-Tiered Approval Engine (2026-12-02): observer panel — Tier 1
+            toasts, Tier 2 pending-diff cards, observer trace. */}
+        <RiskTierPanel />
+
         {/* S1: Ashfall is real state — the Header toggle mounts the real
             overlay above the 3D scene (below panels), pointer-transparent. */}
         {showAshfall && (
