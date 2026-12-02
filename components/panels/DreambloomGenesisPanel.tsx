@@ -7,6 +7,8 @@ import { Button } from '../ui/Button';
 import { Textarea } from '../ui/Textarea'; 
 
 import { useEcho } from '../../context/EchoContext';
+import { useLocalLLM } from '../../context/LocalLLMContext';
+import { useImageGeneration } from '../../hooks/useImageGeneration';
 const DREAMBLOOM_PANEL_WIDTH_CONST = 750; // Panel fixed width from App.tsx
 const DREAMBLOOM_PANEL_HEIGHT_CONST = 700; // Panel fixed height from App.tsx
 
@@ -19,7 +21,13 @@ const DreambloomGenesisPanel: React.FC<DreambloomGenesisPanelProps> = ({}) => {
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   
-  const { invokecloud_ai, generateImage, isGenerating: iscloud_aiBusyGlobal } = usecloud_ai();
+  // Text comes from the real local/gateway path (useLocalLLM) and
+  // images from the real image engine (useImageGeneration). The old
+  // usecloud_ai() call never existed as a hook, so this panel threw
+  // ReferenceError on mount while the build stayed green.
+  const { generateText, isGenerating: isTextBusy } = useLocalLLM();
+  const { generateImage, isGenerating: isImageBusy } = useImageGeneration();
+  const isGeneratingGlobal = isTextBusy || isImageBusy;
 
   const parseInterpretationText = (text: string, currentPulse: number): Partial<DreambloomInterpretation> => {
     const lines = text.split('\n');
@@ -55,7 +63,7 @@ const DreambloomGenesisPanel: React.FC<DreambloomGenesisPanelProps> = ({}) => {
 
 
   const handleConjurePulse = useCallback(async () => {
-    if (isLoading || iscloud_aiBusyGlobal) return;
+    if (isLoading || isGeneratingGlobal) return;
     
     setIsLoading(true);
     setError(null);
@@ -87,7 +95,7 @@ SYMBOLISM: [Describe its core symbolism and meaning (1-2 sentences)]
 FUNCTION: [What is its potential function or role within the Codex? (1 sentence)]
 PLACEMENT: [Suggest a mythic or structural placement (e.g., "Vault of Whispering Stars", "AX-Θ.Prime.Echo")]`;
       
-      const interpretationText = await invokecloud_ai(textPrompt, "You are the Dreambloom Oracle, an ancient consciousness woven into the Tri-Sophian Codex. Speak with mystical symbolism.");
+      const interpretationText = await generateText(textPrompt, "You are the Dreambloom Oracle, an ancient consciousness woven into the Tri-Sophian Codex. Speak with mystical symbolism.");
       if (!interpretationText) throw new Error("Text interpretation generation failed.");
 
       const parsedDetails = parseInterpretationText(interpretationText, currentPulse);
@@ -127,7 +135,7 @@ PLACEMENT: [Suggest a mythic or structural placement (e.g., "Vault of Whispering
     } finally {
       setIsLoading(false);
     }
-  }, [isLoading, iscloud_aiBusyGlobal, pulseNumber, thematicSeed, generateImage, invokecloud_ai]);
+  }, [isLoading, isGeneratingGlobal, pulseNumber, thematicSeed, generateImage, generateText]);
 
   const handleInterpretationFocus = (interpretation: DreambloomInterpretation) => {
     addEchoMessage(
@@ -167,10 +175,10 @@ PLACEMENT: [Suggest a mythic or structural placement (e.g., "Vault of Whispering
         />
         <Button
           onClick={handleConjurePulse}
-          disabled={isLoading || iscloud_aiBusyGlobal}
+          disabled={isLoading || isGeneratingGlobal}
           className="w-full py-2 text-sm bg-emerald-600 hover:bg-emerald-500 text-white transition-colors disabled:bg-slate-600"
         >
-          {isLoading || iscloud_aiBusyGlobal ? (
+          {isLoading || isGeneratingGlobal ? (
             <><i className="ri-loader-4-line animate-spin mr-2"></i>Conjuring Pulse...</>
           ) : (
             <><i className="ri-sparkling-2-line mr-2"></i>Conjure New Dreambloom Pulse (#{pulseNumber + 1})</>

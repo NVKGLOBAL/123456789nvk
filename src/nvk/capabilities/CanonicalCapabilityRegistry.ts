@@ -51,6 +51,7 @@ import { sovereignLedger } from '../../../services/SovereignLedger';
 import { eventBus } from '../../../services/EventBus';
 import { evaluateMathExpression } from '../../../lib/mathEvaluator';
 import { searchWeb } from '../../../lib/webSearch';
+import { generateImage, resolveDisplayUrl } from '../../../lib/imageGeneration';
 import { documentStore } from '../../../services/DocumentStore';
 import { runReasoningAnalysis, isReasoningLLMConnected } from '../../../lib/reasoning/reasoningService';
 import type {
@@ -833,27 +834,89 @@ unifiedCapabilityRegistry.register(
   true
 );
 
-// B4. Local Image Generation (NOT AVAILABLE — corrected 2026-11-22)
-// The old entry claimed available: true and generated a canned SVG with a
-// fake model name ("nvk-diffusion-v1") and a "VERIFIED" label. No image
-// model is connected. This now matches NVK_CAPABILITY_MATRIX.json
-// (available: false — "Not connected") and throws like email.send.
+// B4. Image Generation — REAL (matrix item, 2026-12-02).
+// The old entry threw IMAGE_ENGINE_NOT_CONNECTED and matched the
+// matrix false row — while Dreambloom/Avatar panels called a
+// usecloud_ai() hook that never existed, so image creation was dead
+// end-to-end. The engine is now lib/imageGeneration.ts: CODEXA worker
+// POST /image/generate first (Workers AI FLUX, provider header tells
+// the truth), direct Pollinations fallback, every image verified by
+// magic bytes. No key, no spend, no local model needed — available:
+// true with no availableCheck, like web.search/documents.create.
+// Bytes are verified, never trusted on headers; the ledger carries
+// byteLength + contentType + provider, never the bytes themselves.
 unifiedCapabilityRegistry.register(
   {
     id: 'image.generation',
-    name: 'Local Image Generation Engine',
-    description: 'Generate local images and visual assets without per-image API billing',
+    name: 'Image Generation Engine',
+    description:
+      'Generate real images via the CODEXA worker (Workers AI FLUX first, Pollinations fallback) — verified bytes, no key, no per-image billing',
     category: 'creation',
-    available: false,
-    executor: 'local.imageEngine',
+    available: true,
+    executor: 'codexa.image',
     requiresPermission: false,
     requiresConfirmation: false,
     verificationMethod: 'image_checksum_check',
-    execute: async () => {
-      throw new Error('IMAGE_ENGINE_NOT_CONNECTED: No image generation model is connected.');
+    execute: async (input) => {
+      const prompt = (
+        typeof input === 'string'
+          ? input
+          : (input?.prompt || input?.objective || input?.topic || '') as string
+      ).trim();
+      const result = await generateImage({
+        prompt,
+        width: typeof input?.width === 'number' ? input.width : undefined,
+        height: typeof input?.height === 'number' ? input.height : undefined,
+        seed: typeof input?.seed === 'number' ? input.seed : undefined
+      });
+      const displayUrl = resolveDisplayUrl(result);
+      if (!displayUrl) {
+        throw new Error(
+          'IMAGE_DISPLAY_FAILED: the image bytes verified but no displayable URL could be made from them.'
+        );
+      }
+      return {
+        imageUrl: displayUrl,
+        provider: result.provider,
+        model: result.model,
+        seed: result.seed,
+        width: result.width,
+        height: result.height,
+        byteLength: result.byteLength,
+        contentType: result.contentType,
+        message: `Image generated via ${result.provider} (${result.model}, ${result.byteLength} bytes, ${result.contentType}).`,
+        evidence: [
+          {
+            type: 'artifact_created',
+            timestamp: Date.now(),
+            reference: `image.generation:${result.provider}:${result.seed}`,
+            metadata: {
+              prompt,
+              provider: result.provider,
+              model: result.model,
+              byteLength: result.byteLength,
+              contentType: result.contentType,
+              width: result.width,
+              height: result.height
+            }
+          }
+        ],
+        result: `Image generated via ${result.provider} — ${result.byteLength} verified bytes (${result.contentType}).`,
+        verified: true
+      };
     },
-    verify: async () => false,
-    reason: 'Not connected'
+    // Structural verification: a displayable URL plus verified bytes
+    // (byteLength + image/* content type). The bytes themselves were
+    // magic-byte verified inside lib/imageGeneration before this
+    // result existed — same honesty level as web.search's verify.
+    verify: async (_input, result) =>
+      !!result &&
+      typeof result.imageUrl === 'string' &&
+      result.imageUrl.length > 0 &&
+      typeof result.byteLength === 'number' &&
+      result.byteLength > 0 &&
+      typeof result.contentType === 'string' &&
+      result.contentType.startsWith('image/')
   },
   true
 );

@@ -54,7 +54,7 @@ async function runTests() {
   // 0. Read the filed matrix.
   const matrixPath = fileURLToPath(new URL('../../../NVK_CAPABILITY_MATRIX.json', import.meta.url));
   const matrix = JSON.parse(readFileSync(matrixPath, 'utf8'));
-  if (matrix.matrix_version !== '2.2.0') fail(`Matrix version should be 2.2.0, got ${matrix.matrix_version}`);
+  if (matrix.matrix_version !== '2.3.0') fail(`Matrix version should be 2.3.0, got ${matrix.matrix_version}`);
   const rows: MatrixRow[] = Object.values(matrix.categories ?? {}).flat() as MatrixRow[];
   const rowById = new Map(rows.map((r) => [r.id, r]));
   if (rowById.size !== rows.length) fail('Matrix JSON has duplicate capability ids');
@@ -160,7 +160,7 @@ async function runTests() {
     ['calculation.math', true],
     ['web.search', true],
     ['documents.create', true],
-    ['image.generation', false],
+    ['image.generation', true],
     ['application.launch', false],
     ['email.send', false],
     ['messaging.send', false]
@@ -176,7 +176,7 @@ async function runTests() {
   const docsRow = rowById.get('documents.create')!;
   if (webRow.name !== 'Web Exploration & Fetch') fail('web.search row name changed — B’s rows must stay untouched');
   if (docsRow.name !== 'Document & Pitch Deck Artifacts') fail('documents.create row name changed — B’s rows must stay untouched');
-  console.log('  Pinned rows OK: reasoning + milestone true, web.search + documents.create true and unchanged, four false rows false with reasons.');
+  console.log('  Pinned rows OK: reasoning + milestone + image.generation true, web.search + documents.create true and unchanged, three false rows false with reasons.');
 
   console.log('All matrix/registry tests passed (one truth, one filesystem.write, JSON mirrors registry).');
 }

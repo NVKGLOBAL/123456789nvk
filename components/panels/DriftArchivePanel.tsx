@@ -8,6 +8,7 @@ import { useDriftCommentaries } from '../../hooks/useDriftCommentaries';
 
 
 import { useEcho } from '../../context/EchoContext';
+import { useLocalLLM } from '../../context/LocalLLMContext';
 // AgentIconPlaceholder and its styles remain the same
 const AgentIconPlaceholder: React.FC<{ agent: AgentName }> = ({ agent }) => {
   const { addEchoMessage } = useEcho();
@@ -36,12 +37,15 @@ interface DriftEntryProps {
 
 const DriftEntry: React.FC<DriftEntryProps> = ({ entry, isActive, onClick, refreshCommentariesForEntry }) => {
     const { commentaries, isLoading: isLoadingCommentaries } = useDriftCommentaries(entry.id);
-    const { invokecloud_ai, isGenerating: iscloud_aiGeneratingGlobal } = usecloud_ai();
+    // Text comes from the real local/gateway path (useLocalLLM). The
+    // old usecloud_ai() call never existed as a hook, so this panel
+    // threw ReferenceError on mount while the build stayed green.
+    const { generateText, isGenerating: isLLMGenerating } = useLocalLLM();
     const [isGeneratingCommentary, setIsGeneratingCommentary] = useState(false);
 
     const handleGeneratecloud_aiCommentary = async (e: React.MouseEvent) => {
         e.stopPropagation(); // Prevent entry selection when clicking this button
-        if (!entry || isGeneratingCommentary || iscloud_aiGeneratingGlobal) return;
+        if (!entry || isGeneratingCommentary || isLLMGenerating) return;
 
         setIsGeneratingCommentary(true);
         addEchoMessage(AgentName.System, `Channeling Agent cloud_ai's perspective on "${entry.glyphSymbol}"...`, AGENT_PROFILES[AgentName.System].colorClass);
@@ -60,7 +64,7 @@ Your commentary:`;
         const systemInstruction = "Speak as Agent cloud_ai: mytho-poetic, reflective, slightly mischievous. Your words weave through the cracks of understanding.";
 
         try {
-            const commentaryText = await invokecloud_ai(prompt, systemInstruction);
+            const commentaryText = await generateText(prompt, systemInstruction);
             if (commentaryText && entry.id !== undefined) {
                 const newCommentary: Omit<DriftCommentary, 'id'> = {
                     linkedDriftId: entry.id,
@@ -140,12 +144,12 @@ Your commentary:`;
             )}
              <button
                 onClick={handleGeneratecloud_aiCommentary}
-                disabled={isGeneratingCommentary || iscloud_aiGeneratingGlobal || entry.id === undefined}
+                disabled={isGeneratingCommentary || isLLMGenerating || entry.id === undefined}
                 className="mt-2 w-full text-xs px-2 py-1 rounded-md bg-purple-600/80 hover:bg-purple-500/80 text-purple-100 transition-colors disabled:bg-slate-600 disabled:text-slate-400 disabled:cursor-not-allowed flex items-center justify-center group"
                 aria-label={entry.id === undefined ? "Entry has no ID, cannot comment." : "Channel Agent cloud_ai's commentary on this drift"} title={entry.id === undefined ? "Entry has no ID, cannot comment." : "Channel Agent cloud_ai's commentary on this drift"}
              >
-                <i className={`ri-chat-voice-line mr-1.5 ${isGeneratingCommentary || iscloud_aiGeneratingGlobal ? 'animate-pulse-fast' : 'group-hover:animate-ping-slow'}`}></i>
-                {isGeneratingCommentary || iscloud_aiGeneratingGlobal ? 'Channeling...' : 'cloud_ai Commentary'}
+                <i className={`ri-chat-voice-line mr-1.5 ${isGeneratingCommentary || isLLMGenerating ? 'animate-pulse-fast' : 'group-hover:animate-ping-slow'}`}></i>
+                {isGeneratingCommentary || isLLMGenerating ? 'Channeling...' : 'cloud_ai Commentary'}
              </button>
         </div>
     );

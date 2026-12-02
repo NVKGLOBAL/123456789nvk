@@ -17,7 +17,7 @@
  * Run: npx tsx services/os_mobile_redesign_test.ts
  * (also wired into `npm test`.)
  */
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   resolveWorkspaceMode,
@@ -294,27 +294,50 @@ async function main(): Promise<void> {
     !orb.includes('blackProbeShader') && orb.includes('alphaVal'),
   );
 
-  // --- 11. The 5 files deleted locally but still on main: nothing
-  // imports them (report only — delete nothing). ---
-  const deletedFive = [
+  // --- 11. The 5 dead files: nothing imports them (report only —
+  // delete nothing; deletion needs NvK's word). Corrected
+  // 2026-12-02: the old check asserted the files do NOT exist, which
+  // was true only in the Nov 27 dirty working copy where they had
+  // been deleted locally. On remote main they exist (committed) and
+  // the check failed 5× on every clean checkout. What matters is
+  // that they are unreferenced — so scan the whole source tree for
+  // imports of them instead of asserting absence. ---
+  const deadFive = [
     'components/spatial/HUD.tsx',
     'components/spatial/Orbit.tsx',
     'components/ui/FlightController.tsx',
     'components/ui/OmniWheel.tsx',
     'services/nvkActionEngine.ts',
   ];
-  for (const f of deletedFive) {
+  const scanDirs = ['App.tsx', 'index.tsx', 'components', 'context', 'hooks', 'lib', 'services', 'src', 'types.ts', 'constants.ts'];
+  const importScanParts: string[] = [];
+  const walk = (rel: string): void => {
+    const full = join(ROOT, rel);
+    if (!existsSync(full)) return;
+    if (statSync(full).isDirectory()) {
+      for (const entry of readdirSync(full)) {
+        if (entry === 'node_modules' || entry === 'dist') continue;
+        walk(join(rel, entry));
+      }
+      return;
+    }
+    if (!/\.(ts|tsx)$/.test(rel) || rel.endsWith('_test.ts')) return;
+    // The dead files import each other (HUD -> Orbit, FlightController
+    // -> OmniWheel); that does not make them live — exclude the set
+    // itself and only count imports from outside it.
+    if (deadFive.includes(rel)) return;
+    importScanParts.push(readFileSync(full, 'utf8'));
+  };
+  for (const dir of scanDirs) walk(dir);
+  const importScan = importScanParts.join('\n');
+  for (const f of deadFive) {
+    const base = f.split('/').pop()!.replace(/\.tsx?$/, '');
     check(
-      `${f} does not exist in the working copy`,
-      !existsSync(join(ROOT, f)),
+      `no source file imports ${f}`,
+      !new RegExp(`from\\s+['"][^'"]*${base}['"]`).test(importScan) &&
+        !new RegExp(`import\\s+['"][^'"]*${base}['"]`).test(importScan)
     );
   }
-  const importScan = [app, read('constants.ts'), read('types.ts'), orb].join('\n');
-  check(
-    'no source file imports any of the 5 deleted files',
-    !/(spatial\/HUD|spatial\/Orbit|ui\/FlightController|ui\/OmniWheel|nvkActionEngine)['"]/.test(importScan)
-      && !/from ['"][^'"]*nvkActionEngine/.test(importScan),
-  );
 
   // --- 12. Round-2 phone fixes (2026-11-27 retest 13:06–13:13 PT):
   // fresh load must show the orb, Focus must collapse, the HUD must be

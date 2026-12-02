@@ -1,5 +1,5 @@
 {
-  "matrix_version": "2.2.0",
+  "matrix_version": "2.3.0",
   "categories": {
     "intelligence": [
       { "id": "calculation.math", "name": "Local Calculation", "available": true },
@@ -13,7 +13,7 @@
     "creation": [
       { "id": "documents.create", "name": "Document & Pitch Deck Artifacts", "available": true },
       { "id": "software.generate", "name": "Software Generation", "available": true },
-      { "id": "image.generation", "name": "Image Generation Engine", "available": false, "reason": "Not connected" }
+      { "id": "image.generation", "name": "Image Generation Engine", "available": true }
     ],
     "application": [
       { "id": "application.launch", "name": "Native App Launcher", "available": false, "reason": "Browser sandbox restriction" }

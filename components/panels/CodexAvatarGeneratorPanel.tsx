@@ -6,6 +6,7 @@ import { AGENT_PROFILES } from '../../constants';
 import { Button } from '../ui/Button';
 
 import { useEcho } from '../../context/EchoContext';
+import { useImageGeneration } from '../../hooks/useImageGeneration';
 export const CodexAvatarGeneratorPanel: React.FC<CodexAvatarGeneratorPanelProps> = ({
   
   currentEntropy,
@@ -17,10 +18,13 @@ export const CodexAvatarGeneratorPanel: React.FC<CodexAvatarGeneratorPanelProps>
   const { addEchoMessage } = useEcho();
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
-  const { generateImage, isGenerating: iscloud_aiBusyGlobal } = usecloud_ai();
+  // Real image engine (useImageGeneration). The old usecloud_ai()
+  // call never existed as a hook, so this panel threw ReferenceError
+  // on mount while the build stayed green.
+  const { generateImage, isGenerating: isImageBusy } = useImageGeneration();
 
   const handleGenerateAvatar = useCallback(async () => {
-    if (iscloud_aiBusyGlobal || isLoading) return;
+    if (isImageBusy || isLoading) return;
 
     setIsLoading(true);
     setAvatarUrl(null);
@@ -53,11 +57,11 @@ The avatar should feel like a living, thinking entity, a fusion of ancient knowl
       setIsLoading(false);
     }
   }, [
-    iscloud_aiBusyGlobal, isLoading, codexMode, currentEntropy,
+    isImageBusy, isLoading, codexMode, currentEntropy,
     seekerTraits, resonantNVKAxiom, latestWitnessMessage, generateImage
   ]);
 
-  const loading = isLoading || iscloud_aiBusyGlobal;
+  const loading = isLoading || isImageBusy;
 
   return (
     <div className="codex-avatar-generator-panel bg-slate-900/90 backdrop-blur-md border border-amber-500/50 rounded-xl shadow-2xl p-3 sm:p-6 text-slate-100 my-3 sm:my-6">
