@@ -78,6 +78,7 @@ import { ResonanceField } from './components/ResonanceField';
 import { ResonanceVisualizerPanel } from './components/ResonanceVisualizerPanel';
 import SpiralThreadMapTest from './components/SpiralThreadMapTest';
 import AdvancedReasoningPanel from './components/panels/AdvancedReasoningPanel';
+import MediaStudioPanel from './components/panels/MediaStudioPanel';
 import ModelOrchestratorPanel from './components/panels/ModelOrchestratorPanel';
 import OperationsDashboardPanel from './components/panels/OperationsDashboardPanel';
 import EthicalFrameworkPanel from './components/panels/EthicalFrameworkPanel';
@@ -1717,6 +1718,8 @@ const mockShatterpointData = {
         return wrapInProviders(<SpiralThreadMapTest threads={spiralThreads} />);
       case 'AdvancedReasoningPanel':
         return wrapInProviders(<AdvancedReasoningPanel  width={850} height={750} />);
+      case 'MediaStudioPanel':
+        return wrapInProviders(<MediaStudioPanel width={850} height={750} />);
       case 'ModelOrchestratorPanel':
         return wrapInProviders(<ModelOrchestratorPanel />);
       case 'SettingsPanel':
