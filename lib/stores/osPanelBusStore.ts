@@ -38,8 +38,6 @@ export type OsPanelStatus = 'live' | 'dead';
  * availability (no backing capability connected). Audit §10.3(c).
  */
 export const DEAD_PANEL_IDS: ReadonlySet<string> = new Set([
-  'CodexAvatarGeneratorPanel',
-  'DreambloomGenesisPanel',
   'DriftArchivePanel',
   'DriftDifferentialOverlay',
   'CalendarPanel',
@@ -48,9 +46,11 @@ export const DEAD_PANEL_IDS: ReadonlySet<string> = new Set([
 ]);
 
 /** Human-readable reason per dead panel, used in refusals and badges. */
+// DreambloomGenesisPanel and CodexAvatarGeneratorPanel were removed from
+// this list 2026-12-05: both import and use useImageGeneration, the phone
+// check proved Dreambloom renders and runs, and the image-generation test
+// verifies both panels wire the hook.
 export const DEAD_PANEL_REASONS: Record<string, string> = {
-  CodexAvatarGeneratorPanel: 'Avatar Projector is dead — it calls a hook that does not exist and throws on open.',
-  DreambloomGenesisPanel: 'Dreambloom Genesis is dead — it calls a hook that does not exist and throws on open.',
   DriftArchivePanel: 'Drift Archive is dead — it calls a hook that does not exist and throws on open.',
   DriftDifferentialOverlay: 'Drift Differential is dead — it calls a hook that does not exist and throws on open.',
   CalendarPanel: 'Calendar is not available: No calendar connected.',

@@ -1529,8 +1529,13 @@ const mockShatterpointData = {
     
     switch(basePanelId) {
       case 'CodexExplorer':
+        // Panel Directory lists EVERY registered panel, including dock apps.
+        // Dock apps were previously filtered out here, which hid NVK Media
+        // Studio (a dock app) from the directory and its search even though
+        // the panel was registered and in the bundle. The dock keeps its own
+        // icons; the directory is the complete list.
         return wrapInProviders(<PanelLauncher 
-          panels={PANEL_DEFINITIONS.filter(p => !DOCK_APPS.includes(p.id))}
+          panels={PANEL_DEFINITIONS}
           onPanelSelect={handleAppClick}
         />);
       case 'NexusBrowser':

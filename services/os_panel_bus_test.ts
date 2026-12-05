@@ -5,7 +5,7 @@
  * the voice/text panel-control loop depends on: the bus opens/closes/
  * focuses panels through a bridge, refuses dead/unknown panels honestly
  * (boolean false + a reason in lastError), stores per-panel color/hue
- * and aura state, enumerates all 80 panels with the 7 dead ones
+ * and aura state, enumerates all 81 panels with the 5 dead ones
  * labelled, and the deterministic dispatcher resolves the same command
  * set as CODEXA's slice-2 dispatcher (open, turn <color>, mood -> aura;
  * unknown panel/color and Buga refused, never faked).
@@ -112,9 +112,9 @@ const panels = listOsPanels();
 check('listPanels covers all 81 panels in PANEL_DEFINITIONS',
   panels.length === PANEL_DEFINITIONS.length && panels.length === 81,
   `got ${panels.length}, definitions ${PANEL_DEFINITIONS.length}`);
-check('exactly 7 dead panels, matching DEAD_PANEL_IDS',
-  panels.filter((p) => p.status === 'dead').length === 7
-  && DEAD_PANEL_IDS.size === 7
+check('exactly 5 dead panels, matching DEAD_PANEL_IDS',
+  panels.filter((p) => p.status === 'dead').length === 5
+  && DEAD_PANEL_IDS.size === 5
   && [...DEAD_PANEL_IDS].every((id) => isOsPanelDead(id)));
 check('every dead panel entry carries a reason in DEAD_PANEL_REASONS',
   panels.filter((p) => p.status === 'dead')

@@ -110,8 +110,8 @@ export const Header: React.FC<HeaderProps> = ({
               <path d="M6.5 1.5 L12 11 H1 Z" stroke="#22d3ee" strokeWidth="1.5" strokeLinejoin="round" />
             </svg>
           </div>
-          <h1 className="text-sm font-bold tracking-wider text-slate-100 font-mono flex items-center gap-1.5">
-            NVK OS <span className="text-[10px] text-cyan-400/80 font-normal">v{PACKAGE_VERSION}</span>
+          <h1 className="text-sm font-bold tracking-wider text-slate-100 font-mono flex items-center gap-1.5 min-w-0 truncate">
+            NVK OS <span className="text-[10px] text-cyan-400/80 font-normal shrink-0">v{PACKAGE_VERSION}</span>
           </h1>
         </div>
         <button
@@ -167,19 +167,19 @@ export const Header: React.FC<HeaderProps> = ({
                   <div className="flex items-center bg-slate-900/90 border border-slate-800/90 rounded-full p-0.5">
                     <button
                       onClick={() => { onWorkspaceModeChange('split'); closeMobileMenu(); }}
-                      className={`flex-1 px-2 py-1 min-h-[44px] rounded-full text-[10px] font-mono uppercase tracking-wider transition-colors cursor-pointer ${workspaceMode === 'split' ? 'bg-cyan-500/25 text-cyan-300 border border-cyan-400/80 font-bold' : 'text-slate-400'}`}
+                      className={`flex-1 min-w-0 px-2 py-1 min-h-[44px] rounded-full text-[10px] font-mono uppercase tracking-wider whitespace-nowrap transition-colors cursor-pointer ${workspaceMode === 'split' ? 'bg-cyan-500/25 text-cyan-300 border border-cyan-400/80 font-bold' : 'text-slate-400'}`}
                     >
                       3D Split
                     </button>
                     <button
                       onClick={() => { onWorkspaceModeChange('immersive'); closeMobileMenu(); }}
-                      className={`flex-1 px-2 py-1 min-h-[44px] rounded-full text-[10px] font-mono uppercase tracking-wider transition-colors cursor-pointer ${workspaceMode === 'immersive' ? 'bg-purple-500/25 text-purple-300 border border-purple-400/80 font-bold' : 'text-slate-400'}`}
+                      className={`flex-1 min-w-0 px-2 py-1 min-h-[44px] rounded-full text-[10px] font-mono uppercase tracking-wider whitespace-nowrap transition-colors cursor-pointer ${workspaceMode === 'immersive' ? 'bg-purple-500/25 text-purple-300 border border-purple-400/80 font-bold' : 'text-slate-400'}`}
                     >
                       3D Universe
                     </button>
                     <button
                       onClick={() => { onWorkspaceModeChange('grid'); closeMobileMenu(); }}
-                      className={`flex-1 px-2 py-1 min-h-[44px] rounded-full text-[10px] font-mono uppercase tracking-wider transition-colors cursor-pointer ${workspaceMode === 'grid' || workspaceMode === '2d' ? 'bg-emerald-500/25 text-emerald-300 border border-emerald-400/80 font-bold' : 'text-slate-400'}`}
+                      className={`flex-1 min-w-0 px-2 py-1 min-h-[44px] rounded-full text-[10px] font-mono uppercase tracking-wider whitespace-nowrap transition-colors cursor-pointer ${workspaceMode === 'grid' || workspaceMode === '2d' ? 'bg-emerald-500/25 text-emerald-300 border border-emerald-400/80 font-bold' : 'text-slate-400'}`}
                     >
                       3D Desk
                     </button>

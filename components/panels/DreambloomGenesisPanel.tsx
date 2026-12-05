@@ -20,6 +20,13 @@ const DreambloomGenesisPanel: React.FC<DreambloomGenesisPanelProps> = ({}) => {
   const [thematicSeed, setThematicSeed] = useState<string>("");
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
+  // Per-card image display failures: the card is added only after the image
+  // URL is produced, so a missing <img> means the browser never loaded it
+  // (lazy images inside the sheet's transformed container never intersect
+  // on iOS Safari) or the URL itself failed. Track it per card so the user
+  // sees a retry instead of a silent blank.
+  const [imageErrors, setImageErrors] = useState<Record<string, boolean>>({});
+  const [retryingImageId, setRetryingImageId] = useState<string | null>(null);
   
   // Text comes from the real local/gateway path (useLocalLLM) and
   // images from the real image engine (useImageGeneration). The old
@@ -149,6 +156,24 @@ PLACEMENT: [Suggest a mythic or structural placement (e.g., "Vault of Whispering
       }
     );
   };
+
+  // Regenerate only this card's image from its stored seed + pulse number.
+  const handleRetryImage = useCallback(async (item: DreambloomInterpretation) => {
+    if (retryingImageId) return;
+    setRetryingImageId(item.id);
+    setError(null);
+    try {
+      const imagePrompt = `Mystical Dreambloom pulse, number ${item.pulseNumber}, embodying the theme of "${item.thematicSeed}". Generate an abstract, ethereal image with fractal and luminous qualities, suitable for an ancient codex. Symbolic and evocative.`;
+      const imageUrl = await generateImage(imagePrompt);
+      if (!imageUrl) throw new Error("Image generation failed or returned no URL.");
+      setGeneratedInterpretations(prev => prev.map(p => p.id === item.id ? { ...p, imageUrl } : p));
+      setImageErrors(prev => ({ ...prev, [item.id]: false }));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Image retry failed.");
+    } finally {
+      setRetryingImageId(null);
+    }
+  }, [retryingImageId, generateImage]);
   
   const displayInterpretations = useMemo(() => {
     // If you want to mix static with dynamic, you could do it here.
@@ -158,11 +183,11 @@ PLACEMENT: [Suggest a mythic or structural placement (e.g., "Vault of Whispering
 
 
   return (
-    <div className="dreambloom-genesis-panel bg-slate-950/90 backdrop-blur-lg border border-emerald-500/50 rounded-xl shadow-2xl p-4 md:p-6 my-6 text-slate-100 flex flex-col" style={{width: `${DREAMBLOOM_PANEL_WIDTH_CONST}px`, height: `${DREAMBLOOM_PANEL_HEIGHT_CONST}px`}}>
-      <h3 className="text-2xl font-cinzel font-bold text-emerald-300 mb-3 text-center tracking-wider drop-shadow-[0_1px_2px_rgba(16,185,129,0.6)] flex items-center justify-center">
-        <i className="ri-seedling-line mr-3 text-3xl text-emerald-400 animate-pulse-opacity"></i>
+    <div className="dreambloom-genesis-panel bg-slate-950/90 backdrop-blur-lg border border-emerald-500/50 rounded-xl shadow-2xl p-4 md:p-6 my-6 text-slate-100 flex flex-col w-full mx-auto" style={{maxWidth: `${DREAMBLOOM_PANEL_WIDTH_CONST}px`, height: '100%', minHeight: '560px'}}>
+      <h3 className="text-lg sm:text-2xl font-cinzel font-bold text-emerald-300 mb-3 text-center tracking-wider drop-shadow-[0_1px_2px_rgba(16,185,129,0.6)] flex flex-wrap items-center justify-center gap-x-2">
+        <i className="ri-seedling-line text-2xl sm:text-3xl text-emerald-400 animate-pulse-opacity"></i>
         Dreambloom Genesis Matrix
-        <i className="ri-seedling-line ml-3 text-3xl text-emerald-400 animate-pulse-opacity"></i>
+        <i className="ri-seedling-line text-2xl sm:text-3xl text-emerald-400 animate-pulse-opacity"></i>
       </h3>
 
       <div className="conjuration-controls mb-3 p-3 bg-slate-800/60 border border-emerald-700/30 rounded-lg shadow-sm">
@@ -209,12 +234,25 @@ PLACEMENT: [Suggest a mythic or structural placement (e.g., "Vault of Whispering
             onKeyPress={(e) => e.key === 'Enter' && handleInterpretationFocus(item)}
           >
             <div className="aspect-square mb-2.5 overflow-hidden rounded-md border border-emerald-700/50 shadow-inner">
-              <img 
-                src={item.imageUrl} 
-                alt={item.title} 
-                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                loading="lazy"
-              />
+              {imageErrors[item.id] ? (
+                <div className="w-full h-full flex flex-col items-center justify-center gap-2 bg-slate-800/60 p-3 text-center">
+                  <span className="text-xs text-rose-300">Image didn&apos;t load.</span>
+                  <button
+                    onClick={(e) => { e.stopPropagation(); handleRetryImage(item); }}
+                    disabled={retryingImageId === item.id}
+                    className="px-3 py-1.5 min-h-[44px] text-xs bg-emerald-600 hover:bg-emerald-500 text-white rounded disabled:bg-slate-600 cursor-pointer"
+                  >
+                    {retryingImageId === item.id ? 'Retrying…' : 'Retry image'}
+                  </button>
+                </div>
+              ) : (
+                <img
+                  src={item.imageUrl}
+                  alt={item.title}
+                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  onError={() => setImageErrors(prev => ({ ...prev, [item.id]: true }))}
+                />
+              )}
             </div>
             <h4 id={`dreambloom-title-${item.id}`} className="text-md font-cinzel font-semibold text-emerald-200 mb-1 truncate" title={item.title}>
               {item.title} <span className="text-xs text-emerald-400/80">(Pulse #{item.pulseNumber})</span>
