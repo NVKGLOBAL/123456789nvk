@@ -4,6 +4,7 @@ import * as webllm from '@mlc-ai/web-llm';
 import { useLocalLLM, formatBytes } from '../../context/LocalLLMContext';
 import { useSystemState } from '../../context/SystemContext';
 import { LLMCore } from '../../src/llm-core/llm-core';
+import { detectCapabilities, DECISION } from '../../lib/deviceCapability';
 
 const ANGELIC_FEATURES = [
   { category: 'Core System Architecture', items: ['Modular Microservices', 'Multi-Agent Orchestration', 'State Persistence', 'Event-Driven Architecture', 'API Gateway', 'Version Control', 'High Availability & Failover', 'Resource Management'] },
@@ -21,7 +22,9 @@ const ANGELIC_FEATURES = [
 ];
 
 const ModelOrchestratorPanel: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'providers' | 'local' | 'angelic' | 'megalith'>('megalith');
+  // Fix E1 (2026-12-05): default to 'providers' so the first view is not a
+  // failure state on devices that cannot run the local core.
+  const [activeTab, setActiveTab] = useState<'providers' | 'local' | 'angelic' | 'megalith'>('providers');
   const [availableLocalModels, setAvailableLocalModels] = useState<string[]>([]);
   
   // Megalith LLMCore WebGPU Playground States
@@ -57,6 +60,18 @@ const ModelOrchestratorPanel: React.FC = () => {
   }, [megalithResponse]);
 
   const initMegalith = async () => {
+    // Fix E1 (2026-12-05): run the media-engine capability decision FIRST.
+    // On hardware that cannot run a local model, say so honestly and do NOT
+    // attempt a model load — no doomed fetch, no failure state as first view.
+    // Light-ai / full-ai hardware proceeds to the load attempt as before;
+    // a missing model still reports honestly from core.init().
+    setMegalithStatus('Checking device capability...');
+    const profile = await detectCapabilities();
+    if (profile.decision === DECISION.PROCEDURAL_ONLY) {
+      const firstReason = profile.decisionReasons[0] || 'insufficient capability';
+      setMegalithStatus(`Local AI unavailable on this device — ${firstReason}. Procedural engines only.`);
+      return;
+    }
     setMegalithStatus('Awakening WebGPU context adapter...');
     try {
       if (!coreRef.current) {

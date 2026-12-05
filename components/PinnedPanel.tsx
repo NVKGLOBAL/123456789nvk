@@ -313,6 +313,19 @@ export const PinnedPanel: React.FC<PinnedPanelProps> = ({
                                     {panelDef?.name || 'Pinned Panel'}
                                 </h3>
                             </div>
+                            {/* Fix C1 (2026-12-05): mobile sheet header had only Close —
+                                Focus was unreachable from the panel on phones. Mirrors
+                                the desktop header Focus toggle (44px touch target). */}
+                            {onToggleFocus && (
+                                <button
+                                    onClick={onToggleFocus}
+                                    className={`w-11 h-11 min-h-[44px] min-w-[44px] rounded-full flex items-center justify-center shrink-0 cursor-pointer ${isFocused ? 'text-amber-400 bg-amber-400/10' : 'text-slate-400 hover:text-amber-400'}`}
+                                    title={isFocused ? "Exit Focus Mode" : "Enter Deep Focus Mode"}
+                                    aria-label={isFocused ? "Exit Focus Mode" : "Enter Deep Focus Mode"}
+                                >
+                                    <i className="ri-focus-3-line text-lg"></i>
+                                </button>
+                            )}
                             <button
                                 onClick={onClose}
                                 className="w-11 h-11 min-h-[44px] min-w-[44px] rounded-full bg-rose-600 hover:bg-rose-500 text-white flex items-center justify-center shrink-0 cursor-pointer"

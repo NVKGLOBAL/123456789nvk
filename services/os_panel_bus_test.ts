@@ -105,9 +105,12 @@ check('setSeekerAura service writes the same aura state',
   })());
 
 console.log('OS panel inventory:');
+// 81 panels since the 2026-12-05 media-engine deploy added MediaStudioPanel
+// (was 80). Count is exact on purpose: a drift here means a panel was added
+// or dropped without the inventory test being told.
 const panels = listOsPanels();
-check('listPanels covers all 80 panels in PANEL_DEFINITIONS',
-  panels.length === PANEL_DEFINITIONS.length && panels.length === 80,
+check('listPanels covers all 81 panels in PANEL_DEFINITIONS',
+  panels.length === PANEL_DEFINITIONS.length && panels.length === 81,
   `got ${panels.length}, definitions ${PANEL_DEFINITIONS.length}`);
 check('exactly 7 dead panels, matching DEAD_PANEL_IDS',
   panels.filter((p) => p.status === 'dead').length === 7
