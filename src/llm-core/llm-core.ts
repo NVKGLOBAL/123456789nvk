@@ -49,7 +49,9 @@ export class LLMCore {
 
   /**
    * Initializes the WebGPU LLM Core by requesting the adapter & compiling pipelines.
-   * Auto-falls back to randomized dummy weights if assets fail to download or are empty.
+   * Fails honestly when the weight pack is missing, empty, or short.
+   * Never random weights: a "Loaded & Ready" badge on random weights
+   * is a fake, and this core must not ship one (2026-12-05).
    */
   public async init(weightsPath?: string, tokenizerPath?: string): Promise<boolean> {
     try {
@@ -90,25 +92,28 @@ export class LLMCore {
       // 3. Compile WGSL Shader Pipelines
       await this.compilePipelines();
 
-      // 4. Hydrate weights (load flat binary file or generate fallback weights)
+      // 4. Hydrate weights (load flat binary file; no fallback — real weights or fail)
       let weightsArrayBuffer: ArrayBuffer | null = null;
       if (weightsPath) {
-        try {
-          const res = await fetch(weightsPath);
-          if (res.ok) {
-            weightsArrayBuffer = await res.arrayBuffer();
-            console.log(`LLMCore: Successfully loaded binary weight pack (${weightsArrayBuffer.byteLength} bytes)`);
-          }
-        } catch (e) {
-          console.warn("Could not load flat binary weights, synthesizing pre-initialized model state in GPU memory.", e);
+        const res = await fetch(weightsPath);
+        if (!res.ok) {
+          throw new Error(`Model weights not found (HTTP ${res.status} for ${weightsPath}). Ship a real model.bin or remove this panel.`);
         }
+        weightsArrayBuffer = await res.arrayBuffer();
+        console.log(`LLMCore: Successfully loaded binary weight pack (${weightsArrayBuffer.byteLength} bytes)`);
       }
 
-      if (weightsArrayBuffer) {
-        this.loadBinaryWeights(new Float32Array(weightsArrayBuffer));
-      } else {
-        this.loadDummyWeights();
+      // Real weights or fail: the pack must hold every float this
+      // config consumes (checked against the live config, which the
+      // tokenizer load above may have resized). A short pack used to
+      // be silently padded with random floats.
+      const expectedFloats = LLMCore.expectedWeightFloats(this.config);
+      if (!weightsArrayBuffer || weightsArrayBuffer.byteLength < expectedFloats * 4) {
+        throw new Error(
+          `Model weights incomplete: got ${weightsArrayBuffer ? weightsArrayBuffer.byteLength : 0} bytes, need ${expectedFloats * 4} bytes (${expectedFloats} float32) for this config.`
+        );
       }
+      this.loadBinaryWeights(new Float32Array(weightsArrayBuffer));
 
       this.initialized = true;
       this.errorMsg = null;
@@ -155,8 +160,7 @@ export class LLMCore {
         subArr = flatArray.subarray(offset, offset + size);
         offset += size;
       } else {
-        console.warn(`Weight buffer overflow for ${name}. Allocating dynamic defaults.`);
-        subArr = new Float32Array(size).map(() => (Math.random() - 0.5) * 0.02);
+        throw new Error(`Weight pack too short for ${name}: need ${size} floats at offset ${offset}, have ${flatArray.length}.`);
       }
       return this.createGPUBufferWithData(name, subArr, GPUBufferUsage.STORAGE);
     };
@@ -209,67 +213,21 @@ export class LLMCore {
     console.log(`LLMCore loaded sequential arrays. Extracted total ${offset} float32 variables.`);
   }
 
+  // NOTE: loadDummyWeights() deleted with this patch. Random weights
+  // must never stand in for a real model. If a sandbox ever needs
+  // them again, gate them behind an explicit dev flag that the UI
+  // labels "RANDOM WEIGHTS — NOT A MODEL".
+
   /**
-   * Populates and initialises the WebGPU memory layout with random weights for local sandbox execution.
+   * How many float32 the config consumes, in loadBinaryWeights() order:
+   * w_te (vocab*dModel) + w_pe (maxSeqLen*dModel) + per layer
+   * (4*dModel^2 + 9*dModel + 2*dModel*dFF + dFF) + ln_f (2*dModel) +
+   * w_lm_head (vocab*dModel). Must stay in sync with loadBinaryWeights.
    */
-  private loadDummyWeights() {
-    console.log("LLMCore: Initializing dynamic model weights fallback.");
-    const dModel = this.config.dModel;
-    const vocabSize = this.config.vocabSize;
-    const maxSeqLen = this.config.maxSeqLen;
-    const dFF = this.config.dFF;
-
-    const makeRand = (size: number, scale = 0.02) => {
-      const arr = new Float32Array(size);
-      for (let i = 0; i < size; i++) {
-        arr[i] = (Math.random() - 0.5) * scale;
-      }
-      return arr;
-    };
-
-    const makeOnes = (size: number) => {
-      const arr = new Float32Array(size);
-      arr.fill(1.0);
-      return arr;
-    };
-
-    this.weightBuffers["w_te"] = this.createGPUBufferWithData("w_te", makeRand(vocabSize * dModel), GPUBufferUsage.STORAGE);
-    this.weightBuffers["w_pe"] = this.createGPUBufferWithData("w_pe", makeRand(maxSeqLen * dModel), GPUBufferUsage.STORAGE);
-
-    for (let l = 0; l < this.config.nLayers; l++) {
-      this.weightBuffers[`l_${l}_ln1_w`] = this.createGPUBufferWithData(`l_${l}_ln1_w`, makeOnes(dModel), GPUBufferUsage.STORAGE);
-      this.weightBuffers[`l_${l}_ln1_b`] = this.createGPUBufferWithData(`l_${l}_ln1_b`, new Float32Array(dModel), GPUBufferUsage.STORAGE);
-
-      this.weightBuffers[`l_${l}_w_q`] = this.createGPUBufferWithData(`l_${l}_w_q`, makeRand(dModel * dModel, 0.05), GPUBufferUsage.STORAGE);
-      this.weightBuffers[`l_${l}_b_q`] = this.createGPUBufferWithData(`l_${l}_b_q`, new Float32Array(dModel), GPUBufferUsage.STORAGE);
-
-      this.weightBuffers[`l_${l}_w_k`] = this.createGPUBufferWithData(`l_${l}_w_k`, makeRand(dModel * dModel, 0.05), GPUBufferUsage.STORAGE);
-      this.weightBuffers[`l_${l}_b_k`] = this.createGPUBufferWithData(`l_${l}_b_k`, new Float32Array(dModel), GPUBufferUsage.STORAGE);
-
-      this.weightBuffers[`l_${l}_w_v`] = this.createGPUBufferWithData(`l_${l}_w_v`, makeRand(dModel * dModel, 0.05), GPUBufferUsage.STORAGE);
-      this.weightBuffers[`l_${l}_b_v`] = this.createGPUBufferWithData(`l_${l}_b_v`, new Float32Array(dModel), GPUBufferUsage.STORAGE);
-
-      this.weightBuffers[`l_${l}_w_proj`] = this.createGPUBufferWithData(`l_${l}_w_proj`, makeRand(dModel * dModel, 0.05), GPUBufferUsage.STORAGE);
-      this.weightBuffers[`l_${l}_b_proj`] = this.createGPUBufferWithData(`l_${l}_b_proj`, new Float32Array(dModel), GPUBufferUsage.STORAGE);
-
-      this.weightBuffers[`l_${l}_ln2_w`] = this.createGPUBufferWithData(`l_${l}_ln2_w`, makeOnes(dModel), GPUBufferUsage.STORAGE);
-      this.weightBuffers[`l_${l}_ln2_b`] = this.createGPUBufferWithData(`l_${l}_ln2_b`, new Float32Array(dModel), GPUBufferUsage.STORAGE);
-
-      this.weightBuffers[`l_${l}_w_fc`] = this.createGPUBufferWithData(`l_${l}_w_fc`, makeRand(dModel * dFF, 0.05), GPUBufferUsage.STORAGE);
-      this.weightBuffers[`l_${l}_b_fc`] = this.createGPUBufferWithData(`l_${l}_b_fc`, new Float32Array(dFF), GPUBufferUsage.STORAGE);
-
-      this.weightBuffers[`l_${l}_w_fc_proj`] = this.createGPUBufferWithData(`l_${l}_w_fc_proj`, makeRand(dFF * dModel, 0.05), GPUBufferUsage.STORAGE);
-      this.weightBuffers[`l_${l}_b_fc_proj`] = this.createGPUBufferWithData(`l_${l}_b_fc_proj`, new Float32Array(dModel), GPUBufferUsage.STORAGE);
-    }
-
-    this.weightBuffers["ln_f_w"] = this.createGPUBufferWithData("ln_f_w", makeOnes(dModel), GPUBufferUsage.STORAGE);
-    this.weightBuffers["ln_f_b"] = this.createGPUBufferWithData("ln_f_b", new Float32Array(dModel), GPUBufferUsage.STORAGE);
-    
-    // Set LM head bias ties or rand
-    this.weightBuffers["w_lm_head"] = this.createGPUBufferWithData("w_lm_head", makeRand(vocabSize * dModel, 0.05), GPUBufferUsage.STORAGE);
-
-    this.allocateKVCaches();
-    console.log("LLMCore: Fallback random-initialized weights cached on GPU device.");
+  private static expectedWeightFloats(config: LLMConfig): number {
+    const { vocabSize, dModel, nLayers, dFF, maxSeqLen } = config;
+    const perLayer = 4 * dModel * dModel + 9 * dModel + 2 * dModel * dFF + dFF;
+    return 2 * vocabSize * dModel + maxSeqLen * dModel + 2 * dModel + nLayers * perLayer;
   }
 
   private allocateKVCaches() {
